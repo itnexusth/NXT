@@ -1,0 +1,22 @@
+## --- AL gitignore ---
+## Ignores generated binary files and 
+## temporary files from Visual Studio and Visual Studio code
+
+.env
+
+# Binary files
+.alpackages/
+.vscode/.alcache/
+*.app
+
+# launch.json
+
+# app.json
+
+# Temp files
+# .vs/
+# .vscode/
+
+# Others
+~$*
+*~
