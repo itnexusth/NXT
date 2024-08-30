@@ -1,8 +1,8 @@
 {
   "id": "2531de08-26de-4bd5-87dd-437256f8a732",
-  "name": "NXT",
-  "publisher": "Default Publisher",
-  "version": "1.0.0.0",
+  "name": "Customize for NXT",
+  "publisher": "Bigwork Co., Ltd.",
+  "version": "24.24.0830.0",
   "brief": "",
   "description": "",
   "privacyStatement": "",
@@ -16,14 +16,14 @@
   "application": "24.0.0.0",
   "idRanges": [
     {
-      "from": 50100,
-      "to": 50149
+      "from": 60000,
+      "to": 69999
     }
   ],
   "resourceExposurePolicy": {
     "allowDebugging": true,
-    "allowDownloadingSource": true,
-    "includeSourceInSymbolFile": true
+    "allowDownloadingSource": false,
+    "includeSourceInSymbolFile": false
   },
   "runtime": "13.0",
   "features": [
