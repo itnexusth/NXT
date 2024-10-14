@@ -10,7 +10,14 @@
   "help": "",
   "url": "",
   "logo": "",
-  "dependencies": [],
+  "dependencies": [
+    {
+      "name": "Bigwork Thai Localized on D365BCV24",
+      "id": "420c8b70-9897-492e-acab-c950c06f4775",
+      "version": "24.24.11007.0",
+      "publisher": "Bigwork Co., Ltd."
+    }
+  ],
   "screenshots": [],
   "platform": "1.0.0.0",
   "application": "24.0.0.0",
