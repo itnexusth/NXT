@@ -171,6 +171,75 @@ table 63100 "NXT Dissect Order Header"
             Editable = false;
         }
 
+        field(18; "Cal. Yield % & Cost"; Boolean)
+        {
+            Caption = 'Cal. Yield % & Cost';
+            Editable = false;
+        }
+
+
+        //------------------------------------------------------------------------------------------------------------
+        field(1000; "Sum Cons. Qty."; Decimal)
+        {
+            CalcFormula = Sum("Item Journal Line".Quantity WHERE("Journal Template Name" = FIELD("Item Template Name"),
+                                                                 "Journal Batch Name" = FIELD("Item Batch Name"),
+                                                                 "Document No." = FIELD("No."),
+                                                                 "Entry Type" = filter("Negative Adjmt.")));
+            Caption = 'Sum Cons. Qty.';
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+
+        field(1001; "Sum Cons. Amt."; Decimal)
+        {
+            CalcFormula = Sum("Item Journal Line".Amount WHERE("Journal Template Name" = FIELD("Item Template Name"),
+                                                                 "Journal Batch Name" = FIELD("Item Batch Name"),
+                                                                 "Document No." = FIELD("No."),
+                                                                 "Entry Type" = filter("Negative Adjmt.")));
+            Caption = 'Sum Cons. Amt.';
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+
+        field(1003; "Sum Output Qty."; Decimal)
+        {
+            CalcFormula = Sum("Item Journal Line".Quantity WHERE("Journal Template Name" = FIELD("Item Template Name"),
+                                                                 "Journal Batch Name" = FIELD("Item Batch Name"),
+                                                                 "Document No." = FIELD("No."),
+                                                                 "Entry Type" = filter("Positive Adjmt.")));
+            Caption = 'Sum Output Qty.';
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+
+        field(1004; "Sum Output Amt."; Decimal)
+        {
+            CalcFormula = Sum("Item Journal Line".Amount WHERE("Journal Template Name" = FIELD("Item Template Name"),
+                                                                 "Journal Batch Name" = FIELD("Item Batch Name"),
+                                                                 "Document No." = FIELD("No."),
+                                                                 "Entry Type" = filter("Positive Adjmt.")));
+            Caption = 'Sum Output Amt.';
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(1005; "Sum Output Yield %"; Decimal)
+        {
+            CalcFormula = Sum("Item Journal Line"."NXT Yield %" WHERE("Journal Template Name" = FIELD("Item Template Name"),
+                                                                 "Journal Batch Name" = FIELD("Item Batch Name"),
+                                                                 "Document No." = FIELD("No."),
+                                                                 "Entry Type" = filter("Positive Adjmt.")));
+            Caption = 'Sum Output Yield %';
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        //------------------------------------------------------------------------------------------------------------
+
+
     }
 
     keys
