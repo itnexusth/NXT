@@ -6,7 +6,7 @@
             "request": "launch",
             "type": "al",
             "environmentType": "Sandbox",
-            "environmentName": "sandbox",
+            "environmentName": "NXTD365BC_DEV",
             "startupObjectId": 22,
             "startupObjectType": "Page",
             "breakOnError": "All",
