@@ -50,6 +50,12 @@ page 63103 "NXT Dissect Order Card"
                     ApplicationArea = All;
                 }
 
+                field(Comment; Rec.Comment)
+                {
+                    ApplicationArea = All;
+                    MultiLine = true;
+                }
+
                 field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
@@ -101,9 +107,6 @@ page 63103 "NXT Dissect Order Card"
                     ApplicationArea = All;
                 }
 
-
-
-
                 field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
@@ -114,18 +117,47 @@ page 63103 "NXT Dissect Order Card"
                     ApplicationArea = All;
                 }
 
-                field(Comment; Rec.Comment)
-                {
-                    ApplicationArea = All;
-                    MultiLine = true;
-                }
-
                 field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                 }
 
+                field("Cal. Yield % & Cost"; Rec."Cal. Yield % & Cost")
+                {
+                    ApplicationArea = All;
+                }
+
             }
+
+            group(Sumary)
+            {
+                field("Sum Cons. Qty."; Rec."Sum Cons. Qty.")
+                {
+                    ApplicationArea = All;
+                    Importance = Promoted;
+                }
+                field("Sum Cons. Amt."; Rec."Sum Cons. Amt.")
+                {
+                    ApplicationArea = All;
+                    Importance = Promoted;
+                }
+                field("Sum Output Qty."; Rec."Sum Output Qty.")
+                {
+                    ApplicationArea = All;
+                    Importance = Promoted;
+                }
+                field("Sum Output Amt."; Rec."Sum Output Amt.")
+                {
+                    ApplicationArea = All;
+                    Importance = Promoted;
+                }
+                field("Sum Output Yield %"; Rec."Sum Output Yield %")
+                {
+                    ApplicationArea = All;
+                    Importance = Promoted;
+                }
+            }
+
 
             part(LinesConsumption; "NXT Dissect Order Consumption")
             {
@@ -146,6 +178,7 @@ page 63103 "NXT Dissect Order Card"
                                 "Journal Batch Name" = FIELD("Item Batch Name");
                 UpdatePropagation = Both;
             }
+
 
         }
     }
@@ -267,6 +300,99 @@ page 63103 "NXT Dissect Order Card"
 
                     end;
                 }
+
+                action(CalYeildAndCost)
+                {
+                    Caption = 'Cal. Yeild% And Cost';
+                    Ellipsis = true;
+                    Image = Calculate;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    Enabled = Rec.Status = Rec.Status::Open;
+
+                    trigger OnAction()
+                    var
+                        lRecItemJournalLine: Record "Item Journal Line";
+                        lDecSumAllocateCost: Decimal;
+                        lDecSumAllocateQty: Decimal;
+                        lDecUnitCost: Decimal;
+                    begin
+                        Rec.CalcFields("Sum Cons. Qty.");
+                        Rec.CalcFields("Sum Cons. Amt.");
+
+                        //-------------------------------------------------------------------------
+                        lRecItemJournalLine.Reset();
+                        lRecItemJournalLine.SetFilter("Journal Template Name", '%1', Rec."Item Template Name");
+                        lRecItemJournalLine.SetFilter("Journal Batch Name", '%1', Rec."Item Batch Name");
+                        lRecItemJournalLine.SetFilter("Document No.", '%1', Rec."No.");
+                        lRecItemJournalLine.SetFilter("Entry Type", '%1', lRecItemJournalLine."Entry Type"::"Positive Adjmt.");
+                        if lRecItemJournalLine.FindFirst() then begin
+                            repeat
+                                lRecItemJournalLine."NXT Yield %" := 0;
+                                if Rec."Sum Cons. Qty." > 0 then
+                                    lRecItemJournalLine."NXT Yield %" := Round(lRecItemJournalLine.Quantity / Rec."Sum Cons. Qty." * 100, 0.01);
+                                lRecItemJournalLine.Modify();
+                            until lRecItemJournalLine.Next = 0;
+                        end;
+                        //-------------------------------------------------------------------------
+
+
+                        //-------------------------------------------------------------------------
+                        Clear(lDecSumAllocateQty);
+                        Clear(lDecSumAllocateCost);
+
+                        lDecSumAllocateCost := Rec."Sum Cons. Amt.";
+
+                        lRecItemJournalLine.Reset();
+                        lRecItemJournalLine.SetFilter("Journal Template Name", '%1', Rec."Item Template Name");
+                        lRecItemJournalLine.SetFilter("Journal Batch Name", '%1', Rec."Item Batch Name");
+                        lRecItemJournalLine.SetFilter("Document No.", '%1', Rec."No.");
+                        lRecItemJournalLine.SetFilter("Entry Type", '%1', lRecItemJournalLine."Entry Type"::"Positive Adjmt.");
+                        if lRecItemJournalLine.FindFirst() then begin
+                            repeat
+
+                                if lRecItemJournalLine."NXT Costing Method" = lRecItemJournalLine."NXT Costing Method"::Standard then begin
+                                    lDecSumAllocateCost -= lRecItemJournalLine.Amount;
+                                end
+                                else begin
+                                    lDecSumAllocateQty += lRecItemJournalLine.Quantity;
+                                end;
+
+                            until lRecItemJournalLine.Next = 0;
+
+                        end;
+
+                        Clear(lDecUnitCost);
+                        if lDecSumAllocateQty <> 0 then begin
+                            lDecUnitCost := round(lDecSumAllocateCost / lDecSumAllocateQty, 0.00001);
+                        end;
+
+
+                        lRecItemJournalLine.Reset();
+                        lRecItemJournalLine.SetFilter("Journal Template Name", '%1', Rec."Item Template Name");
+                        lRecItemJournalLine.SetFilter("Journal Batch Name", '%1', Rec."Item Batch Name");
+                        lRecItemJournalLine.SetFilter("Document No.", '%1', Rec."No.");
+                        lRecItemJournalLine.SetFilter("Entry Type", '%1', lRecItemJournalLine."Entry Type"::"Positive Adjmt.");
+                        lRecItemJournalLine.SetFilter("NXT Costing Method", '<>%1', lRecItemJournalLine."NXT Costing Method"::Standard);
+                        if lRecItemJournalLine.FindFirst() then begin
+                            repeat
+                                lRecItemJournalLine.Validate("Unit Cost", lDecUnitCost);
+                                lRecItemJournalLine.Validate("Unit Amount", lDecUnitCost);
+                                lRecItemJournalLine.Modify(true);
+                            until lRecItemJournalLine.Next = 0;
+
+                        end;
+                        //-------------------------------------------------------------------------
+
+
+                        Rec."Cal. Yield % & Cost" := true;
+
+                        Message('Sucess Cal. Yeild% And Cost!');
+
+
+                    end;
+                }
+
             }
         }
     }

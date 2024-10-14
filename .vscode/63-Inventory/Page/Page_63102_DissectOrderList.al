@@ -78,6 +78,32 @@ page 63102 "NXT Dissect Order List"
                     ApplicationArea = All;
                 }
 
+                field("Sum Cons. Qty."; Rec."Sum Cons. Qty.")
+                {
+                    ApplicationArea = All;
+                    Importance = Promoted;
+                }
+                field("Sum Cons. Amt."; Rec."Sum Cons. Amt.")
+                {
+                    ApplicationArea = All;
+                    Importance = Promoted;
+                }
+                field("Sum Output Qty."; Rec."Sum Output Qty.")
+                {
+                    ApplicationArea = All;
+                    Importance = Promoted;
+                }
+                field("Sum Output Amt."; Rec."Sum Output Amt.")
+                {
+                    ApplicationArea = All;
+                    Importance = Promoted;
+                }
+                field("Sum Output Yield %"; Rec."Sum Output Yield %")
+                {
+                    ApplicationArea = All;
+                    Importance = Promoted;
+                }
+
             }
         }
     }

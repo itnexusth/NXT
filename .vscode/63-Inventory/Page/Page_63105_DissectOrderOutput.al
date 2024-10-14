@@ -37,6 +37,10 @@ page 63105 "NXT Dissect Order Output"
                 {
                     ApplicationArea = All;
                 }
+                field("NXT Yield %"; Rec."NXT Yield %")
+                {
+                    ApplicationArea = All;
+                }
                 field("Unit Cost"; Rec."Unit Cost")
                 {
                     ApplicationArea = All;
@@ -54,14 +58,30 @@ page 63105 "NXT Dissect Order Output"
     {
         area(Processing)
         {
-            action(ActionName)
+            group("&Line")
             {
-                ApplicationArea = All;
+                Caption = '&Line';
+                Image = Line;
 
-                trigger OnAction()
-                begin
+                action(ItemTrackingLines)
+                {
+                    ApplicationArea = ItemTracking;
+                    Caption = 'Item &Tracking Lines';
+                    Image = ItemTrackingLines;
+                    ShortCutKey = 'Ctrl+Alt+I';
+                    ToolTip = 'View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.';
 
-                end;
+                    trigger OnAction()
+                    begin
+                        // if Rec.TrackingExists() then begin
+                        //     Rec.CreateItemTrackingLines(false);
+                        //     Commit();
+                        // end;
+                        Rec.OpenItemTrackingLines(false);
+                        // Rec.UpdateItemTracking(Rec);
+                    end;
+                }
+
             }
         }
     }
