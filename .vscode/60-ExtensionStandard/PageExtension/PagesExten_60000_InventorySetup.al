@@ -33,6 +33,11 @@ pageextension 60000 "NXT Inventory Setup" extends "Inventory Setup"
                     ApplicationArea = all;
                 }
 
+                field("NXT Gen. Bus. Posting Group"; Rec."NXT Gen. Bus. Posting Group")
+                {
+                    ApplicationArea = all;
+                }
+
             }
         }
         //## End Add field in Page

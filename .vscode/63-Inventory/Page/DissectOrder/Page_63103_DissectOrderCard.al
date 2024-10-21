@@ -1,6 +1,7 @@
 page 63103 "NXT Dissect Order Card"
 {
     PageType = Document;
+    Caption = 'Dissect Order';
     ApplicationArea = All;
     UsageCategory = Administration;
     SourceTable = "NXT Dissect Order Header";
@@ -131,6 +132,11 @@ page 63103 "NXT Dissect Order Card"
 
             group(Sumary)
             {
+                field("Sum Output Yield %"; Rec."Sum Output Yield %")
+                {
+                    ApplicationArea = All;
+                    Importance = Promoted;
+                }
                 field("Sum Cons. Qty."; Rec."Sum Cons. Qty.")
                 {
                     ApplicationArea = All;
@@ -147,11 +153,6 @@ page 63103 "NXT Dissect Order Card"
                     Importance = Promoted;
                 }
                 field("Sum Output Amt."; Rec."Sum Output Amt.")
-                {
-                    ApplicationArea = All;
-                    Importance = Promoted;
-                }
-                field("Sum Output Yield %"; Rec."Sum Output Yield %")
                 {
                     ApplicationArea = All;
                     Importance = Promoted;
@@ -216,6 +217,7 @@ page 63103 "NXT Dissect Order Card"
                         Rec.TestField("Item No.");
                         Rec.TestField("Item Template Name");
                         Rec.TestField("Item Batch Name");
+                        Rec.TestField("Gen. Bus. Posting Group");
                         Rec.TestField("Location Code");
 
                         //-----------------------------------------------------
@@ -251,6 +253,7 @@ page 63103 "NXT Dissect Order Card"
                         lRecItemJournalLine.Validate("Entry Type", lRecItemJournalLine."Entry Type"::"Positive Adjmt.");
                         lRecItemJournalLine.Validate("Item No.", Rec."Item No.");
                         lRecItemJournalLine.Validate("Location Code", Rec."Location Code");
+                        lRecItemJournalLine.Validate("Gen. Bus. Posting Group", Rec."Gen. Bus. Posting Group");
                         lRecItemJournalLine.Modify(true);
                         //-----------------------------------------------------
 
@@ -275,6 +278,7 @@ page 63103 "NXT Dissect Order Card"
                                     lRecItemJournalLine.Validate("Entry Type", lRecItemJournalLine."Entry Type"::"Negative Adjmt.");
                                     lRecItemJournalLine.Validate("Item No.", lRecBOMComponent."No.");
                                     lRecItemJournalLine.Validate("Location Code", Rec."Location Code");
+                                    lRecItemJournalLine.Validate("Gen. Bus. Posting Group", Rec."Gen. Bus. Posting Group");
                                     lRecItemJournalLine.Modify(true);
                                 end else begin
                                     LineNo += 10000;
@@ -289,6 +293,7 @@ page 63103 "NXT Dissect Order Card"
                                     lRecItemJournalLine.Validate("Entry Type", lRecItemJournalLine."Entry Type"::"Positive Adjmt.");
                                     lRecItemJournalLine.Validate("Item No.", lRecBOMComponent."No.");
                                     lRecItemJournalLine.Validate("Location Code", Rec."Location Code");
+                                    lRecItemJournalLine.Validate("Gen. Bus. Posting Group", Rec."Gen. Bus. Posting Group");
                                     lRecItemJournalLine.Modify(true);
                                 end
 
@@ -312,11 +317,76 @@ page 63103 "NXT Dissect Order Card"
 
                     trigger OnAction()
                     var
+                        lRecReservationEntry: Record "Reservation Entry";
+                        lRecItemLedgerEntry: Record "Item Ledger Entry";
                         lRecItemJournalLine: Record "Item Journal Line";
                         lDecSumAllocateCost: Decimal;
                         lDecSumAllocateQty: Decimal;
                         lDecUnitCost: Decimal;
+                        lDecILEUnitCost: Decimal;
                     begin
+
+
+                        CheckBeforeReleased;
+
+                        //--หาต้นทุนสินค้าที่เบิกตาม Lot ที่เลือก--------------------------------------------------------------------------------------
+
+                        lRecItemJournalLine.Reset();
+                        lRecItemJournalLine.SetFilter("Journal Template Name", '%1', Rec."Item Template Name");
+                        lRecItemJournalLine.SetFilter("Journal Batch Name", '%1', Rec."Item Batch Name");
+                        lRecItemJournalLine.SetFilter("Document No.", '%1', Rec."No.");
+                        lRecItemJournalLine.SetFilter("Entry Type", '%1', lRecItemJournalLine."Entry Type"::"Negative Adjmt.");
+                        if lRecItemJournalLine.FindFirst() then begin
+                            repeat
+
+                                lDecUnitCost := lRecItemJournalLine."Unit Cost";
+                                lDecSumAllocateQty := 0;
+                                lDecSumAllocateCost := 0;
+
+                                lRecReservationEntry.Reset();
+                                lRecReservationEntry.SetFilter("Source ID", '%1', lRecItemJournalLine."Journal Template Name");
+                                lRecReservationEntry.SetFilter("Source Batch Name", '%1', lRecItemJournalLine."Journal Batch Name");
+                                lRecReservationEntry.SetFilter("Source Ref. No.", '%1', lRecItemJournalLine."Line No.");
+                                lRecReservationEntry.SetFilter("Source Type", '%1', 83);
+                                lRecReservationEntry.SetFilter("Source Subtype", '%1', 3);
+                                lRecReservationEntry.SetFilter("Reservation Status", '%1', lRecReservationEntry."Reservation Status"::Prospect);
+                                // lRecReservationEntry.SetFilter("", '%1',);
+                                If lRecReservationEntry.FindFirst() then begin
+                                    repeat
+
+                                        lDecSumAllocateQty += lRecReservationEntry.Quantity;
+
+                                        lRecItemLedgerEntry.Reset();
+                                        lRecItemLedgerEntry.SetFilter("Item No.", '%1', lRecReservationEntry."Item No.");
+                                        lRecItemLedgerEntry.SetFilter("Location Code", '%1', lRecReservationEntry."Location Code");
+                                        lRecItemLedgerEntry.SetFilter("Lot No.", '%1', lRecReservationEntry."Lot No.");
+                                        lRecItemLedgerEntry.SetFilter("Remaining Quantity", '>%1', 0);
+                                        If lRecItemLedgerEntry.FindFirst() then begin
+                                            lRecItemLedgerEntry.CalcFields("Cost Amount (Actual)");
+
+                                            Clear(lDecILEUnitCost);
+                                            If lRecItemLedgerEntry.Quantity <> 0 then
+                                                lDecILEUnitCost := Round(lRecItemLedgerEntry."Cost Amount (Actual)" / lRecItemLedgerEntry.Quantity, 0.00001);
+
+                                            lDecSumAllocateCost += (lRecReservationEntry.Quantity * lDecILEUnitCost);
+
+                                        end;
+
+                                    until lRecReservationEntry.Next = 0;
+                                end;
+
+                                if lDecSumAllocateQty <> 0 then
+                                    lDecUnitCost := round(lDecSumAllocateCost / lDecSumAllocateQty, 0.00001);
+
+                                lRecItemJournalLine.Validate("Unit Cost", lDecUnitCost);
+                                lRecItemJournalLine.Validate("Unit Amount", lDecUnitCost);
+                                lRecItemJournalLine.Modify();
+                            until lRecItemJournalLine.Next = 0;
+                        end;
+
+                        //----------------------------------------------------------------------------------------
+
+
                         Rec.CalcFields("Sum Cons. Qty.");
                         Rec.CalcFields("Sum Cons. Amt.");
 
@@ -386,6 +456,7 @@ page 63103 "NXT Dissect Order Card"
 
 
                         Rec."Cal. Yield % & Cost" := true;
+                        Rec.Modify(true);
 
                         Message('Sucess Cal. Yeild% And Cost!');
 
@@ -409,10 +480,16 @@ page 63103 "NXT Dissect Order Card"
 
                         trigger OnAction()
                         begin
+                            Rec.TestField("Cal. Yield % & Cost");
                             CheckBeforeReleased;
-                            Rec.Status := Rec.Status::Release;
-                            Rec.Modify();
-                            CurrPage.Update(false);
+
+                            if CostNotDiff then begin
+                                Rec.Status := Rec.Status::Release;
+                                Rec.Modify();
+                                CurrPage.Update(false);
+                            end;
+
+
                         end;
                     }
                     action(Reopen)
@@ -426,6 +503,7 @@ page 63103 "NXT Dissect Order Card"
                         trigger OnAction()
                         begin
                             Rec.Status := Rec.Status::Open;
+                            Rec."Cal. Yield % & Cost" := false;
                             Rec.Modify();
                             CurrPage.Update(false);
                         end;
@@ -455,30 +533,53 @@ page 63103 "NXT Dissect Order Card"
 
 
                         //-------------------------------------------------------------------------------------------
+                        Rec.TestField("Cal. Yield % & Cost");
+
                         CheckBeforeReleased;
 
 
                         //-------------------------------------------------------------------------------------------
-                        lRecItemJournalLine.Reset();
-                        lRecItemJournalLine.SetFilter("Journal Template Name", '%1', Rec."Item Template Name");
-                        lRecItemJournalLine.SetFilter("Journal Batch Name", '%1', Rec."Item Batch Name");
-                        lRecItemJournalLine.SetFilter("Document No.", '%1', Rec."No.");
-                        if lRecItemJournalLine.FindFirst() then begin
-                            CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post", lRecItemJournalLine);
+                        if CostNotDiff then begin
+                            lRecItemJournalLine.Reset();
+                            lRecItemJournalLine.SetFilter("Journal Template Name", '%1', Rec."Item Template Name");
+                            lRecItemJournalLine.SetFilter("Journal Batch Name", '%1', Rec."Item Batch Name");
+                            lRecItemJournalLine.SetFilter("Document No.", '%1', Rec."No.");
+                            if lRecItemJournalLine.FindFirst() then begin
+                                CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post", lRecItemJournalLine);
 
-                            lrecItemLedgerEntry.Reset();
-                            lrecItemLedgerEntry.SetFilter("Document No.", '%1', Rec."No.");
-                            If lrecItemLedgerEntry.FindFirst() then begin
-                                Rec.Status := Rec.Status::Posted;
-                                Rec.Modify();
-                                CurrPage.Update(false);
+                                lrecItemLedgerEntry.Reset();
+                                lrecItemLedgerEntry.SetFilter("Document No.", '%1', Rec."No.");
+                                If lrecItemLedgerEntry.FindFirst() then begin
+                                    Rec.Status := Rec.Status::Posted;
+                                    Rec.Modify();
+                                    CurrPage.Update(false);
+                                end;
                             end;
                         end;
+
 
                     end;
                 }
 
+                action(Print)
+                {
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Print';
+                    Image = Print;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    // ShortCutKey = 'F9';
+                    // Enabled = Rec.Status = Rec.Status::Release;
 
+                    trigger OnAction()
+                    var
+
+                    begin
+
+
+                    end;
+
+                }
             }
         }
     }
@@ -487,7 +588,13 @@ page 63103 "NXT Dissect Order Card"
     procedure CheckBeforeReleased()
     var
         lRecItemJournalLine: Record "Item Journal Line";
+        lRecReservationEntry: Record "Reservation Entry";
+        lDecQuantityBase: Decimal;
     begin
+
+
+
+        //-----------------------------------------------------------------------------------
         lRecItemJournalLine.Reset();
         lRecItemJournalLine.SetFilter("Journal Template Name", '%1', Rec."Item Template Name");
         lRecItemJournalLine.SetFilter("Journal Batch Name", '%1', Rec."Item Batch Name");
@@ -497,13 +604,94 @@ page 63103 "NXT Dissect Order Card"
 
                 lRecItemJournalLine.TestField("Document No.");
                 lRecItemJournalLine.TestField("Posting Date", Rec."Posting Date");
-                lRecItemJournalLine.TestField(lRecItemJournalLine."Gen. Bus. Posting Group");
+                lRecItemJournalLine.TestField("Gen. Bus. Posting Group", Rec."Gen. Bus. Posting Group");
                 lRecItemJournalLine.TestField("Item No.");
                 lRecItemJournalLine.TestField("Location Code", Rec."Location Code");
                 lRecItemJournalLine.TestField(Quantity);
 
+
             until lRecItemJournalLine.Next = 0;
         end;
+
+
+
+        //-----------------------------------------------------------------------------------
+        lRecItemJournalLine.Reset();
+        lRecItemJournalLine.SetFilter("Journal Template Name", '%1', Rec."Item Template Name");
+        lRecItemJournalLine.SetFilter("Journal Batch Name", '%1', Rec."Item Batch Name");
+        lRecItemJournalLine.SetFilter("Document No.", '%1', Rec."No.");
+        lRecItemJournalLine.SetFilter("Entry Type", '%1', lRecItemJournalLine."Entry Type"::"Negative Adjmt.");
+        if lRecItemJournalLine.FindFirst() then begin
+            repeat
+
+                lDecQuantityBase := lRecItemJournalLine."Quantity (Base)";
+
+                lRecReservationEntry.Reset();
+                lRecReservationEntry.SetFilter("Source ID", '%1', lRecItemJournalLine."Journal Template Name");
+                lRecReservationEntry.SetFilter("Source Batch Name", '%1', lRecItemJournalLine."Journal Batch Name");
+                lRecReservationEntry.SetFilter("Source Ref. No.", '%1', lRecItemJournalLine."Line No.");
+                lRecReservationEntry.SetFilter("Source Type", '%1', 83);
+                lRecReservationEntry.SetFilter("Source Subtype", '%1', 3);
+                lRecReservationEntry.SetFilter("Reservation Status", '%1', lRecReservationEntry."Reservation Status"::Prospect);
+                If lRecReservationEntry.FindFirst() then begin
+                    repeat
+                        lDecQuantityBase += lRecReservationEntry."Quantity (Base)";
+                    until lRecReservationEntry.Next = 0;
+                end;
+
+                if lDecQuantityBase <> 0 then
+                    Error(StrSubstNo('Item %1 must select Lot No.!', lRecItemJournalLine."Item No."))
+
+            until lRecItemJournalLine.Next = 0;
+        end;
+
+
+        //-----------------------------------------------------------------------------------
+        lRecItemJournalLine.Reset();
+        lRecItemJournalLine.SetFilter("Journal Template Name", '%1', Rec."Item Template Name");
+        lRecItemJournalLine.SetFilter("Journal Batch Name", '%1', Rec."Item Batch Name");
+        lRecItemJournalLine.SetFilter("Document No.", '%1', Rec."No.");
+        lRecItemJournalLine.SetFilter("Entry Type", '%1', lRecItemJournalLine."Entry Type"::"Positive Adjmt.");
+        if lRecItemJournalLine.FindFirst() then begin
+            repeat
+
+                lDecQuantityBase := lRecItemJournalLine."Quantity (Base)";
+
+                lRecReservationEntry.Reset();
+                lRecReservationEntry.SetFilter("Source ID", '%1', lRecItemJournalLine."Journal Template Name");
+                lRecReservationEntry.SetFilter("Source Batch Name", '%1', lRecItemJournalLine."Journal Batch Name");
+                lRecReservationEntry.SetFilter("Source Ref. No.", '%1', lRecItemJournalLine."Line No.");
+                lRecReservationEntry.SetFilter("Source Type", '%1', 83);
+                lRecReservationEntry.SetFilter("Source Subtype", '%1', 2);
+                lRecReservationEntry.SetFilter("Reservation Status", '%1', lRecReservationEntry."Reservation Status"::Prospect);
+                If lRecReservationEntry.FindFirst() then begin
+                    repeat
+                        lDecQuantityBase -= lRecReservationEntry."Quantity (Base)";
+                    until lRecReservationEntry.Next = 0;
+                end;
+
+                if lDecQuantityBase <> 0 then
+                    Error(StrSubstNo('Item %1 must select Lot No.!', lRecItemJournalLine."Item No."))
+
+            until lRecItemJournalLine.Next = 0;
+        end;
+
+    end;
+
+    procedure CostNotDiff(): Boolean
+    begin
+        //---------------------------------------------------------------------
+        Rec.CalcFields("Sum Cons. Amt.");
+        Rec.CalcFields("Sum Output Amt.");
+        If Rec."Sum Cons. Amt." <> Rec."Sum Output Amt." then begin
+            Rec."Cal. Yield % & Cost" := false;
+            Rec.Modify(true);
+            Message('Please Cal. Yeild% And Cost!');
+            exit(false);
+        end
+        else
+            exit(true);
+        //---------------------------------------------------------------------
     end;
 
     var

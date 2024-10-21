@@ -28,5 +28,11 @@ tableextension 60000 "NXT Inventory Setup" extends "Inventory Setup"
             TableRelation = "Item Journal Batch".Name where("Journal Template Name" = field("NXT Item Template Name"));
         }
 
+        field(60003; "NXT Gen. Bus. Posting Group"; Code[20])
+        {
+            Caption = 'NXT Gen. Bus. Posting Group';
+            TableRelation = "Gen. Business Posting Group";
+        }
+
     }
 }

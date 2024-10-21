@@ -29,6 +29,11 @@ page 63105 "NXT Dissect Order Output"
                 {
                     ApplicationArea = All;
                 }
+                field("Bin Code"; Rec."Bin Code")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
                 field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;

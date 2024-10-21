@@ -18,6 +18,29 @@ tableextension 60004 "NXT Item Ledger Entry" extends "Item Ledger Entry"
             Caption = 'NXT Consignment';
             DataClassification = ToBeClassified;
         }
+
+        field(60003; "NXT Yield %"; Decimal)
+        {
+            Caption = 'NXT Yield %';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+
+        field(60004; "NXT Document Line No."; Integer)
+        {
+            Caption = 'NXT Document Line No.';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+
+        field(60005; "NXT Base Unit of Measure"; Code[10])
+        {
+            Caption = 'NXT Base Unit of Measure';
+            DataClassification = CustomerContent;
+            TableRelation = "Unit of Measure";
+            Editable = false;
+        }
+
     }
 
     var

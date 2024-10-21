@@ -38,6 +38,13 @@ page 63100 "NXT Production Role Center"
                     RunObject = page "NXT Dissect Order List";
                 }
 
+                action("Posted Dissect Order")
+                {
+                    ApplicationArea = All;
+                    Image = List;
+                    RunObject = page "NXT Posted Dissect Order List";
+                }
+
                 action("Assembly Order")
                 {
                     ApplicationArea = All;
