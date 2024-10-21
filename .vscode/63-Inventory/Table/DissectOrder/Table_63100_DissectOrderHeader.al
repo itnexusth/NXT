@@ -177,6 +177,18 @@ table 63100 "NXT Dissect Order Header"
             Editable = false;
         }
 
+        field(19; "Gen. Bus. Posting Group"; Code[20])
+        {
+            Caption = 'Gen. Bus. Posting Group';
+            TableRelation = "Gen. Business Posting Group";
+        }
+
+
+
+
+
+
+
 
         //------------------------------------------------------------------------------------------------------------
         field(1000; "Sum Cons. Qty."; Decimal)
@@ -240,6 +252,75 @@ table 63100 "NXT Dissect Order Header"
         //------------------------------------------------------------------------------------------------------------
 
 
+
+
+
+
+        //------------------------------------------------------------------------------------------------------------
+        field(2000; "Sum Posted Cons. Qty."; Decimal)
+        {
+            CalcFormula = Sum("Item Ledger Entry".Quantity WHERE("BWK Gen. Bus. Posting Group" = FIELD("Gen. Bus. Posting Group"),
+                                                                 "Document No." = FIELD("No."),
+                                                                 "Entry Type" = filter("Negative Adjmt.")));
+            Caption = 'Sum Posted Cons. Qty.';
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+
+        field(2001; "Sum Posted Cons. Amt."; Decimal)
+        {
+            CalcFormula = Sum("Value Entry"."Cost Amount (Actual)" WHERE("Gen. Bus. Posting Group" = FIELD("Gen. Bus. Posting Group"),
+                                                                 "Document No." = FIELD("No."),
+                                                                 "Item Ledger Entry Type" = filter("Negative Adjmt.")));
+            Caption = 'Sum Posted Cons. Amt.';
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+
+        field(2003; "Sum Posted Output Qty."; Decimal)
+        {
+            CalcFormula = Sum("Item Ledger Entry".Quantity WHERE("BWK Gen. Bus. Posting Group" = FIELD("Gen. Bus. Posting Group"),
+                                                                 "Document No." = FIELD("No."),
+                                                                 "Entry Type" = filter("Positive Adjmt.")));
+            Caption = 'Sum Posted Output Qty.';
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+
+        field(2004; "Sum Posted Output Amt."; Decimal)
+        {
+            CalcFormula = Sum("Value Entry"."Cost Amount (Actual)" WHERE("Gen. Bus. Posting Group" = FIELD("Gen. Bus. Posting Group"),
+                                                                 "Document No." = FIELD("No."),
+                                                                 "Item Ledger Entry Type" = filter("Positive Adjmt.")));
+            Caption = 'Sum Posted Output Amt.';
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(2005; "Sum Posted Output Yield %"; Decimal)
+        {
+            CalcFormula = Sum("Item Ledger Entry"."NXT Yield %" WHERE("BWK Gen. Bus. Posting Group" = FIELD("Gen. Bus. Posting Group"),
+                                                                 "Document No." = FIELD("No."),
+                                                                 "Entry Type" = filter("Positive Adjmt.")));
+            Caption = 'Sum Posted Output Yield %';
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+
+        field(2006; "Sum Posted Diff. Amt."; Decimal)
+        {
+            CalcFormula = Sum("Value Entry"."Cost Amount (Actual)" WHERE("Gen. Bus. Posting Group" = FIELD("Gen. Bus. Posting Group"),
+                                                                 "Document No." = FIELD("No.")));
+            Caption = 'Sum Posted Diff. Amt.';
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+
     }
 
     keys
@@ -267,9 +348,11 @@ table 63100 "NXT Dissect Order Header"
         lRecInventorySetup.Get();
         lRecInventorySetup.TestField("NXT Item Template Name");
         lRecInventorySetup.TestField("NXT Item Batch Name");
+        lRecInventorySetup.TestField("NXT Gen. Bus. Posting Group");
 
         Rec."Item Template Name" := lRecInventorySetup."NXT Item Template Name";
         Rec."Item Batch Name" := lRecInventorySetup."NXT Item Batch Name";
+        Rec."Gen. Bus. Posting Group" := lRecInventorySetup."NXT Gen. Bus. Posting Group";
 
     end;
 

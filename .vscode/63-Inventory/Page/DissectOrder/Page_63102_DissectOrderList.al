@@ -1,7 +1,7 @@
 page 63102 "NXT Dissect Order List"
 {
-    Caption = 'Dissect Order List';
     PageType = List;
+    Caption = 'Dissect Order List';
     ApplicationArea = All;
     UsageCategory = Administration;
     SourceTable = "NXT Dissect Order Header";
@@ -10,6 +10,7 @@ page 63102 "NXT Dissect Order List"
     ModifyAllowed = false;
     DeleteAllowed = false;
     Editable = false;
+    SourceTableView = where(Status = filter(Open | Release));
 
     layout
     {
@@ -18,6 +19,10 @@ page 63102 "NXT Dissect Order List"
             repeater(GroupName)
             {
                 field("No."; Rec."No.")
+                {
+                    ApplicationArea = All;
+                }
+                field("Gen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group")
                 {
                     ApplicationArea = All;
                 }

@@ -52,6 +52,11 @@ page 63104 "NXT Dissect Order Consumption"
                     ApplicationArea = All;
                     Editable = false;
                 }
+                field("Bin Code"; Rec."Bin Code")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
                 field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
