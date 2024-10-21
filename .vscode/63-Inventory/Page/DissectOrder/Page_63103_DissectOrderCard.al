@@ -393,10 +393,118 @@ page 63103 "NXT Dissect Order Card"
                     end;
                 }
 
+
+                group(Action21)
+                {
+                    Caption = 'Release';
+                    Image = ReleaseDoc;
+                    action(Release)
+                    {
+                        ApplicationArea = Suite;
+                        Caption = 'Re&lease';
+                        Enabled = Rec.Status = Rec.Status::Open;
+                        Image = ReleaseDoc;
+                        ShortCutKey = 'Ctrl+F9';
+                        ToolTip = 'Release the document to the next stage of processing. You must reopen the document before you can make changes to it.';
+
+                        trigger OnAction()
+                        begin
+                            CheckBeforeReleased;
+                            Rec.Status := Rec.Status::Release;
+                            Rec.Modify();
+                            CurrPage.Update(false);
+                        end;
+                    }
+                    action(Reopen)
+                    {
+                        ApplicationArea = Basic, Suite;
+                        Caption = 'Re&open';
+                        Enabled = Rec.Status = Rec.Status::Release;
+                        Image = ReOpen;
+                        ToolTip = 'Reopen the document to change it after it has been approved. Approved documents have the Released status and must be opened before they can be changed.';
+
+                        trigger OnAction()
+                        begin
+                            Rec.Status := Rec.Status::Open;
+                            Rec.Modify();
+                            CurrPage.Update(false);
+                        end;
+                    }
+                }
+
+
+
+                action(Post)
+                {
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'P&ost';
+                    Image = PostOrder;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    ShortCutKey = 'F9';
+                    ToolTip = 'Finalize the document or journal by posting the amounts and quantities to the related accounts in your company books.';
+
+                    Enabled = Rec.Status = Rec.Status::Release;
+
+                    trigger OnAction()
+                    var
+                        lRecItemJournalLine: Record "Item Journal Line";
+                        lrecItemLedgerEntry: Record "Item Ledger Entry";
+                    begin
+
+
+
+                        //-------------------------------------------------------------------------------------------
+                        CheckBeforeReleased;
+
+
+                        //-------------------------------------------------------------------------------------------
+                        lRecItemJournalLine.Reset();
+                        lRecItemJournalLine.SetFilter("Journal Template Name", '%1', Rec."Item Template Name");
+                        lRecItemJournalLine.SetFilter("Journal Batch Name", '%1', Rec."Item Batch Name");
+                        lRecItemJournalLine.SetFilter("Document No.", '%1', Rec."No.");
+                        if lRecItemJournalLine.FindFirst() then begin
+                            CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post", lRecItemJournalLine);
+
+                            lrecItemLedgerEntry.Reset();
+                            lrecItemLedgerEntry.SetFilter("Document No.", '%1', Rec."No.");
+                            If lrecItemLedgerEntry.FindFirst() then begin
+                                Rec.Status := Rec.Status::Posted;
+                                Rec.Modify();
+                                CurrPage.Update(false);
+                            end;
+                        end;
+
+                    end;
+                }
+
+
             }
         }
     }
 
+
+    procedure CheckBeforeReleased()
+    var
+        lRecItemJournalLine: Record "Item Journal Line";
+    begin
+        lRecItemJournalLine.Reset();
+        lRecItemJournalLine.SetFilter("Journal Template Name", '%1', Rec."Item Template Name");
+        lRecItemJournalLine.SetFilter("Journal Batch Name", '%1', Rec."Item Batch Name");
+        lRecItemJournalLine.SetFilter("Document No.", '%1', Rec."No.");
+        if lRecItemJournalLine.FindFirst() then begin
+            repeat
+
+                lRecItemJournalLine.TestField("Document No.");
+                lRecItemJournalLine.TestField("Posting Date", Rec."Posting Date");
+                lRecItemJournalLine.TestField(lRecItemJournalLine."Gen. Bus. Posting Group");
+                lRecItemJournalLine.TestField("Item No.");
+                lRecItemJournalLine.TestField("Location Code", Rec."Location Code");
+                lRecItemJournalLine.TestField(Quantity);
+
+            until lRecItemJournalLine.Next = 0;
+        end;
+    end;
 
     var
     // gRecInventorySetup: Record "Inventory Setup";
