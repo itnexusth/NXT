@@ -1,5 +1,5 @@
 // Customize...Edit By TP as 15-10-2024 ASB2410-0248
-page 63107 "NXT Get Item Consignment Line"
+page 63001 "NXT Get Item Consignment Line"
 {
     PageType = List;
     ApplicationArea = All;
