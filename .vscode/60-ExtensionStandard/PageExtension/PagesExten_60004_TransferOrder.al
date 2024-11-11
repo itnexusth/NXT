@@ -12,6 +12,7 @@ pageextension 60004 "NXT Transfer Order" extends "Transfer Order"
                 field("NXT Transfer to Customer No."; Rec."NXT Transfer to Customer No.")
                 {
                     ApplicationArea = All;
+                    Editable = false;
                 }
                 field("NXT Customer Name"; Rec."NXT Customer Name")
                 {
@@ -43,11 +44,49 @@ pageextension 60004 "NXT Transfer Order" extends "Transfer Order"
                 }
             }
         }
+
+        // Customize...Edit By TP as 05-11-2024 ASB2411-0063
+        modify("Transfer-to Code")
+        {
+            trigger OnAfterValidate()
+            var
+                lLocation: Record Location;
+            begin
+                lLocation.Reset();
+                lLocation.SetFilter(Code, '%1', Rec."Transfer-to Code");
+                if lLocation.FindFirst() then begin
+                    Rec.Validate("NXT Transfer to Customer No.", lLocation."NXT Sell-to Customer No.");
+                    Rec.Modify();
+                end;
+            end;
+        }
+        // End Customize...Edit By TP as 05-11-2024 ASB2411-0063
+
     }
 
     actions
     {
-        // Add changes to page actions here
+        addafter("BWK Transfer Order")
+        {
+            action("NXT Delivery Note")
+            {
+                ApplicationArea = All;
+                Caption = 'NXT Delivery Note';
+                Promoted = true;
+                PromotedCategory = Category8;
+                PromotedIsBig = true;
+                Image = PrintForm;
+
+                trigger OnAction()
+                var
+                    TransferHeader: Record "Transfer Header";
+                begin
+                    TransferHeader.reset;
+                    TransferHeader.SetFilter("No.", '%1', Rec."No.");
+                    REPORT.RunModal(REPORT::"NXT Delivery Note", true, true, TransferHeader);
+                end;
+            }
+        }
     }
 
     var
