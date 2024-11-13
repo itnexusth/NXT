@@ -41,6 +41,13 @@ tableextension 60004 "NXT Item Ledger Entry" extends "Item Ledger Entry"
             Editable = false;
         }
 
+        // Customize...Edit By TP as 25-10-2024 ASB2410-0446
+        field(60006; "NXT Unit Price"; Decimal)
+        {
+            Caption = 'Unit Price';
+            DataClassification = CustomerContent;
+        }
+
     }
 
     var
