@@ -3,7 +3,7 @@ page 63103 "NXT Dissect Order Card"
     PageType = Document;
     Caption = 'Dissect Order';
     ApplicationArea = All;
-    UsageCategory = Administration;
+    // UsageCategory = Administration;
     SourceTable = "NXT Dissect Order Header";
     DataCaptionExpression = Rec."No." + ' ' + Rec."Item No." + ' ' + Rec.Description + Rec."Description 2";
 
@@ -130,7 +130,7 @@ page 63103 "NXT Dissect Order Card"
 
             }
 
-            group(Sumary)
+            group(Summary)
             {
                 field("Sum Output Yield %"; Rec."Sum Output Yield %")
                 {
@@ -155,6 +155,11 @@ page 63103 "NXT Dissect Order Card"
                 field("Sum Output Amt."; Rec."Sum Output Amt.")
                 {
                     ApplicationArea = All;
+                    Importance = Promoted;
+                }
+                field("Sum Cost per Unit"; Rec."Sum Cost per Unit")
+                {
+                    ApplicationArea = all;
                     Importance = Promoted;
                 }
             }
@@ -209,6 +214,7 @@ page 63103 "NXT Dissect Order Card"
                         lRecBOMComponent: Record "BOM Component";
                         lRecItemJournalLine: Record "Item Journal Line";
                         LineNo: Integer;
+                        DocLineNo: integer;
                     begin
 
                         if not Confirm('Do you confirm refresh dissect order', false) then
@@ -246,6 +252,7 @@ page 63103 "NXT Dissect Order Card"
                         lRecItemJournalLine."Journal Template Name" := Rec."Item Template Name";
                         lRecItemJournalLine."Journal Batch Name" := Rec."Item Batch Name";
                         lRecItemJournalLine."Line No." := LineNo;
+                        lRecItemJournalLine."NXT Tab Document Line No." := GetLastDocLineno(Rec."Item Template Name", Rec."Item Batch Name", Rec."No.", true);
                         lRecItemJournalLine.Insert(true);
 
                         lRecItemJournalLine.Validate("Document No.", Rec."No.");
@@ -271,6 +278,7 @@ page 63103 "NXT Dissect Order Card"
                                     lRecItemJournalLine."Journal Template Name" := Rec."Item Template Name";
                                     lRecItemJournalLine."Journal Batch Name" := Rec."Item Batch Name";
                                     lRecItemJournalLine."Line No." := LineNo;
+                                    lRecItemJournalLine."NXT Tab Document Line No." := GetLastDocLineno(Rec."Item Template Name", Rec."Item Batch Name", Rec."No.", false);
                                     lRecItemJournalLine.Insert(true);
 
                                     lRecItemJournalLine.Validate("Document No.", Rec."No.");
@@ -286,6 +294,7 @@ page 63103 "NXT Dissect Order Card"
                                     lRecItemJournalLine."Journal Template Name" := Rec."Item Template Name";
                                     lRecItemJournalLine."Journal Batch Name" := Rec."Item Batch Name";
                                     lRecItemJournalLine."Line No." := LineNo;
+                                    lRecItemJournalLine."NXT Tab Document Line No." := GetLastDocLineno(Rec."Item Template Name", Rec."Item Batch Name", Rec."No.", true);
                                     lRecItemJournalLine.Insert(true);
 
                                     lRecItemJournalLine.Validate("Document No.", Rec."No.");
@@ -306,9 +315,9 @@ page 63103 "NXT Dissect Order Card"
                     end;
                 }
 
-                action(CalYeildAndCost)
+                action(CalYieldAndCost)
                 {
-                    Caption = 'Cal. Yeild% And Cost';
+                    Caption = 'Cal. Yield% And Cost';
                     Ellipsis = true;
                     Image = Calculate;
                     Promoted = true;
@@ -434,7 +443,7 @@ page 63103 "NXT Dissect Order Card"
 
                         Clear(lDecUnitCost);
                         if lDecSumAllocateQty <> 0 then begin
-                            lDecUnitCost := round(lDecSumAllocateCost / lDecSumAllocateQty, 0.00001);
+                            lDecUnitCost := round(lDecSumAllocateCost / lDecSumAllocateQty, 0.01);
                         end;
 
 
@@ -454,11 +463,11 @@ page 63103 "NXT Dissect Order Card"
                         end;
                         //-------------------------------------------------------------------------
 
-
+                        Rec."Sum Cost per Unit" := round(Rec."Sum Cons. Amt." / Rec."Sum Output Qty.", 0.01);
                         Rec."Cal. Yield % & Cost" := true;
                         Rec.Modify(true);
 
-                        Message('Sucess Cal. Yeild% And Cost!');
+                        Message('Sucess Cal. Yield% And Cost!');
 
 
                     end;
@@ -485,6 +494,8 @@ page 63103 "NXT Dissect Order Card"
 
                             if CostNotDiff then begin
                                 Rec.Status := Rec.Status::Release;
+                                Rec.CalcFields("Sum Cons. Amt.", "Sum Output Qty.");
+                                Rec."Sum Cost per Unit" := round(Rec."Sum Cons. Amt." / Rec."Sum Output Qty.", 0.01);
                                 Rec.Modify();
                                 CurrPage.Update(false);
                             end;
@@ -504,6 +515,8 @@ page 63103 "NXT Dissect Order Card"
                         begin
                             Rec.Status := Rec.Status::Open;
                             Rec."Cal. Yield % & Cost" := false;
+                            Rec.CalcFields("Sum Cons. Amt.", "Sum Output Qty.");
+                            Rec."Sum Cost per Unit" := round(Rec."Sum Cons. Amt." / Rec."Sum Output Qty.", 0.01);
                             Rec.Modify();
                             CurrPage.Update(false);
                         end;
@@ -561,29 +574,62 @@ page 63103 "NXT Dissect Order Card"
                     end;
                 }
 
-                action(Print)
-                {
-                    ApplicationArea = Basic, Suite;
-                    Caption = 'Print';
-                    Image = Print;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    // ShortCutKey = 'F9';
-                    // Enabled = Rec.Status = Rec.Status::Release;
+                // action(Print)
+                // {
+                //     ApplicationArea = Basic, Suite;
+                //     Caption = 'Print';
+                //     Image = Print;
+                //     Promoted = true;
+                //     PromotedCategory = Process;
+                //     // ShortCutKey = 'F9';
+                //     // Enabled = Rec.Status = Rec.Status::Release;
 
-                    trigger OnAction()
-                    var
+                //     trigger OnAction()
+                //     var
 
-                    begin
+                //     begin
 
 
-                    end;
+                //     end;
 
-                }
+                // }
             }
+        }
+        area(Reporting)
+        {
+            //Customize BW.WW LEK Wannarat 21-10-2024 
+            action("NXT Dissect Order")
+            {
+                Caption = 'NXT Dissect Order';
+                Ellipsis = true;
+                Image = Report;
+                Promoted = true;
+                PromotedCategory = Report;
+                trigger OnAction()
+                var
+                    DissectOrder: Record "NXT Dissect Order Header";
+                begin
+                    DissectOrder.Reset();
+                    DissectOrder.SetFilter("No.", '%1', Rec."No.");
+                    if DissectOrder.FindFirst() then begin
+                        Report.Run(Report::"NXT Dissect Order", true, true, DissectOrder);
+                    end;
+                end;
+            }
+            //Customize BW.WW LEK Wannarat 21-10-2024 
         }
     }
 
+    trigger OnOpenPage()
+    var
+        myInt: Integer;
+    begin
+        Rec.CalcFields("Sum Cons. Amt.", "Sum Output Qty.");
+        if Rec."Sum Output Qty." <> 0 then begin
+            Rec."Sum Cost per Unit" := round(Rec."Sum Cons. Amt." / Rec."Sum Output Qty.", 0.01);
+            Rec.Modify();
+        end;
+    end;
 
     procedure CheckBeforeReleased()
     var
@@ -686,12 +732,32 @@ page 63103 "NXT Dissect Order Card"
         If Rec."Sum Cons. Amt." <> Rec."Sum Output Amt." then begin
             Rec."Cal. Yield % & Cost" := false;
             Rec.Modify(true);
-            Message('Please Cal. Yeild% And Cost!');
+            Message('Please Cal. Yield% And Cost!');
             exit(false);
         end
         else
             exit(true);
         //---------------------------------------------------------------------
+    end;
+
+    procedure GetLastDocLineno(pTemplate: Code[10]; pBatch: Code[10]; p_DocNo: Code[20]; p_Positive: Boolean): Integer
+    var
+        ItemJournalLine: Record "Item Journal Line";
+        TabLineNo: Integer;
+    begin
+        ItemJournalLine.Reset();
+        ItemJournalLine.SetFilter("Journal Template Name", '%1', pTemplate);
+        ItemJournalLine.SetFilter("Journal Batch Name", '%1', pBatch);
+        ItemJournalLine.SetFilter("Document No.", '%1', p_DocNo);
+        if p_Positive then
+            ItemJournalLine.SetFilter("Entry Type", '%1', ItemJournalLine."Entry Type"::"Positive Adjmt.")
+        else
+            ItemJournalLine.SetFilter("Entry Type", '%1', ItemJournalLine."Entry Type"::"Negative Adjmt.");
+        if ItemJournalLine.FindLast() then
+            TabLineNo := ItemJournalLine."NXT Tab Document Line No.";
+
+        TabLineNo += 1;
+        exit(TabLineNo);
     end;
 
     var

@@ -9,6 +9,9 @@ codeunit 60001 "NXT EventSubscriber"
         NewItemLedgEntry."NXT Document Line No." := ItemJournalLine."Line No.";
         NewItemLedgEntry."NXT Yield %" := ItemJournalLine."NXT Yield %";
 
+        NewItemLedgEntry."NXT Tab Document Line No." := ItemJournalLine."NXT Tab Document Line No.";
+        NewItemLedgEntry."NXT Costing Method" := ItemJournalLine."NXT Costing Method";
+        
         if lRecItem.get(ItemJournalLine."Item No.") then begin
             NewItemLedgEntry."NXT Base Unit of Measure" := lRecItem."Base Unit of Measure";
         end;
