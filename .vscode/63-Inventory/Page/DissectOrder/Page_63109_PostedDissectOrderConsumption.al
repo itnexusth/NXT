@@ -90,7 +90,7 @@ page 63109 "NXT Posted Dissect Order Con."
         Rec.CalcFields("Cost Amount (Actual)");
 
         If Rec.Quantity <> 0 then
-            GDecUnitCost := Round(rec."Cost Amount (Actual)" / rec.Quantity, 0.00001)
+            GDecUnitCost := Round(rec."Cost Amount (Actual)" / rec.Quantity, 0.01)
 
     end;
 

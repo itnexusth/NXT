@@ -3,7 +3,7 @@ page 63108 "NXT Posted Dissect Order Card"
     PageType = Document;
     Caption = 'Posted Dissect Order';
     ApplicationArea = All;
-    UsageCategory = Administration;
+    // UsageCategory = Administration;
     SourceTable = "NXT Dissect Order Header";
     DataCaptionExpression = Rec."No." + ' ' + Rec."Item No." + ' ' + Rec.Description + Rec."Description 2";
     DeleteAllowed = false;
@@ -193,6 +193,29 @@ page 63108 "NXT Posted Dissect Order Card"
                 Image = "Action";
 
             }
+        }
+        area(Reporting)
+        {
+            //Customize BW.WW LEK Wannarat 21-10-2024 
+            action("NXT Posted Dissect Order")
+            {
+                Caption = 'NXT Posted Dissect Order';
+                Ellipsis = true;
+                Image = Report;
+                Promoted = true;
+                PromotedCategory = Report;
+                trigger OnAction()
+                var
+                    DissectOrder: Record "NXT Dissect Order Header";
+                begin
+                    DissectOrder.Reset();
+                    DissectOrder.SetFilter("No.", '%1', Rec."No.");
+                    if DissectOrder.FindFirst() then begin
+                        Report.Run(Report::"NXT Posted Dissect Order", true, true, DissectOrder);
+                    end;
+                end;
+            }
+            //Customize BW.WW LEK Wannarat 21-10-2024 
         }
     }
 

@@ -183,6 +183,18 @@ table 63100 "NXT Dissect Order Header"
             TableRelation = "Gen. Business Posting Group";
         }
 
+        //Customize BW.WW LEK Wannarat 21-10-2024 
+        field(20; "User Create By"; Text[50])
+        {
+            Caption = 'Create By';
+            Editable = false;
+        }
+        //Customize BW.WW LEK Wannarat 21-10-2024 
+        field(21; "Sum Cost per Unit"; Decimal)
+        {
+            Editable = false;
+        }
+
 
 
 
@@ -344,6 +356,7 @@ table 63100 "NXT Dissect Order Header"
         lRecInventorySetup: Record "Inventory Setup";
     begin
         "Posting Date" := WorkDate();
+        "User Create By" := UserId;
 
         lRecInventorySetup.Get();
         lRecInventorySetup.TestField("NXT Item Template Name");

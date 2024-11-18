@@ -11,6 +11,7 @@ page 63102 "NXT Dissect Order List"
     DeleteAllowed = false;
     Editable = false;
     SourceTableView = where(Status = filter(Open | Release));
+    Permissions = tabledata "Item Ledger Entry" = rm;
 
     layout
     {
@@ -132,6 +133,50 @@ page 63102 "NXT Dissect Order List"
             //     end;
             // }
 
+            // action(ActionName)
+            // {
+            //     trigger OnAction()
+            //     var
+            //         ItemLine: Record "Item Ledger Entry";
+            //         d: Record "Item Ledger Entry";
+            //         Line: Integer;
+            //     begin
+            //         d.Reset();
+            //         d.SetCurrentKey("Entry No.");
+            //         d.SetFilter("Entry No.", '%1..', 11);
+            //         if d.FindFirst() then begin
+            //             repeat
+            //                 Line := 0;
+            //                 ItemLine.Reset();
+            //                 ItemLine.SetCurrentKey("Entry No.");
+            //                 ItemLine.SetFilter("Document No.", '%1', d."Document No.");
+            //                 ItemLine.SetFilter("Entry Type", '%1', ItemLine."Entry Type"::"Negative Adjmt.");
+            //                 ItemLine.SetFilter("NXT Tab Document Line No.", '%1', 0);
+            //                 if ItemLine.FindFirst() then begin
+            //                     repeat
+            //                         Line += 1;
+            //                         ItemLine."NXT Tab Document Line No." := Line;
+            //                         ItemLine.Modify;
+            //                     until ItemLine.Next = 0;
+            //                 end;
+
+            //                 Line := 0;
+            //                 ItemLine.Reset();
+            //                 ItemLine.SetCurrentKey("Entry No.");
+            //                 ItemLine.SetFilter("Document No.", '%1', d."Document No.");
+            //                 ItemLine.SetFilter("Entry Type", '%1', ItemLine."Entry Type"::"Positive Adjmt.");
+            //                 ItemLine.SetFilter("NXT Tab Document Line No.", '%1', 0);
+            //                 if ItemLine.FindFirst() then begin
+            //                     repeat
+            //                         Line += 1;
+            //                         ItemLine."NXT Tab Document Line No." := Line;
+            //                         ItemLine.Modify;
+            //                     until ItemLine.Next = 0;
+            //                 end;
+            //             until d.Next = 0;
+            //         end;
+            //     end;
+            // }
         }
     }
 
