@@ -1,0 +1,60 @@
+//Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0021
+table 61000 "NXT Shipping to Address"
+{
+    DataClassification = ToBeClassified;
+
+    fields
+    {
+        //Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0021
+        field(1; "NXT Code"; Code[20])
+        {
+            DataClassification = ToBeClassified;
+        }
+        field(2; "NXT Address"; Text[100])
+        {
+            DataClassification = ToBeClassified;
+        }
+        field(3; "NXT Address 2"; Text[50])
+        {
+            DataClassification = ToBeClassified;
+        }
+        //Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0021
+    }
+
+    keys
+    {
+        key(Key1; "NXT Code")
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+        // Add changes to field groups here
+    }
+
+    var
+        myInt: Integer;
+
+    trigger OnInsert()
+    begin
+
+    end;
+
+    trigger OnModify()
+    begin
+
+    end;
+
+    trigger OnDelete()
+    begin
+
+    end;
+
+    trigger OnRename()
+    begin
+
+    end;
+
+}
