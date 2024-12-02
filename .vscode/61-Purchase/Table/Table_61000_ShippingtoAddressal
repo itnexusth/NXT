@@ -6,17 +6,159 @@ table 61000 "NXT Shipping to Address"
     fields
     {
         //Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0021
-        field(1; "NXT Code"; Code[20])
+        field(1; "NXT Code"; Code[10])
         {
-            DataClassification = ToBeClassified;
+            NotBlank = true;
         }
-        field(2; "NXT Address"; Text[100])
+        field(2; "NXT Name"; Text[100])
         {
-            DataClassification = ToBeClassified;
         }
-        field(3; "NXT Address 2"; Text[50])
+        field(3; "Name 2"; Text[50])
         {
-            DataClassification = ToBeClassified;
+        }
+        field(4; "NXT Address"; Text[100])
+        {
+        }
+        field(5; "NXT Address 2"; Text[50])
+        {
+        }
+        field(7; "NXT City"; Text[30])
+        {
+            TableRelation = if ("Country/Region Code" = const('')) "Post Code".City
+            else
+            if ("Country/Region Code" = filter(<> '')) "Post Code".City where("Country/Region Code" = field("Country/Region Code"));
+            ValidateTableRelation = false;
+
+            trigger OnLookup()
+            begin
+                OnBeforeLookupCity(Rec, PostCode);
+
+                PostCode.LookupPostCode(City, "Post Code", County, "Country/Region Code");
+
+                OnAfterLookupCity(Rec, PostCode, xRec);
+            end;
+
+            trigger OnValidate()
+            var
+                IsHandled: Boolean;
+            begin
+                IsHandled := false;
+                OnBeforeValidateCity(Rec, PostCode, CurrFieldNo, IsHandled);
+                if not IsHandled then
+                    PostCode.ValidateCity(City, "Post Code", County, "Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed);
+                OnAfterValidateCity(Rec, PostCode);
+            end;
+        }
+        field(8; "NXT Contact"; Text[100])
+        {
+        }
+        field(9; "NXT Phone No."; Text[30])
+        {
+            ExtendedDatatype = PhoneNo;
+        }
+        field(10; "NXT Telex No."; Text[30])
+        {
+        }
+        field(29; "NXT Salesperson Code"; Code[20])
+        {
+            TableRelation = "Salesperson/Purchaser" where(Blocked = const(false));
+
+            trigger OnValidate()
+            begin
+                ValidateSalesPersonCode();
+            end;
+        }
+        field(30; "NXT Shipment Method Code"; Code[10])
+        {
+            TableRelation = "Shipment Method";
+        }
+        field(31; "NXT Shipping Agent Code"; Code[10])
+        {
+            AccessByPermission = TableData "Shipping Agent Services" = R;
+            TableRelation = "Shipping Agent";
+
+            trigger OnValidate()
+            begin
+                if "Shipping Agent Code" <> xRec."Shipping Agent Code" then
+                    Validate("Shipping Agent Service Code", '');
+            end;
+        }
+        field(32; "NXT Place of Export"; Code[20])
+        {
+        }
+        field(35; "NXT Country/Region Code"; Code[10])
+        {
+            TableRelation = "Country/Region";
+
+            trigger OnValidate()
+            begin
+                PostCode.CheckClearPostCodeCityCounty(City, "Post Code", County, "Country/Region Code", xRec."Country/Region Code");
+            end;
+        }
+        field(54; "NXT Last Date Modified"; Date)
+        {
+            Editable = false;
+        }
+        field(83; "NXT Location Code"; Code[10])
+        {
+            TableRelation = Location where("Use As In-Transit" = const(false));
+        }
+        field(84; "NXT Fax No."; Text[30])
+        {
+        }
+        field(91; "NXT Post Code"; Code[20])
+        {
+            TableRelation = if ("Country/Region Code" = const('')) "Post Code"
+            else
+            if ("Country/Region Code" = filter(<> '')) "Post Code" where("Country/Region Code" = field("Country/Region Code"));
+            ValidateTableRelation = false;
+
+            trigger OnLookup()
+            begin
+                OnBeforeLookupPostCode(Rec, PostCode);
+
+                PostCode.LookupPostCode(City, "Post Code", County, "Country/Region Code");
+
+                OnAfterLookupPostCode(Rec, PostCode, xRec);
+            end;
+
+            trigger OnValidate()
+            var
+                IsHandled: Boolean;
+            begin
+                IsHandled := false;
+                OnBeforeValidatePostCode(Rec, PostCode, CurrFieldNo, IsHandled);
+                if not IsHandled then
+                    PostCode.ValidatePostCode(City, "Post Code", County, "Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed);
+                OnAfterValidatePostCode(Rec, PostCode);
+            end;
+        }
+        field(92; "NXT County"; Text[30])
+        {
+        }
+        field(102; "NXT E-Mail"; Text[80])
+        {
+            ExtendedDatatype = EMail;
+
+            trigger OnValidate()
+            begin
+                ValidateEmail()
+            end;
+        }
+        field(108; "NXT Tax Area Code"; Code[20])
+        {
+            TableRelation = "Tax Area";
+        }
+        field(109; "NXT Tax Liable"; Boolean)
+        {
+        }
+        field(5792; "NXT Shipping Agent Service Code"; Code[10])
+        {
+            TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("Shipping Agent Code"));
+        }
+        field(5900; "NXT Service Zone Code"; Code[10])
+        {
+            TableRelation = "Service Zone";
         }
         //Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0021
     }
