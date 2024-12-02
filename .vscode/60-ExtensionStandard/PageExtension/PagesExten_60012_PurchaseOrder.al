@@ -1,0 +1,48 @@
+pageextension 60012 "NXT Purchase Order" extends "Purchase Order"
+{
+    layout
+    {
+        // Add changes to page layout here
+        addafter("BWK Cancel Remark")
+        {
+            //Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0021
+            // field(nxt)
+            // {
+            //     ApplicationArea = All;
+            // }
+            //Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0021
+        }
+    }
+
+    actions
+    {
+        // Add changes to page actions here
+        addafter("BWK Purchase Order")
+        {
+            //Customize BW.WW LEK Wannarat ASB2412-0022 02-12-2024
+            action("NXT Purchase Order")
+            {
+                Caption = 'NXT Purchase Order (TH)';
+                Image = PrintReport;
+                ApplicationArea = all;
+                PromotedCategory = Category10;
+                Promoted = true;
+                PromotedIsBig = true;
+                trigger OnAction()
+                var
+
+                    PurchaseHeader: Record "Purchase Header";
+                begin
+                    PurchaseHeader.reset;
+                    PurchaseHeader.SetRange("Document Type", Rec."Document Type");
+                    PurchaseHeader.SetRange("No.", Rec."No.");
+                    REPORT.RunModal(REPORT::"NXT PurchaseOrder", true, true, PurchaseHeader);
+                end;
+            }
+            //Customize BW.WW LEK Wannarat ASB2412-0022 02-12-2024
+        }
+    }
+
+    var
+        myInt: Integer;
+}
