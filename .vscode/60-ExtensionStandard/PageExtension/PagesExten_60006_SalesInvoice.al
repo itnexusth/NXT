@@ -22,7 +22,49 @@ pageextension 60006 "NXT Sales Invoice" extends "Sales Invoice"
 
     actions
     {
-        // Add changes to page actions here
+        addafter("BWK AR Voucher")
+        {
+            action("NXT AR Voucher")
+            {
+                ApplicationArea = All;
+                Caption = 'NXT AR Voucher';
+                Promoted = true;
+                PromotedCategory = Report;
+                // PromotedIsBig = true;
+                Image = PrintReport;
+
+                trigger OnAction()
+                var
+                    NXTARVoucher: Report "NXT AR Voucher";
+                    SalesHeader: Record "Sales Header";
+                begin
+                    SalesHeader.reset;
+                    SalesHeader.Copy(Rec);
+                    NXTARVoucher."BWK SetGLEntry"(SalesHeader);
+                    NXTARVoucher.RunModal();
+                end;
+            }
+            action("NXT Sales Invoice")
+            {
+                ApplicationArea = All;
+                Caption = 'NXT Sales Invoice Preprint';
+                Promoted = true;
+                PromotedCategory = Report;
+                // PromotedIsBig = true;
+                Image = PrintReport;
+
+                trigger OnAction()
+                var
+                    RecSalesHeader: Record "Sales Header";
+                begin
+                    RecSalesHeader.RESET;
+                    RecSalesHeader.SetRange("Document Type", Rec."Document Type");
+                    RecSalesHeader.SetRange("No.", Rec."No.");
+                    Report.Run(Report::"NXT - Report Sales Invoice", TRUE, TRUE, RecSalesHeader);
+                end;
+            }
+        }
+
     }
 
     var
