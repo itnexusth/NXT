@@ -109,4 +109,12 @@ codeunit 60001 "NXT EventSubscriber"
         TransferReceiptHeader."NXT Head Office" := TransferHeader."NXT Head Office";
         TransferReceiptHeader."NXT Transfer to Customer No." := TransferHeader."NXT Transfer to Customer No.";
     end;
+
+    //Customize BW.Mongkol 06-01-2025 Onsite support Golive
+    [EventSubscriber(ObjectType::Table, Database::Customer, 'OnAftervalidateEvent', 'Search Name', false, false)]
+    local procedure OnAftervalidateEvent_SearchName(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer)
+    begin
+        Rec."NXT_Search Name" := Rec."Search Name";
+    end;
+    //Customize BW.Mongkol 06-01-2025 Onsite support Golive
 }
