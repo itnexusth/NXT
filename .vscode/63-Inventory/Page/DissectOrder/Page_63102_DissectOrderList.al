@@ -51,7 +51,11 @@ page 63102 "NXT Dissect Order List"
                     ApplicationArea = All;
                 }
 
-                field("Location Code"; Rec."Location Code")
+                field("Location Code Output"; Rec."Location Code Output")
+                {
+                    ApplicationArea = All;
+                }
+                field("Location Code Consumption"; Rec."Location Code Consumption")
                 {
                     ApplicationArea = All;
                 }

@@ -57,7 +57,19 @@ tableextension 60004 "NXT Item Ledger Entry" extends "Item Ledger Entry"
             Caption = 'Unit Price';
             DataClassification = CustomerContent;
         }
-
+        //Customize BW.WW LEK Wannarat 19-12-2024 ASB2412-0015
+        field(60009; "NXT Return Case"; Code[20])
+        {
+            TableRelation = "NXT Return Cases"."NXT Code";
+            DataClassification = ToBeClassified;
+        }
+        //Customize BW.WW LEK Wannarat 19-12-2024 ASB2412-001
+        //Customize BW.WW LEK Wannarat 02-01-2025 ASB2411-0574
+        field(60010; "NXT Production"; Boolean)
+        {
+            DataClassification = SystemMetadata;
+        }
+        //Customize BW.WW LEK Wannarat 02-01-2025 ASB2411-0574
     }
 
     var

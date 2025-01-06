@@ -6,10 +6,10 @@ pageextension 60012 "NXT Purchase Order" extends "Purchase Order"
         addafter("BWK Cancel Remark")
         {
             //Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0021
-            // field(nxt)
-            // {
-            //     ApplicationArea = All;
-            // }
+            field("NXT Shipping to Address"; Rec."NXT Shipping to Address")
+            {
+                ApplicationArea = All;
+            }
             //Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0021
         }
     }

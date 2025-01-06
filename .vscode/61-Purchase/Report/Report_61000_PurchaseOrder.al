@@ -18,7 +18,7 @@ report 61000 "NXT PurchaseOrder"
                 column(Shortcut_Dimension_1_Code; "Shortcut Dimension 1 Code") { }
                 column(companyInfor_Picture; companyInfor.Picture) { }
                 column(PostingDate; format("Posting Date", 0, '<Day,2>/<Month,2>/<Year4>')) { }
-                column(OrderDate; format("Order Date", 0, '<Day,2>/<Month,2>/<Year4>')) { }
+                column(OrderDate; format("Document Date", 0, '<Day,2>/<Month,2>/<Year4>')) { }
                 column(DocumentNo; "No.") { }
                 column(ExchangeRate; ExchangeRate) { }
                 column(ComText_1; ComText[1]) { }
@@ -69,6 +69,9 @@ report 61000 "NXT PurchaseOrder"
                 column(ApproveSplitDate_2; ApproveSplitDate[2]) { }
                 column(ApproveSplitDate_3; ApproveSplitDate[3]) { }
                 column(UserSetupSender_Signature; UserSetupSender."BWK Signature") { }//Insert 20241015 by NM for ASB2410-0300 >>>
+                column(NXT_Shipping_to_Address1; shiptextaddress) { }//Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0021
+                column(NXT_Shipping_to_Address2; shiptextaddress2) { }//Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0021
+                column(NXT_Shipping_to_Address; shiptextname) { }//Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0021
 
                 dataitem("Purchase Line"; "Purchase Line")
                 {
@@ -173,7 +176,8 @@ report 61000 "NXT PurchaseOrder"
                     else
                         AmtText := FunctionCenter."BWK NumberEngToText"(TotalAmt[5], "Currency Code");
 
-                    NewDate := DT2Date("BWK Create DateTime");
+                    // NewDate := DT2Date("BWK Create DateTime");
+                    NewDate := PurchaseHeader."Document Date";
                     SplitDate[1] := Format(NewDate, 0, '<Day,2>');
                     SplitDate[2] := Format(NewDate, 0, '<Month,2>');
                     SplitDate[3] := Format(NewDate, 0, '<Year4>');
@@ -231,6 +235,17 @@ report 61000 "NXT PurchaseOrder"
                     if PurchaserCode.FindFirst() then
                         PurchaserName := PurchaserCode.Name;
                     //Customize BW.WW LEK Wannarat ASB2412-0022 02-12-2024
+
+                    //Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0021
+                    shippingAddress.Reset();
+                    shippingAddress.SetFilter("NXT Code", '%1', PurchaseHeader."NXT Shipping to Address");
+                    if shippingAddress.FindFirst() then begin
+                        shiptextAddress := shippingAddress."NXT Address";
+                        shiptextAddress2 := shippingAddress."NXT Address 2";
+                        shiptextname := shippingAddress."NXT Name";
+                    end;
+                    //Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0021
+
                 end;
             }
             trigger OnPreDataItem()
@@ -337,4 +352,8 @@ report 61000 "NXT PurchaseOrder"
         UserSetupSender: Record "User Setup";//Insert 20241015 by NM for ASB2410-0300
         PurchaserName: Text[250];
         PurchaserCode: Record "Salesperson/Purchaser";
+        shiptextAddress: Text[100];
+        shiptextAddress2: Text[50];
+        shiptextname: Text[50];
+        shippingAddress: Record "NXT Shipping to Address";
 }

@@ -1,5 +1,19 @@
 codeunit 60001 "NXT EventSubscriber"
 {
+    EventSubscriberInstance = StaticAutomatic; //ทุกครั้งที่ไป Std. ให้เข้า Event ของเราด้วย
+    Permissions = tabledata "Item Ledger Entry" = rimd;
+
+    trigger OnRun()
+    var
+        itemled: Record "Item Ledger Entry";
+    begin
+        itemled.Reset();
+        itemled.SetFilter("Entry Type", '%1|%2', itemled."Entry Type"::"Assembly Consumption", itemled."Entry Type"::"Negative Adjmt.");
+        itemled.SetFilter("NXT Production", '%1', true);
+        if itemled.FindFirst() then begin
+            itemled.ModifyAll("NXT Production", false);
+        end;
+    end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnAfterInitItemLedgEntry', '', false, false)]
     local procedure ItemJnlPostLineOnAfterInitItemLedgEntry(var NewItemLedgEntry: Record "Item Ledger Entry"; ItemJournalLine: Record "Item Journal Line")
@@ -11,11 +25,49 @@ codeunit 60001 "NXT EventSubscriber"
 
         NewItemLedgEntry."NXT Tab Document Line No." := ItemJournalLine."NXT Tab Document Line No.";
         NewItemLedgEntry."NXT Costing Method" := ItemJournalLine."NXT Costing Method";
-        
+
         if lRecItem.get(ItemJournalLine."Item No.") then begin
             NewItemLedgEntry."NXT Base Unit of Measure" := lRecItem."Base Unit of Measure";
         end;
 
+        NewItemLedgEntry."NXT Production" := ItemJournalLine."NXT Production";//Customize BW.WW LEK Wannarat 02-01-2025 ASB2411-0574
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnAfterInsertItemLedgEntry', '', false, false)]
+    local procedure ItemJnlPostLineOnAfterInsertItemLedgEntry(var ItemLedgerEntry: Record "Item Ledger Entry"; ItemJournalLine: Record "Item Journal Line"; var ItemLedgEntryNo: Integer; var ValueEntryNo: Integer; var ItemApplnEntryNo: Integer; GlobalValueEntry: Record "Value Entry"; TransferItem: Boolean; var InventoryPostingToGL: Codeunit "Inventory Posting To G/L"; var OldItemLedgerEntry: Record "Item Ledger Entry")
+    var
+        LRecReturnReceiptHeader: Record "Return Receipt Header";
+        LRecReturnReceiptLine: Record "Return Receipt Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+    begin
+        //Customize BW.WW LEK Wannarat 19-12-2024 ASB2412-0015
+        case ItemLedgerEntry."Document Type" of
+            ItemLedgerEntry."Document Type"::"Sales Return Receipt":
+                begin
+                    If LRecReturnReceiptHeader.Get(ItemJournalLine."Document No.") then begin
+                        SalesLine.Reset();
+                        SalesLine.SetFilter("Document No.", '%1', LRecReturnReceiptHeader."Return Order No.");
+                        SalesLine.SetFilter("Line No.", '%1', ItemJournalLine."Document Line No.");
+                        if SalesLine.FindFirst() then begin
+                            repeat
+                                ItemLedgerEntry."NXT Return Case" := SalesLine."NXT Return Case";
+                                ItemLedgerEntry.Modify(true);
+                            until SalesLine.Next = 0;
+                        end;
+                    end;
+                end;
+            ItemLedgerEntry."Document Type"::"Posted Assembly":
+                begin
+                    if ItemLedgerEntry."Entry Type" = ItemLedgerEntry."Entry Type"::"Assembly Output" then begin
+                        //Customize BW.WW LEK Wannarat 02-01-2025 ASB2411-0574
+                        ItemLedgerEntry."NXT Production" := true;
+                        ItemLedgerEntry.Modify(true);
+                        //Customize BW.WW LEK Wannarat 02-01-2025 ASB2411-0574
+                    end;
+                end;
+        end;
+        //Customize BW.WW LEK Wannarat 19-12-2024 ASB2412-0015
     end;
 
 
@@ -46,7 +98,7 @@ codeunit 60001 "NXT EventSubscriber"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Receipt Header", 'OnAfterCopyFromTransferHeader', '', false, false)]
-    local procedure MyProcedure(var TransferReceiptHeader: Record "Transfer Receipt Header"; TransferHeader: Record "Transfer Header")
+    local procedure OnAfterCopyFromTransferHeaderReceipt(var TransferReceiptHeader: Record "Transfer Receipt Header"; TransferHeader: Record "Transfer Header")
     begin
         TransferReceiptHeader."NXT Branch Code" := TransferHeader."NXT Branch Code";
         TransferReceiptHeader."NXT Customer Address" := TransferHeader."NXT Customer Address";

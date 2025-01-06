@@ -38,13 +38,6 @@ page 63100 "NXT Production Role Center"
                     RunObject = page "NXT Dissect Order List";
                 }
 
-                action("Posted Dissect Order")
-                {
-                    ApplicationArea = All;
-                    Image = List;
-                    RunObject = page "NXT Posted Dissect Order List";
-                }
-
                 action("Assembly Order")
                 {
                     ApplicationArea = All;
@@ -52,7 +45,14 @@ page 63100 "NXT Production Role Center"
                     RunObject = page "Assembly Orders";
                 }
 
-
+                //Customize BW.WW LEK Wannarat 13-12-2024 ASB2412-0189
+                action("Transfer Order")
+                {
+                    ApplicationArea = All;
+                    Image = TransferOrder;
+                    RunObject = page "Assembly Orders";
+                }
+                //Customize BW.WW LEK Wannarat 13-12-2024 ASB2412-0189
             }
 
             group("Production History")
@@ -65,8 +65,74 @@ page 63100 "NXT Production Role Center"
                     Image = AssemblyOrder;
                     RunObject = page "Posted Assembly Orders";
                 }
-            }
+                //Customize BW.WW LEK Wannarat 13-12-2024 ASB2412-0189
+                action("Posted Dissect Order")
+                {
+                    ApplicationArea = All;
+                    Image = List;
+                    RunObject = page "NXT Posted Dissect Order List";
+                }
+                //Customize BW.WW LEK Wannarat 13-12-2024 ASB2412-0189
 
+            }
+            group("BWK QC")
+            {
+                Caption = 'QC';
+                action("BWK Quality Order")
+                {
+                    Caption = 'Quality Order';
+                    ApplicationArea = all;
+                    RunObject = page "BWK Quality Orders List";
+                }
+                action("BWK Lot No. Information")
+                {
+                    Caption = 'Lot No. Information';
+                    ApplicationArea = all;
+                    RunObject = page "Lot No. Information List";
+                }
+                group("BWK Master")
+                {
+                    Caption = 'Master';
+                    action("BWK QC Unit")
+                    {
+                        Caption = 'Unit';
+                        ApplicationArea = all;
+                        RunObject = page "BWK QC Unit";
+                    }
+                    action("BWK Test List")
+                    {
+                        Caption = 'Test List';
+                        ApplicationArea = all;
+                        RunObject = page "BWK Test List";
+                    }
+                    action("BWK Test Group")
+                    {
+                        Caption = 'Test Group';
+                        ApplicationArea = all;
+                        RunObject = page "BWK Test Group List";
+                    }
+
+                    action("BWK Test Variables List")
+                    {
+                        Caption = 'Test Variables';
+                        ApplicationArea = all;
+                        RunObject = page "BWK Test Variables List";
+                    }
+                    action("BWK Test Option List")
+                    {
+                        Caption = 'Test List Option';
+                        ApplicationArea = all;
+                        RunObject = page "BWK Test Option List";
+                    }
+                    action("BWK Item Sampling")
+                    {
+                        Caption = 'Item Sampling';
+                        ApplicationArea = all;
+                        RunObject = page "BWK Item Sampling List";
+                    }
+
+                }
+            }
 
             group("Production Setup")
             {
@@ -144,6 +210,18 @@ page 63100 "NXT Production Role Center"
                         RunObject = report "BWK Report Stock Card Cost";
                     }
 
+                }
+                //Customize BW.WW LEK Wannarat 01-12-2024 ASB2411-0184
+                action("NXT Yield% Dissect Report")
+                {
+                    ApplicationArea = all;
+                    RunObject = report "NXT Yield% Dissect Report";
+                }
+                //Customize BW.WW LEK Wannarat 01-12-2024 ASB2411-0184
+                action("NXT Assembly Packing-List")
+                {
+                    ApplicationArea = all;
+                    RunObject = Report "NXT Assembly Packing-List";
                 }
             }
         }
