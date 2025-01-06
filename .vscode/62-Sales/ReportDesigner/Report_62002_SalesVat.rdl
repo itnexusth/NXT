@@ -11,6 +11,109 @@
       <rd:DataSourceID>18efe117-3666-4f16-9df2-c9072458c8f8</rd:DataSourceID>
     </DataSource>
   </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+      <Fields>
+        <Field Name="VATRegis">
+          <DataField>VATRegis</DataField>
+        </Field>
+        <Field Name="Name_CompanyInformation">
+          <DataField>Name_CompanyInformation</DataField>
+        </Field>
+        <Field Name="Address_CompanyInformation">
+          <DataField>Address_CompanyInformation</DataField>
+        </Field>
+        <Field Name="Address2_CompanyInformation">
+          <DataField>Address2_CompanyInformation</DataField>
+        </Field>
+        <Field Name="City">
+          <DataField>City</DataField>
+        </Field>
+        <Field Name="PostCode">
+          <DataField>PostCode</DataField>
+        </Field>
+        <Field Name="VATRegistrationNo_CompanyInformation">
+          <DataField>VATRegistrationNo_CompanyInformation</DataField>
+        </Field>
+        <Field Name="YesrPS">
+          <DataField>YesrPS</DataField>
+        </Field>
+        <Field Name="MonthName_TaxReportHeader">
+          <DataField>MonthName_TaxReportHeader</DataField>
+        </Field>
+        <Field Name="var_BrandNo">
+          <DataField>var_BrandNo</DataField>
+        </Field>
+        <Field Name="var_BrandName">
+          <DataField>var_BrandName</DataField>
+        </Field>
+        <Field Name="LineNo">
+          <DataField>LineNo</DataField>
+        </Field>
+        <Field Name="TaxInvoiceNo_TaxReportLine">
+          <DataField>TaxInvoiceNo_TaxReportLine</DataField>
+        </Field>
+        <Field Name="TaxInvoiceDate_TaxReportLine">
+          <DataField>TaxInvoiceDate_TaxReportLine</DataField>
+        </Field>
+        <Field Name="TaxInvoiceName_TaxReportLine">
+          <DataField>TaxInvoiceName_TaxReportLine</DataField>
+        </Field>
+        <Field Name="Establishment_TaxReportLine">
+          <DataField>Establishment_TaxReportLine</DataField>
+        </Field>
+        <Field Name="BranchNo_TaxReportLine">
+          <DataField>BranchNo_TaxReportLine</DataField>
+        </Field>
+        <Field Name="VATRegistrationNo_TaxReportLine">
+          <DataField>VATRegistrationNo_TaxReportLine</DataField>
+        </Field>
+        <Field Name="Description_TaxReportLine">
+          <DataField>Description_TaxReportLine</DataField>
+        </Field>
+        <Field Name="BaseAmount_TaxReportLine">
+          <DataField>BaseAmount_TaxReportLine</DataField>
+        </Field>
+        <Field Name="BaseAmount_TaxReportLineFormat">
+          <DataField>BaseAmount_TaxReportLineFormat</DataField>
+        </Field>
+        <Field Name="VATAmount_TaxReportLine">
+          <DataField>VATAmount_TaxReportLine</DataField>
+        </Field>
+        <Field Name="VATAmount_TaxReportLineFormat">
+          <DataField>VATAmount_TaxReportLineFormat</DataField>
+        </Field>
+        <Field Name="Var_EstablishmentLine">
+          <DataField>Var_EstablishmentLine</DataField>
+        </Field>
+        <Field Name="Var_Branch">
+          <DataField>Var_Branch</DataField>
+        </Field>
+        <Field Name="VoucherNo_TaxReportLine">
+          <DataField>VoucherNo_TaxReportLine</DataField>
+        </Field>
+        <Field Name="SequenceNo_TaxReportLine">
+          <DataField>SequenceNo_TaxReportLine</DataField>
+        </Field>
+        <Field Name="EntryNo_TaxReportLine">
+          <DataField>EntryNo_TaxReportLine</DataField>
+        </Field>
+        <Field Name="var_Row">
+          <DataField>var_Row</DataField>
+        </Field>
+        <Field Name="BWK_Customer_No_">
+          <DataField>BWK_Customer_No_</DataField>
+        </Field>
+        <Field Name="NXT_Ship_to_address">
+          <DataField>NXT_Ship_to_address</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -19,40 +122,40 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>0.26793in</Width>
+                  <Width>0.44053in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.62526in</Width>
+                  <Width>0.76473in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.6in</Width>
+                  <Width>0.84129in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.5in</Width>
+                  <Width>2.1341in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.78319in</Width>
+                  <Width>0.84934in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.3in</Width>
+                  <Width>0.45797in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.3in</Width>
+                  <Width>0.5in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.61414in</Width>
+                  <Width>0.82833in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.6in</Width>
+                  <Width>0.79167in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.65in</Width>
+                  <Width>0.725in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.54358in</Width>
+                  <Width>0.67142in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.10247in</Width>
+                  <Width>2.21459in</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -1713,7 +1816,7 @@
                                 </TextRun>
                               </TextRuns>
                               <Style>
-                                <TextAlign>Right</TextAlign>
+                                <TextAlign>Left</TextAlign>
                               </Style>
                             </Paragraph>
                           </Paragraphs>
@@ -2390,7 +2493,7 @@
             </SortExpressions>
             <Top>0.06458in</Top>
             <Height>1.67655in</Height>
-            <Width>7.88657in</Width>
+            <Width>11.21897in</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -2406,7 +2509,7 @@
           </Border>
         </Style>
       </Body>
-      <Width>20.23001cm</Width>
+      <Width>28.49619cm</Width>
       <Page>
         <PageHeader>
           <Height>5.05566cm</Height>
@@ -2436,7 +2539,7 @@
               <Top>0.91541in</Top>
               <Left>1.50708in</Left>
               <Height>0.23958in</Height>
-              <Width>4.45151in</Width>
+              <Width>5.70576in</Width>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -2464,7 +2567,7 @@
               </Paragraphs>
               <rd:DefaultName>TotalPages</rd:DefaultName>
               <Top>0.21125in</Top>
-              <Left>6.93831in</Left>
+              <Left>10.27071in</Left>
               <Height>0.36111in</Height>
               <Width>0.94826in</Width>
               <ZIndex>1</ZIndex>
@@ -2499,7 +2602,7 @@
               <Top>1.15499in</Top>
               <Left>1.50708in</Left>
               <Height>0.25in</Height>
-              <Width>4.45151in</Width>
+              <Width>5.70576in</Width>
               <ZIndex>2</ZIndex>
               <Style>
                 <Border>
@@ -2533,7 +2636,7 @@
               </Paragraphs>
               <rd:DefaultName>Textbox11</rd:DefaultName>
               <Top>0.18625in</Top>
-              <Left>2.01919in</Left>
+              <Left>3.62638in</Left>
               <Height>0.33333in</Height>
               <Width>4.5625in</Width>
               <ZIndex>3</ZIndex>
@@ -2637,7 +2740,7 @@
               </Paragraphs>
               <rd:DefaultName>Textbox13</rd:DefaultName>
               <Top>0.51958in</Top>
-              <Left>3.04225in</Left>
+              <Left>4.64944in</Left>
               <Height>0.25in</Height>
               <Width>0.59722in</Width>
               <ZIndex>6</ZIndex>
@@ -2673,7 +2776,7 @@
               </Paragraphs>
               <rd:DefaultName>Textbox13</rd:DefaultName>
               <Top>0.51958in</Top>
-              <Left>4.68189in</Left>
+              <Left>6.28908in</Left>
               <Height>0.25in</Height>
               <Width>0.35764in</Width>
               <ZIndex>7</ZIndex>
@@ -2707,7 +2810,7 @@
               </Paragraphs>
               <rd:DefaultName>Textbox13</rd:DefaultName>
               <Top>0.96736in</Top>
-              <Left>6.2113in</Left>
+              <Left>9.5437in</Left>
               <Height>0.25in</Height>
               <Width>1.67527in</Width>
               <ZIndex>8</ZIndex>
@@ -2743,7 +2846,7 @@
               </Paragraphs>
               <rd:DefaultName>YesrPS</rd:DefaultName>
               <Top>0.51958in</Top>
-              <Left>5.11607in</Left>
+              <Left>6.72326in</Left>
               <Height>0.25in</Height>
               <Width>0.48958in</Width>
               <ZIndex>9</ZIndex>
@@ -2778,7 +2881,7 @@
               </Paragraphs>
               <rd:DefaultName>MonthName_TaxReportHeader</rd:DefaultName>
               <Top>0.51958in</Top>
-              <Left>3.65336in</Left>
+              <Left>5.26055in</Left>
               <Height>0.25in</Height>
               <Width>1in</Width>
               <ZIndex>10</ZIndex>
@@ -2811,7 +2914,7 @@
               </Paragraphs>
               <rd:DefaultName>VATRegistrationNo_CompanyInformation</rd:DefaultName>
               <Top>1.21736in</Top>
-              <Left>6.2113in</Left>
+              <Left>9.5437in</Left>
               <Height>0.25in</Height>
               <Width>1.67527in</Width>
               <ZIndex>11</ZIndex>
@@ -2858,7 +2961,7 @@
               </Paragraphs>
               <rd:DefaultName>VATRegistrationNo_CompanyInformation</rd:DefaultName>
               <Top>1.46736in</Top>
-              <Left>6.2113in</Left>
+              <Left>9.5437in</Left>
               <Height>0.40291in</Height>
               <Width>1.67527in</Width>
               <ZIndex>12</ZIndex>
@@ -2893,7 +2996,7 @@
               <Top>1.34249in</Top>
               <Left>1.50708in</Left>
               <Height>0.52778in</Height>
-              <Width>4.45151in</Width>
+              <Width>5.70576in</Width>
               <ZIndex>13</ZIndex>
               <Style>
                 <Border>
@@ -2921,7 +3024,7 @@
               </Paragraphs>
               <rd:DefaultName>Textbox69</rd:DefaultName>
               <Top>1.78654cm</Top>
-              <Left>19.09293cm</Left>
+              <Left>27.55723cm</Left>
               <Height>0.6cm</Height>
               <Width>0.93896cm</Width>
               <ZIndex>14</ZIndex>
@@ -2956,18 +3059,25 @@
             </Border>
           </Style>
         </PageFooter>
-        <PageHeight>29.7cm</PageHeight>
-        <PageWidth>21cm</PageWidth>
+        <PageHeight>21cm</PageHeight>
+        <PageWidth>29.7cm</PageWidth>
         <InteractiveHeight>11.69in</InteractiveHeight>
         <InteractiveWidth>8.27in</InteractiveWidth>
         <LeftMargin>0.5cm</LeftMargin>
+        <RightMargin>0.5cm</RightMargin>
         <TopMargin>0.5cm</TopMargin>
-        <BottomMargin>0.5cm</BottomMargin>
+        <BottomMargin>0cm</BottomMargin>
         <ColumnSpacing>1.27cm</ColumnSpacing>
         <Style />
       </Page>
     </ReportSection>
   </ReportSections>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>4</NumberOfColumns>
+      <NumberOfRows>2</NumberOfRows>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -3024,107 +3134,4 @@ End Function</Code>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Fields>
-        <Field Name="VATRegis">
-          <DataField>VATRegis</DataField>
-        </Field>
-        <Field Name="Name_CompanyInformation">
-          <DataField>Name_CompanyInformation</DataField>
-        </Field>
-        <Field Name="Address_CompanyInformation">
-          <DataField>Address_CompanyInformation</DataField>
-        </Field>
-        <Field Name="Address2_CompanyInformation">
-          <DataField>Address2_CompanyInformation</DataField>
-        </Field>
-        <Field Name="City">
-          <DataField>City</DataField>
-        </Field>
-        <Field Name="PostCode">
-          <DataField>PostCode</DataField>
-        </Field>
-        <Field Name="VATRegistrationNo_CompanyInformation">
-          <DataField>VATRegistrationNo_CompanyInformation</DataField>
-        </Field>
-        <Field Name="YesrPS">
-          <DataField>YesrPS</DataField>
-        </Field>
-        <Field Name="MonthName_TaxReportHeader">
-          <DataField>MonthName_TaxReportHeader</DataField>
-        </Field>
-        <Field Name="var_BrandNo">
-          <DataField>var_BrandNo</DataField>
-        </Field>
-        <Field Name="var_BrandName">
-          <DataField>var_BrandName</DataField>
-        </Field>
-        <Field Name="LineNo">
-          <DataField>LineNo</DataField>
-        </Field>
-        <Field Name="TaxInvoiceNo_TaxReportLine">
-          <DataField>TaxInvoiceNo_TaxReportLine</DataField>
-        </Field>
-        <Field Name="TaxInvoiceDate_TaxReportLine">
-          <DataField>TaxInvoiceDate_TaxReportLine</DataField>
-        </Field>
-        <Field Name="TaxInvoiceName_TaxReportLine">
-          <DataField>TaxInvoiceName_TaxReportLine</DataField>
-        </Field>
-        <Field Name="Establishment_TaxReportLine">
-          <DataField>Establishment_TaxReportLine</DataField>
-        </Field>
-        <Field Name="BranchNo_TaxReportLine">
-          <DataField>BranchNo_TaxReportLine</DataField>
-        </Field>
-        <Field Name="VATRegistrationNo_TaxReportLine">
-          <DataField>VATRegistrationNo_TaxReportLine</DataField>
-        </Field>
-        <Field Name="Description_TaxReportLine">
-          <DataField>Description_TaxReportLine</DataField>
-        </Field>
-        <Field Name="BaseAmount_TaxReportLine">
-          <DataField>BaseAmount_TaxReportLine</DataField>
-        </Field>
-        <Field Name="BaseAmount_TaxReportLineFormat">
-          <DataField>BaseAmount_TaxReportLineFormat</DataField>
-        </Field>
-        <Field Name="VATAmount_TaxReportLine">
-          <DataField>VATAmount_TaxReportLine</DataField>
-        </Field>
-        <Field Name="VATAmount_TaxReportLineFormat">
-          <DataField>VATAmount_TaxReportLineFormat</DataField>
-        </Field>
-        <Field Name="Var_EstablishmentLine">
-          <DataField>Var_EstablishmentLine</DataField>
-        </Field>
-        <Field Name="Var_Branch">
-          <DataField>Var_Branch</DataField>
-        </Field>
-        <Field Name="VoucherNo_TaxReportLine">
-          <DataField>VoucherNo_TaxReportLine</DataField>
-        </Field>
-        <Field Name="SequenceNo_TaxReportLine">
-          <DataField>SequenceNo_TaxReportLine</DataField>
-        </Field>
-        <Field Name="EntryNo_TaxReportLine">
-          <DataField>EntryNo_TaxReportLine</DataField>
-        </Field>
-        <Field Name="var_Row">
-          <DataField>var_Row</DataField>
-        </Field>
-        <Field Name="BWK_Customer_No_">
-          <DataField>BWK_Customer_No_</DataField>
-        </Field>
-        <Field Name="NXT_Ship_to_address">
-          <DataField>NXT_Ship_to_address</DataField>
-        </Field>
-      </Fields>
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-    </DataSet>
-  </DataSets>
 </Report>
