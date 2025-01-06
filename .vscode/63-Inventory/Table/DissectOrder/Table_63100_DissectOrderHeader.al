@@ -132,7 +132,7 @@ table 63100 "NXT Dissect Order Header"
             Editable = false;
         }
 
-        field(12; "Location Code"; Code[10])
+        field(12; "Location Code Output"; Code[10])
         {
             DataClassification = ToBeClassified;
             Caption = 'Location Code';
@@ -193,6 +193,11 @@ table 63100 "NXT Dissect Order Header"
         field(21; "Sum Cost per Unit"; Decimal)
         {
             Editable = false;
+        }
+        field(22; "Location Code Consumption"; Code[10])
+        {
+            DataClassification = ToBeClassified;
+            TableRelation = Location;
         }
 
 

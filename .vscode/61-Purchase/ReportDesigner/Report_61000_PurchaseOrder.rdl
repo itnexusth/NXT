@@ -1899,7 +1899,7 @@ Location</Value>
       <Width>19.45746cm</Width>
       <Page>
         <PageHeader>
-          <Height>9.67127cm</Height>
+          <Height>9.9676cm</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -2618,7 +2618,7 @@ Vendor </Value>
               <KeepTogether>true</KeepTogether>
               <Top>4.30722cm</Top>
               <Left>0.6704cm</Left>
-              <Height>5.07529cm</Height>
+              <Height>5.48399cm</Height>
               <Width>10.42176cm</Width>
               <ZIndex>4</ZIndex>
               <Style>
@@ -2840,7 +2840,7 @@ Vendor </Value>
                   <Top>0.27491cm</Top>
                   <Left>3.67757cm</Left>
                   <Height>0.74013cm</Height>
-                  <Width>4.24743cm</Width>
+                  <Width>4.3956cm</Width>
                   <ZIndex>4</ZIndex>
                   <Style>
                     <Border>
@@ -2872,7 +2872,7 @@ Vendor </Value>
                   <Top>1.16867cm</Top>
                   <Left>3.67758cm</Left>
                   <Height>0.74013cm</Height>
-                  <Width>4.24742cm</Width>
+                  <Width>4.39559cm</Width>
                   <ZIndex>5</ZIndex>
                   <Style>
                     <Border>
@@ -2904,7 +2904,7 @@ Vendor </Value>
                   <Top>2.1041cm</Top>
                   <Left>3.68361cm</Left>
                   <Height>0.74013cm</Height>
-                  <Width>4.24742cm</Width>
+                  <Width>4.39559cm</Width>
                   <ZIndex>6</ZIndex>
                   <Style>
                     <Border>
@@ -2936,8 +2936,115 @@ Vendor </Value>
                   <Top>3.04026cm</Top>
                   <Left>3.68361cm</Left>
                   <Height>0.74664cm</Height>
-                  <Width>4.24742cm</Width>
+                  <Width>4.39559cm</Width>
                   <ZIndex>7</ZIndex>
+                  <Style>
+                    <Border>
+                      <Style>None</Style>
+                    </Border>
+                    <VerticalAlign>Top</VerticalAlign>
+                  </Style>
+                </Textbox>
+                <Textbox Name="Textbox71">
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>สถานที่จัดส่ง</Value>
+                          <Style>
+                            <FontFamily>Tahoma</FontFamily>
+                            <FontSize>8pt</FontSize>
+                            <FontWeight>Bold</FontWeight>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style>
+                        <TextAlign>Left</TextAlign>
+                      </Style>
+                    </Paragraph>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>Shipping to</Value>
+                          <Style>
+                            <FontFamily>Tahoma</FontFamily>
+                            <FontSize>8pt</FontSize>
+                            <FontWeight>Bold</FontWeight>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style>
+                        <TextAlign>Left</TextAlign>
+                      </Style>
+                    </Paragraph>
+                  </Paragraphs>
+                  <rd:DefaultName>Textbox4</rd:DefaultName>
+                  <Top>3.96329cm</Top>
+                  <Left>0.09916cm</Left>
+                  <Height>0.74664cm</Height>
+                  <Width>1.8939cm</Width>
+                  <ZIndex>8</ZIndex>
+                  <Style>
+                    <Border>
+                      <Style>None</Style>
+                    </Border>
+                    <VerticalAlign>Middle</VerticalAlign>
+                  </Style>
+                </Textbox>
+                <Textbox Name="Textbox72">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Fields!NXT_Shipping_to_Address.Value</Value>
+                          <Style>
+                            <FontFamily>Tahoma</FontFamily>
+                            <FontSize>8pt</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style>
+                        <TextAlign>Left</TextAlign>
+                      </Style>
+                    </Paragraph>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Fields!NXT_Shipping_to_Address1.Value</Value>
+                          <Style>
+                            <FontFamily>Tahoma</FontFamily>
+                            <FontSize>8pt</FontSize>
+                          </Style>
+                        </TextRun>
+                        <TextRun>
+                          <Value xml:space="preserve"> </Value>
+                          <Style>
+                            <FontFamily>Tahoma</FontFamily>
+                            <FontSize>8pt</FontSize>
+                          </Style>
+                        </TextRun>
+                        <TextRun>
+                          <Value>=Fields!NXT_Shipping_to_Address2.Value</Value>
+                          <Style>
+                            <FontFamily>Tahoma</FontFamily>
+                            <FontSize>8pt</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style>
+                        <TextAlign>Left</TextAlign>
+                      </Style>
+                    </Paragraph>
+                  </Paragraphs>
+                  <rd:DefaultName>Textbox5</rd:DefaultName>
+                  <Top>3.96329cm</Top>
+                  <Left>2.21707cm</Left>
+                  <Height>1.35137cm</Height>
+                  <Width>5.85609cm</Width>
+                  <ZIndex>9</ZIndex>
                   <Style>
                     <Border>
                       <Style>None</Style>
@@ -2949,7 +3056,7 @@ Vendor </Value>
               <KeepTogether>true</KeepTogether>
               <Top>4.30722cm</Top>
               <Left>11.2048cm</Left>
-              <Height>5.07529cm</Height>
+              <Height>5.48399cm</Height>
               <Width>8.21191cm</Width>
               <ZIndex>5</ZIndex>
               <Style>
@@ -4826,6 +4933,15 @@ End Function
         </Field>
         <Field Name="UserSetupSender_Signature">
           <DataField>UserSetupSender_Signature</DataField>
+        </Field>
+        <Field Name="NXT_Shipping_to_Address1">
+          <DataField>NXT_Shipping_to_Address1</DataField>
+        </Field>
+        <Field Name="NXT_Shipping_to_Address2">
+          <DataField>NXT_Shipping_to_Address2</DataField>
+        </Field>
+        <Field Name="NXT_Shipping_to_Address">
+          <DataField>NXT_Shipping_to_Address</DataField>
         </Field>
         <Field Name="LineNo">
           <DataField>LineNo</DataField>

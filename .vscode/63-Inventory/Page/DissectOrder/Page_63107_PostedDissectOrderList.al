@@ -50,7 +50,11 @@ page 63107 "NXT Posted Dissect Order List"
                     ApplicationArea = All;
                 }
 
-                field("Location Code"; Rec."Location Code")
+                field("Location Code Output"; Rec."Location Code Output")
+                {
+                    ApplicationArea = All;
+                }
+                field("Location Code Consumption"; Rec."Location Code Consumption")
                 {
                     ApplicationArea = All;
                 }
@@ -122,20 +126,7 @@ page 63107 "NXT Posted Dissect Order List"
     {
         area(Reporting)
         {
-            // action("Monthly Fuel")
-            // {
-            //     Caption = 'ประหยัดน้ำมันประจำเดือน';
-            //     ApplicationArea = All;
-            //     Image = Report;
-            //     Promoted = true;
-            //     PromotedCategory = Report;
-            //     trigger OnAction()
-            //     var
-            //         LogisticsHeader: Record "JRM Logistic Order Header";
-            //     begin
-            //         REPORT.RunModal(REPORT::"JRM Monthly Fuel", true, true, LogisticsHeader);
-            //     end;
-            // }
+
 
         }
     }

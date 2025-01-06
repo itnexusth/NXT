@@ -1,12 +1,15 @@
-tableextension 60012 "NXT Purchase Header" extends "Purchase Header"
+tableextension 60025 "NXT Unit of Measure" extends "Unit of Measure"
 {
     fields
     {
         // Add changes to table fields here
-        field(60000; "NXT Shipping to Address"; Code[20])
+        field(60000; "NXT Convert Pack"; Boolean)
         {
             DataClassification = ToBeClassified;
-            TableRelation = "Ship-to Address";
+        }
+        field(60001; "NXT Convert KG"; Boolean)
+        {
+            DataClassification = ToBeClassified;
         }
     }
 

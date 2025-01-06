@@ -100,7 +100,7 @@ report 62002 "NXT Sales Vat"
                 {
 
                 }
-                column(NXT_Ship_to_address; "NXT Ship to address")
+                column(NXT_Ship_to_address; ShiptoAddress)
                 {
 
                 }
@@ -122,7 +122,39 @@ report 62002 "NXT Sales Vat"
                     // lSalesCrMemoHeader.Reset();
                     // // lSalesCrMemoHeader.SetFilter("No.", '%1',);
                     // Shipto.Reset();
-
+                    ShiptoAddress := '';
+                    if OptionShiptoCode = OptionShiptoCode::"Show Detail Customer" then begin
+                        LCustomer.Reset();
+                        LCustomer.SetFilter("No.", '%1', "BWK Tax Report Line"."BWK Customer No.");
+                        if LCustomer.FindFirst() then begin
+                            LShiptoAddress.Reset();
+                            LShiptoAddress.SetFilter("Customer No.", '%1', LCustomer."Ship-to Code");
+                            if LShiptoAddress.FindFirst() then begin
+                                if LShiptoAddress.Name <> '' then
+                                    ShiptoAddress := LShiptoAddress.Name;
+                                if LShiptoAddress."Name 2" <> '' then
+                                    ShiptoAddress += ' ' + LShiptoAddress."Name 2";
+                            end;
+                        end;
+                    end;
+                    if OptionShiptoCode = OptionShiptoCode::"Show Detail Customer & Address" then begin
+                        LCustomer.Reset();
+                        LCustomer.SetFilter("No.", '%1', "BWK Tax Report Line"."BWK Customer No.");
+                        if LCustomer.FindFirst() then begin
+                            LShiptoAddress.Reset();
+                            LShiptoAddress.SetFilter("Customer No.", '%1', LCustomer."Ship-to Code");
+                            if LShiptoAddress.FindFirst() then begin
+                                if LShiptoAddress.Name <> '' then
+                                    ShiptoAddress := LShiptoAddress.Name;
+                                if LShiptoAddress."Name 2" <> '' then
+                                    ShiptoAddress += ' ' + LShiptoAddress."Name 2";
+                                if LShiptoAddress.Address <> '' then
+                                    ShiptoAddress += ' ' + LShiptoAddress.Address;
+                                if LShiptoAddress."Address 2" <> '' then
+                                    ShiptoAddress += ' ' + LShiptoAddress."Address 2";
+                            end;
+                        end;
+                    end;
                 end;
 
                 trigger OnPreDataItem()
@@ -172,7 +204,6 @@ report 62002 "NXT Sales Vat"
                 var_BrandAddress2 := VATBusinessPostingGroup."BWK Company Address 2 (Thai)" + ' ' + VATBusinessPostingGroup."BWK City (Thai)" + ' ' + VATBusinessPostingGroup."BWK Postcode";
 
                 VATRegis := VATBusinessPostingGroup."BWK VAT Registration No.";
-
 
             end;
         }
@@ -243,7 +274,11 @@ report 62002 "NXT Sales Vat"
                         ApplicationArea = all;
                         Caption = 'Row Of Line';
                     }
-
+                    field(OptionShiptoCode; OptionShiptoCode)
+                    {
+                        ApplicationArea = all;
+                        Caption = 'Show Ship-to Code';
+                    }
                 }
 
             }
@@ -278,5 +313,9 @@ report 62002 "NXT Sales Vat"
         gVoucherPostingDate: date;
         var_Row: Integer;
         gVatProdPostingGroup: Code[20];//Insert 20240709 by NM for ASB2404-0525
-
+        OptionShiptoCode: Option "Show Detail Customer","Show Detail Customer & Address";
+        LCustomer: Record Customer;
+        ShiptoName: Text[150];
+        ShiptoAddress: Text[300];
+        LShiptoAddress: Record "Ship-to Address";
 }

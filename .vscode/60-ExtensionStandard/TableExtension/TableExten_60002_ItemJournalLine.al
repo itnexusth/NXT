@@ -14,7 +14,7 @@ tableextension 60002 "NXT Item Journal Line" extends "Item Journal Line"
         {
             Caption = 'NXT Costing Method';
         }
-     field(60002; "NXT Tab Document Line No."; Integer)
+        field(60002; "NXT Tab Document Line No."; Integer)
         {
             DataClassification = CustomerContent;
             Editable = false;
@@ -56,6 +56,19 @@ tableextension 60002 "NXT Item Journal Line" extends "Item Journal Line"
             Caption = 'Unit Price';
             DataClassification = CustomerContent;
         }
+        //Customize BW.WW LEK Wannarat 19-12-2024 ASB2412-0015
+        field(60009; "NXT Return Case"; Code[20])
+        {
+            TableRelation = "NXT Return Cases"."NXT Code";
+            DataClassification = ToBeClassified;
+        }
+        //Customize BW.WW LEK Wannarat 19-12-2024 ASB2412-0015
+        //Customize BW.WW LEK Wannarat 02-01-2025 ASB2411-0574
+        field(60010; "NXT Production"; Boolean)
+        {
+            DataClassification = SystemMetadata;
+        }
+        //Customize BW.WW LEK Wannarat 02-01-2025 ASB2411-0574
 
         //## Modify Standard Field
         modify("Item No.")

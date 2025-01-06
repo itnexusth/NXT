@@ -13,6 +13,7 @@ page 63103 "NXT Dissect Order Card"
         {
             group(General)
             {
+                Editable = Rec.Status = Rec.Status::Open;
                 field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
@@ -113,11 +114,14 @@ page 63103 "NXT Dissect Order Card"
                     ApplicationArea = All;
                     Importance = Promoted;
                 }
-                field("Location Code"; Rec."Location Code")
+                field("Location Code Output"; Rec."Location Code Output")
                 {
                     ApplicationArea = All;
                 }
-
+                field("Location Code Consumption"; Rec."Location Code Consumption")
+                {
+                    ApplicationArea = All;
+                }
                 field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
@@ -132,6 +136,7 @@ page 63103 "NXT Dissect Order Card"
 
             group(Summary)
             {
+                Editable = Rec.Status = Rec.Status::Open;
                 field("Sum Output Yield %"; Rec."Sum Output Yield %")
                 {
                     ApplicationArea = All;
@@ -173,6 +178,7 @@ page 63103 "NXT Dissect Order Card"
                                 "Journal Template Name" = FIELD("Item Template Name"),
                                 "Journal Batch Name" = FIELD("Item Batch Name");
                 UpdatePropagation = Both;
+                Editable = Rec.Status = Rec.Status::Open;
             }
 
             part(LinesOutput; "NXT Dissect Order Output")
@@ -183,6 +189,7 @@ page 63103 "NXT Dissect Order Card"
                                 "Journal Template Name" = FIELD("Item Template Name"),
                                 "Journal Batch Name" = FIELD("Item Batch Name");
                 UpdatePropagation = Both;
+                Editable = Rec.Status = Rec.Status::Open;
             }
 
 
@@ -215,6 +222,7 @@ page 63103 "NXT Dissect Order Card"
                         lRecItemJournalLine: Record "Item Journal Line";
                         LineNo: Integer;
                         DocLineNo: integer;
+                        Reservation: Record "Reservation Entry";
                     begin
 
                         if not Confirm('Do you confirm refresh dissect order', false) then
@@ -224,7 +232,8 @@ page 63103 "NXT Dissect Order Card"
                         Rec.TestField("Item Template Name");
                         Rec.TestField("Item Batch Name");
                         Rec.TestField("Gen. Bus. Posting Group");
-                        Rec.TestField("Location Code");
+                        Rec.TestField("Location Code Consumption");
+                        Rec.TestField("Location Code Output");
 
                         //-----------------------------------------------------
                         lRecItemJournalLine.Reset();
@@ -232,6 +241,15 @@ page 63103 "NXT Dissect Order Card"
                         lRecItemJournalLine.SetFilter("Journal Batch Name", '%1', Rec."Item Batch Name");
                         lRecItemJournalLine.SetFilter("Document No.", '%1', Rec."No.");
                         if lRecItemJournalLine.FindFirst() then begin
+                            repeat
+                                Reservation.Reset();
+                                Reservation.SetFilter("Source Type", '%1', 83);
+                                Reservation.SetFilter("Source ID", '%1', Rec."Item Template Name");
+                                Reservation.SetFilter("Source Batch Name", '%1', Rec."Item Batch Name");
+                                Reservation.SetFilter("Source Ref. No.", '%1', lRecItemJournalLine."Line No.");
+                                if Reservation.FindFirst() then
+                                    Reservation.DeleteAll(true);
+                            until lRecItemJournalLine.Next = 0;
                             lRecItemJournalLine.DeleteAll(true);
                         end;
                         //-----------------------------------------------------
@@ -253,13 +271,14 @@ page 63103 "NXT Dissect Order Card"
                         lRecItemJournalLine."Journal Batch Name" := Rec."Item Batch Name";
                         lRecItemJournalLine."Line No." := LineNo;
                         lRecItemJournalLine."NXT Tab Document Line No." := GetLastDocLineno(Rec."Item Template Name", Rec."Item Batch Name", Rec."No.", true);
+                        lRecItemJournalLine."NXT Production" := true;//Customize BW.WW LEK Wannarat 02-01-2025 ASB2411-0574
                         lRecItemJournalLine.Insert(true);
 
                         lRecItemJournalLine.Validate("Document No.", Rec."No.");
                         lRecItemJournalLine.Validate("Posting Date", Rec."Posting Date");
                         lRecItemJournalLine.Validate("Entry Type", lRecItemJournalLine."Entry Type"::"Positive Adjmt.");
                         lRecItemJournalLine.Validate("Item No.", Rec."Item No.");
-                        lRecItemJournalLine.Validate("Location Code", Rec."Location Code");
+                        lRecItemJournalLine.Validate("Location Code", Rec."Location Code Output");
                         lRecItemJournalLine.Validate("Gen. Bus. Posting Group", Rec."Gen. Bus. Posting Group");
                         lRecItemJournalLine.Modify(true);
                         //-----------------------------------------------------
@@ -279,13 +298,14 @@ page 63103 "NXT Dissect Order Card"
                                     lRecItemJournalLine."Journal Batch Name" := Rec."Item Batch Name";
                                     lRecItemJournalLine."Line No." := LineNo;
                                     lRecItemJournalLine."NXT Tab Document Line No." := GetLastDocLineno(Rec."Item Template Name", Rec."Item Batch Name", Rec."No.", false);
+                                    // lRecItemJournalLine."NXT Production" := true;//Customize BW.WW LEK Wannarat 02-01-2025 ASB2411-0574
                                     lRecItemJournalLine.Insert(true);
 
                                     lRecItemJournalLine.Validate("Document No.", Rec."No.");
                                     lRecItemJournalLine.Validate("Posting Date", Rec."Posting Date");
                                     lRecItemJournalLine.Validate("Entry Type", lRecItemJournalLine."Entry Type"::"Negative Adjmt.");
                                     lRecItemJournalLine.Validate("Item No.", lRecBOMComponent."No.");
-                                    lRecItemJournalLine.Validate("Location Code", Rec."Location Code");
+                                    lRecItemJournalLine.Validate("Location Code", Rec."Location Code Consumption");
                                     lRecItemJournalLine.Validate("Gen. Bus. Posting Group", Rec."Gen. Bus. Posting Group");
                                     lRecItemJournalLine.Modify(true);
                                 end else begin
@@ -295,13 +315,14 @@ page 63103 "NXT Dissect Order Card"
                                     lRecItemJournalLine."Journal Batch Name" := Rec."Item Batch Name";
                                     lRecItemJournalLine."Line No." := LineNo;
                                     lRecItemJournalLine."NXT Tab Document Line No." := GetLastDocLineno(Rec."Item Template Name", Rec."Item Batch Name", Rec."No.", true);
+                                    lRecItemJournalLine."NXT Production" := true;//Customize BW.WW LEK Wannarat 02-01-2025 ASB2411-0574
                                     lRecItemJournalLine.Insert(true);
 
                                     lRecItemJournalLine.Validate("Document No.", Rec."No.");
                                     lRecItemJournalLine.Validate("Posting Date", Rec."Posting Date");
                                     lRecItemJournalLine.Validate("Entry Type", lRecItemJournalLine."Entry Type"::"Positive Adjmt.");
                                     lRecItemJournalLine.Validate("Item No.", lRecBOMComponent."No.");
-                                    lRecItemJournalLine.Validate("Location Code", Rec."Location Code");
+                                    lRecItemJournalLine.Validate("Location Code", Rec."Location Code Output");
                                     lRecItemJournalLine.Validate("Gen. Bus. Posting Group", Rec."Gen. Bus. Posting Group");
                                     lRecItemJournalLine.Modify(true);
                                 end
@@ -333,9 +354,8 @@ page 63103 "NXT Dissect Order Card"
                         lDecSumAllocateQty: Decimal;
                         lDecUnitCost: Decimal;
                         lDecILEUnitCost: Decimal;
+                        SumAmount: Decimal;
                     begin
-
-
                         CheckBeforeReleased;
 
                         //--หาต้นทุนสินค้าที่เบิกตาม Lot ที่เลือก--------------------------------------------------------------------------------------
@@ -462,7 +482,26 @@ page 63103 "NXT Dissect Order Card"
 
                         end;
                         //-------------------------------------------------------------------------
-
+                        //
+                        Rec.CalcFields("Sum Output Amt.", "Sum Cons. Amt.");
+                        if Rec."Sum Output Amt." > Rec."Sum Cons. Amt." then begin
+                            SumAmount := Round((Rec."Sum Output Amt." - Rec."Sum Cons. Amt."), 0.01);
+                            lRecItemJournalLine.Reset();
+                            lRecItemJournalLine.SetFilter("Journal Template Name", '%1', Rec."Item Template Name");
+                            lRecItemJournalLine.SetFilter("Journal Batch Name", '%1', Rec."Item Batch Name");
+                            lRecItemJournalLine.SetFilter("Document No.", '%1', Rec."No.");
+                            lRecItemJournalLine.SetFilter("Entry Type", '%1', lRecItemJournalLine."Entry Type"::"Positive Adjmt.");
+                            lRecItemJournalLine.SetFilter("NXT Costing Method", '<>%1', lRecItemJournalLine."NXT Costing Method"::Standard);
+                            if lRecItemJournalLine.FindFirst() then begin
+                                repeat
+                                    lRecItemJournalLine.Validate("Unit Cost", Round(lRecItemJournalLine."Unit Cost" - SumAmount, 0.01));
+                                    lRecItemJournalLine.Validate("Unit Amount", lRecItemJournalLine."Unit Cost");
+                                    SumAmount := Round(lRecItemJournalLine."Unit Cost" - SumAmount, 0.01);
+                                    lRecItemJournalLine.Modify(true);
+                                until SumAmount <= 0;
+                            end;
+                        end;
+                        //
                         Rec."Sum Cost per Unit" := round(Rec."Sum Cons. Amt." / Rec."Sum Output Qty.", 0.01);
                         Rec."Cal. Yield % & Cost" := true;
                         Rec.Modify(true);
@@ -521,6 +560,7 @@ page 63103 "NXT Dissect Order Card"
                             CurrPage.Update(false);
                         end;
                     }
+
                 }
 
 
@@ -636,6 +676,7 @@ page 63103 "NXT Dissect Order Card"
         lRecItemJournalLine: Record "Item Journal Line";
         lRecReservationEntry: Record "Reservation Entry";
         lDecQuantityBase: Decimal;
+        Item: Record Item;
     begin
 
 
@@ -652,7 +693,8 @@ page 63103 "NXT Dissect Order Card"
                 lRecItemJournalLine.TestField("Posting Date", Rec."Posting Date");
                 lRecItemJournalLine.TestField("Gen. Bus. Posting Group", Rec."Gen. Bus. Posting Group");
                 lRecItemJournalLine.TestField("Item No.");
-                lRecItemJournalLine.TestField("Location Code", Rec."Location Code");
+                // lRecItemJournalLine.TestField("Location Code", Rec."Location Code");
+                lRecItemJournalLine.TestField("Location Code");
                 lRecItemJournalLine.TestField(Quantity);
 
 
@@ -685,8 +727,12 @@ page 63103 "NXT Dissect Order Card"
                     until lRecReservationEntry.Next = 0;
                 end;
 
-                if lDecQuantityBase <> 0 then
-                    Error(StrSubstNo('Item %1 must select Lot No.!', lRecItemJournalLine."Item No."))
+                //Customize BW.WW LEK Wannarat 17-12-2024 ASB2412-0230
+                Item.Reset();
+                if Item.Get(lRecItemJournalLine."Item No.") then
+                    if ((lDecQuantityBase <> 0) and (Item."Item Tracking Code" <> '')) then
+                        Error(StrSubstNo('Item %1 must select Lot No.!', lRecItemJournalLine."Item No."))
+            //Customize BW.WW LEK Wannarat 17-12-2024 ASB2412-0230
 
             until lRecItemJournalLine.Next = 0;
         end;
@@ -716,8 +762,13 @@ page 63103 "NXT Dissect Order Card"
                     until lRecReservationEntry.Next = 0;
                 end;
 
-                if lDecQuantityBase <> 0 then
-                    Error(StrSubstNo('Item %1 must select Lot No.!', lRecItemJournalLine."Item No."))
+                //Customize BW.WW LEK Wannarat 17-12-2024 ASB2412-0230
+                Item.Reset();
+                if Item.Get(lRecItemJournalLine."Item No.") then
+                    if ((lDecQuantityBase <> 0) and (Item."Item Tracking Code" <> '')) then
+                        if lDecQuantityBase <> 0 then
+                            Error(StrSubstNo('Item %1 must select Lot No.!', lRecItemJournalLine."Item No."))
+            //Customize BW.WW LEK Wannarat 17-12-2024 ASB2412-0230
 
             until lRecItemJournalLine.Next = 0;
         end;

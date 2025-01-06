@@ -68,6 +68,18 @@ pageextension 63000 "NXT Warehouse Role Center" extends "BWK Warehouse Role Cent
                 RunObject = page "Posted Invt. Shipments";
             }
         }
+        addlast("BWK Report Not Show Cost")
+        {
+            action("NXT Assembly Packing-List")
+            {
+                ApplicationArea = all;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                Image = List;
+                RunObject = Report "NXT Assembly Packing-List";
+            }
+        }
     }
 
     var

@@ -15,6 +15,24 @@ tableextension 60006 "NXT Sales Line" extends "Sales Line"
             Caption = 'NXT Transfer Order';
             DataClassification = ToBeClassified;
         }
+        //Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0020
+        field(60003; "NXT Update Qty to Ship"; Boolean)
+        {
+            DataClassification = ToBeClassified;
+        }
+        field(60004; "NXT User Update Qty. to Ship"; Text[50])
+        {
+            DataClassification = ToBeClassified;
+        }
+        //Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0020
+        //Customize BW.WW LEK Wannarat 19-12-2024 ASB2412-0015
+        field(60005; "NXT Return Case"; Code[20])
+        {
+            TableRelation = "NXT Return Cases"."NXT Code";
+            DataClassification = ToBeClassified;
+        }
+        //Customize BW.WW LEK Wannarat 19-12-2024 ASB2412-0015
+   
     }
 
     var

@@ -109,7 +109,11 @@ page 63108 "NXT Posted Dissect Order Card"
                     ApplicationArea = All;
                     Importance = Promoted;
                 }
-                field("Location Code"; Rec."Location Code")
+                field("Location Code Output"; Rec."Location Code Output")
+                {
+                    ApplicationArea = All;
+                }
+                field("Location Code Consumption"; Rec."Location Code Consumption")
                 {
                     ApplicationArea = All;
                 }
