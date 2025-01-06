@@ -175,7 +175,7 @@ report 62003 "NXT - Report Sales Invoice"
 
                     if CurrencyCode = 'THB' then
                         // AmountText := CUFunction."BWK NumberThaiToText"(SalesStat[5])
-                        AmountText := '( ' + DelStr(CUFunction."BWK NumberEngToText"(SalesStat[5], CurrencyCode), 1, 6) + ').'
+                        AmountText := '( ' + DelStr(CUFunction."BWK NumberEngToText"(SalesStat[5], CurrencyCode), 1, 6) + ')'
                     else
                         AmountText := CUFunction."BWK NumberEngToText"(SalesStat[5], CurrencyCode);
 

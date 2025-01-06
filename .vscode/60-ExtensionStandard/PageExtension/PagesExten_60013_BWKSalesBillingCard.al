@@ -29,6 +29,7 @@ pageextension 60013 "NXT Sales Billing Card" extends "BWK Sales Billing Card"
 
                         until lBillingreceiptline.Next() = 0;
                     end;
+                    CurrPage.Update();
                 end;
             }
         }
