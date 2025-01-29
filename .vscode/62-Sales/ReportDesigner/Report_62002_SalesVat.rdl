@@ -11,109 +11,6 @@
       <rd:DataSourceID>18efe117-3666-4f16-9df2-c9072458c8f8</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="VATRegis">
-          <DataField>VATRegis</DataField>
-        </Field>
-        <Field Name="Name_CompanyInformation">
-          <DataField>Name_CompanyInformation</DataField>
-        </Field>
-        <Field Name="Address_CompanyInformation">
-          <DataField>Address_CompanyInformation</DataField>
-        </Field>
-        <Field Name="Address2_CompanyInformation">
-          <DataField>Address2_CompanyInformation</DataField>
-        </Field>
-        <Field Name="City">
-          <DataField>City</DataField>
-        </Field>
-        <Field Name="PostCode">
-          <DataField>PostCode</DataField>
-        </Field>
-        <Field Name="VATRegistrationNo_CompanyInformation">
-          <DataField>VATRegistrationNo_CompanyInformation</DataField>
-        </Field>
-        <Field Name="YesrPS">
-          <DataField>YesrPS</DataField>
-        </Field>
-        <Field Name="MonthName_TaxReportHeader">
-          <DataField>MonthName_TaxReportHeader</DataField>
-        </Field>
-        <Field Name="var_BrandNo">
-          <DataField>var_BrandNo</DataField>
-        </Field>
-        <Field Name="var_BrandName">
-          <DataField>var_BrandName</DataField>
-        </Field>
-        <Field Name="LineNo">
-          <DataField>LineNo</DataField>
-        </Field>
-        <Field Name="TaxInvoiceNo_TaxReportLine">
-          <DataField>TaxInvoiceNo_TaxReportLine</DataField>
-        </Field>
-        <Field Name="TaxInvoiceDate_TaxReportLine">
-          <DataField>TaxInvoiceDate_TaxReportLine</DataField>
-        </Field>
-        <Field Name="TaxInvoiceName_TaxReportLine">
-          <DataField>TaxInvoiceName_TaxReportLine</DataField>
-        </Field>
-        <Field Name="Establishment_TaxReportLine">
-          <DataField>Establishment_TaxReportLine</DataField>
-        </Field>
-        <Field Name="BranchNo_TaxReportLine">
-          <DataField>BranchNo_TaxReportLine</DataField>
-        </Field>
-        <Field Name="VATRegistrationNo_TaxReportLine">
-          <DataField>VATRegistrationNo_TaxReportLine</DataField>
-        </Field>
-        <Field Name="Description_TaxReportLine">
-          <DataField>Description_TaxReportLine</DataField>
-        </Field>
-        <Field Name="BaseAmount_TaxReportLine">
-          <DataField>BaseAmount_TaxReportLine</DataField>
-        </Field>
-        <Field Name="BaseAmount_TaxReportLineFormat">
-          <DataField>BaseAmount_TaxReportLineFormat</DataField>
-        </Field>
-        <Field Name="VATAmount_TaxReportLine">
-          <DataField>VATAmount_TaxReportLine</DataField>
-        </Field>
-        <Field Name="VATAmount_TaxReportLineFormat">
-          <DataField>VATAmount_TaxReportLineFormat</DataField>
-        </Field>
-        <Field Name="Var_EstablishmentLine">
-          <DataField>Var_EstablishmentLine</DataField>
-        </Field>
-        <Field Name="Var_Branch">
-          <DataField>Var_Branch</DataField>
-        </Field>
-        <Field Name="VoucherNo_TaxReportLine">
-          <DataField>VoucherNo_TaxReportLine</DataField>
-        </Field>
-        <Field Name="SequenceNo_TaxReportLine">
-          <DataField>SequenceNo_TaxReportLine</DataField>
-        </Field>
-        <Field Name="EntryNo_TaxReportLine">
-          <DataField>EntryNo_TaxReportLine</DataField>
-        </Field>
-        <Field Name="var_Row">
-          <DataField>var_Row</DataField>
-        </Field>
-        <Field Name="BWK_Customer_No_">
-          <DataField>BWK_Customer_No_</DataField>
-        </Field>
-        <Field Name="NXT_Ship_to_address">
-          <DataField>NXT_Ship_to_address</DataField>
-        </Field>
-      </Fields>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -3072,12 +2969,6 @@
       </Page>
     </ReportSection>
   </ReportSections>
-  <ReportParametersLayout>
-    <GridLayoutDefinition>
-      <NumberOfColumns>4</NumberOfColumns>
-      <NumberOfRows>2</NumberOfRows>
-    </GridLayoutDefinition>
-  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -3134,4 +3025,107 @@ End Function</Code>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="VATRegis">
+          <DataField>VATRegis</DataField>
+        </Field>
+        <Field Name="Name_CompanyInformation">
+          <DataField>Name_CompanyInformation</DataField>
+        </Field>
+        <Field Name="Address_CompanyInformation">
+          <DataField>Address_CompanyInformation</DataField>
+        </Field>
+        <Field Name="Address2_CompanyInformation">
+          <DataField>Address2_CompanyInformation</DataField>
+        </Field>
+        <Field Name="City">
+          <DataField>City</DataField>
+        </Field>
+        <Field Name="PostCode">
+          <DataField>PostCode</DataField>
+        </Field>
+        <Field Name="VATRegistrationNo_CompanyInformation">
+          <DataField>VATRegistrationNo_CompanyInformation</DataField>
+        </Field>
+        <Field Name="YesrPS">
+          <DataField>YesrPS</DataField>
+        </Field>
+        <Field Name="MonthName_TaxReportHeader">
+          <DataField>MonthName_TaxReportHeader</DataField>
+        </Field>
+        <Field Name="var_BrandNo">
+          <DataField>var_BrandNo</DataField>
+        </Field>
+        <Field Name="var_BrandName">
+          <DataField>var_BrandName</DataField>
+        </Field>
+        <Field Name="LineNo">
+          <DataField>LineNo</DataField>
+        </Field>
+        <Field Name="TaxInvoiceNo_TaxReportLine">
+          <DataField>TaxInvoiceNo_TaxReportLine</DataField>
+        </Field>
+        <Field Name="TaxInvoiceDate_TaxReportLine">
+          <DataField>TaxInvoiceDate_TaxReportLine</DataField>
+        </Field>
+        <Field Name="TaxInvoiceName_TaxReportLine">
+          <DataField>TaxInvoiceName_TaxReportLine</DataField>
+        </Field>
+        <Field Name="Establishment_TaxReportLine">
+          <DataField>Establishment_TaxReportLine</DataField>
+        </Field>
+        <Field Name="BranchNo_TaxReportLine">
+          <DataField>BranchNo_TaxReportLine</DataField>
+        </Field>
+        <Field Name="VATRegistrationNo_TaxReportLine">
+          <DataField>VATRegistrationNo_TaxReportLine</DataField>
+        </Field>
+        <Field Name="Description_TaxReportLine">
+          <DataField>Description_TaxReportLine</DataField>
+        </Field>
+        <Field Name="BaseAmount_TaxReportLine">
+          <DataField>BaseAmount_TaxReportLine</DataField>
+        </Field>
+        <Field Name="BaseAmount_TaxReportLineFormat">
+          <DataField>BaseAmount_TaxReportLineFormat</DataField>
+        </Field>
+        <Field Name="VATAmount_TaxReportLine">
+          <DataField>VATAmount_TaxReportLine</DataField>
+        </Field>
+        <Field Name="VATAmount_TaxReportLineFormat">
+          <DataField>VATAmount_TaxReportLineFormat</DataField>
+        </Field>
+        <Field Name="Var_EstablishmentLine">
+          <DataField>Var_EstablishmentLine</DataField>
+        </Field>
+        <Field Name="Var_Branch">
+          <DataField>Var_Branch</DataField>
+        </Field>
+        <Field Name="VoucherNo_TaxReportLine">
+          <DataField>VoucherNo_TaxReportLine</DataField>
+        </Field>
+        <Field Name="SequenceNo_TaxReportLine">
+          <DataField>SequenceNo_TaxReportLine</DataField>
+        </Field>
+        <Field Name="EntryNo_TaxReportLine">
+          <DataField>EntryNo_TaxReportLine</DataField>
+        </Field>
+        <Field Name="var_Row">
+          <DataField>var_Row</DataField>
+        </Field>
+        <Field Name="BWK_Customer_No_">
+          <DataField>BWK_Customer_No_</DataField>
+        </Field>
+        <Field Name="NXT_Ship_to_address">
+          <DataField>NXT_Ship_to_address</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

@@ -43,5 +43,10 @@ permissionset 60000 GeneratedPerNXT
         page "NXT Return Cases"=X,
         page "NXT Sales Order Shipment"=X,
         page "NXT Shipping to Address Card"=X,
-        page "NXT Shipping to Address List"=X;
+        page "NXT Shipping to Address List"=X,
+        report "NXT Posted Pork Cha-Shu Report"=X,
+        report "NXT Posted Saurce Soup Report"=X,
+        report "NXT Posted Tumbling Report"=X,
+        query "NXT Customer Sales Report"=X,
+        query "NXT Item Sales Report"=X;
 }

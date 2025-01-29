@@ -3,6 +3,7 @@ tableextension 60024 "NXT Sales Cue" extends "Sales Cue"
     fields
     {
         // Add changes to table fields here
+         //Customize BW.WW LEK Wannarat 19-12-2024 
         field(60000; "NXT Assembly Order"; Integer)
         {
             FieldClass = FlowField;
@@ -74,6 +75,14 @@ tableextension 60024 "NXT Sales Cue" extends "Sales Cue"
             CalcFormula = Count("Transfer Receipt Header");
             FieldClass = FlowField;
         }
+        field(60013; "NXT Sales Order Shipment"; Integer)
+        {
+            FieldClass = FlowField;
+            CalcFormula = count("Sales Header" where("Document Type" = const(Order),    
+                                                    "Completely Shipped" = const(false),
+                                                    "NXT Complete Update Qty Ship" = const(true)));
+        }
+         //Customize BW.WW LEK Wannarat 19-12-2024 
     }
 
     keys

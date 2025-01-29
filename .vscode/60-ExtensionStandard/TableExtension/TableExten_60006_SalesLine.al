@@ -32,7 +32,35 @@ tableextension 60006 "NXT Sales Line" extends "Sales Line"
             DataClassification = ToBeClassified;
         }
         //Customize BW.WW LEK Wannarat 19-12-2024 ASB2412-0015
-   
+        field(60006; "NXT Sell-to Customer Name"; Text[100])
+        {
+            DataClassification = ToBeClassified;
+        }
+        field(60007; "NXT Status"; Enum "Sales Document Status")
+        {
+            FieldClass = FlowField;
+            CalcFormula = lookup("Sales Header".Status where("Document Type" = field("Document Type"),
+                                                            "No." = field("Document No.")));
+        }
+        //Customize BW.WW LEK Wannarat 07-01-2025 ASB2501-0052
+        modify("Sell-to Customer No.")
+        {
+            trigger OnBeforeValidate()
+            var
+                LCustomer: Record Customer;
+            begin
+                LCustomer.Reset();
+                LCustomer.SetFilter("No.", '%1', Rec."Sell-to Customer No.");
+                if LCustomer.FindFirst() then begin
+                    Rec."NXT Sell-to Customer Name" := LCustomer.Name;
+                end;
+            end;
+        }
+        modify("Price description")
+        {
+            Caption = 'Remark';
+        }
+        //Customize BW.WW LEK Wannarat 07-01-2025 ASB2501-0052
     }
 
     var

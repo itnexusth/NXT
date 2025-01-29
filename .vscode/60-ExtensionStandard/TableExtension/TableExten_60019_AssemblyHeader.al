@@ -216,19 +216,6 @@ tableextension 60019 "NXT Assembly Header" extends "Assembly Header"
             OptionMembers = " ",Assembly,"Pork Cha-Shu","Sauce and Soup",Tumbling;
             OptionCaption = ' ,Assembly,Pork Cha-Shu,Sauce and Soup,Tumbling';
 
-            trigger OnValidate()
-            var
-                AssemblyLine: Record "Assembly Line";
-            begin
-                if Rec."NXT Production Type" <> xRec."NXT Production Type" then begin
-                    AssemblyLine.Reset();
-                    AssemblyLine.SetFilter("Document Type", '%1', Rec."Document Type");
-                    AssemblyLine.SetFilter("Document No.", '%1', Rec."No.");
-                    if AssemblyLine.FindFirst() then begin
-                        AssemblyLine.ModifyAll("NXT Production Type", Rec."NXT Production Type");
-                    end;
-                end;
-            end;
         }
         field(60022; "NXT Tumb. Total Cost(B/kg)"; Decimal)
         {

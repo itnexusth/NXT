@@ -2,32 +2,7 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
 {
     layout
     {
-        // Add changes to page layout here
-        // modify(Lines)
-        // {
-        //     Visible = Rec."NXT Production Type" = Rec."NXT Production Type"::Assembly;
-        // }
-        // addafter(Lines)
-        // {
-        //     part("Lines Pork Cha-Shu"; "NXT Assembly Pork Subform")
-        //     {
-        //         ApplicationArea = Assembly;
-        //         Caption = 'Lines';
-        //         SubPageLink = "Document Type" = field("Document Type"),
-        //                       "Document No." = field("No.");
-        //         UpdatePropagation = Both;
-        //         Visible = Rec."NXT Production Type" = Rec."NXT Production Type"::"Pork Cha-Shu";
-        //     }
-        //     part("Lines Tumbling"; "NXT Assembly Tumbling Subform")
-        //     {
-        //         ApplicationArea = Assembly;
-        //         Caption = 'Lines';
-        //         SubPageLink = "Document Type" = field("Document Type"),
-        //                       "Document No." = field("No.");
-        //         UpdatePropagation = Both;
-        //         Visible = Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling;
-        //     }
-        // }
+
         modify("Item No.")
         {
             trigger OnBeforeValidate()
@@ -35,6 +10,7 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                 Selected: Integer;
                 Litem: Record Item;
             begin
+                //Customize BW.WW LEK Wannarat 19-12-2024 
                 if Rec."NXT Production Type" = Rec."NXT Production Type"::" " then begin
                     Selected := Dialog.StrMenu('Assembly,Pork Cha-Shu,Sauce and Soup,Tumbling', 1, 'Please Specify Production Type');
 
@@ -63,7 +39,8 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                     if Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling then begin
                         if Litem.Get(Rec."Item No.") then begin
                             Rec."NXT Tumb. Packing Yield(%)" := Litem."NXT Yield % Item Card";
-                            Rec."NXT Tumb. Cost After Yield per Pack" := Rec."NXT Tumb. Cost per Pack" / Rec."NXT Tumb. Packing Yield(%)";
+                            if Rec."NXT Tumb. Packing Yield(%)" <> 0 then
+                                Rec."NXT Tumb. Cost After Yield per Pack" := Rec."NXT Tumb. Cost per Pack" / Rec."NXT Tumb. Packing Yield(%)";
                         end;
                     end;
                     if Rec."NXT Production Type" = Rec."NXT Production Type"::"Pork Cha-Shu" then begin
@@ -75,6 +52,7 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                             Rec.Validate("NXT Pork Cost Before Packing", Rec."NXT Pork Material Cost Total Amt." / Rec."NXT Pork Weight Before Packing(Kg)");
                     end;
                 end;
+                //Customize BW.WW LEK Wannarat 19-12-2024 
             end;
         }
         addafter("No.")
@@ -82,6 +60,24 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
             field("NXT Production Type"; Rec."NXT Production Type")
             {
                 ApplicationArea = All;
+
+                trigger OnValidate()
+                var
+                    AssemblyLine: Record "Assembly Line";
+                begin
+                    //Customize BW.WW LEK Wannarat 19-12-2024 
+                    if Rec."NXT Production Type" <> xRec."NXT Production Type" then begin
+                        AssemblyLine.Reset();
+                        AssemblyLine.SetFilter("Document Type", '%1', Rec."Document Type");
+                        AssemblyLine.SetFilter("Document No.", '%1', Rec."No.");
+                        if AssemblyLine.FindFirst() then begin
+                            AssemblyLine.ModifyAll("NXT Production Type", Rec."NXT Production Type", true);
+                        end;
+                        CurrPage.Update(true);
+                        CurrPage.SaveRecord();
+                    end;
+                    //Customize BW.WW LEK Wannarat 19-12-2024 
+                end;
             }
 
         }
@@ -145,6 +141,11 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                         ShowMandatory = true;
                         StyleExpr = StytesPork;
                     }
+                    field("NXT Pork Weight Before Packing(Pack)"; Rec."NXT Pork Weight Before Packing(Pack)")
+                    {
+                        ApplicationArea = All;
+                    }
+
                     field("NXT Pork Yield Before Packing(%)"; Rec."NXT Pork Yield Before Packing(%)")
                     {
                         ApplicationArea = All;
@@ -430,7 +431,14 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                     itemtracking: Record "Item Tracking Code";
                     unitofmeasure: Record "Unit of Measure";
                     Itemunitofmeasure: Record "Item Unit of Measure";
+                    BaseItemunitofmeasure: Record "Item Unit of Measure";
+                    LitemBaseunit: Record Item;
+                    ValueFieldConvert: Record "Unit of Measure";
+                    ItemValueFieldConvert: Record "Item Unit of Measure";
+                    checkpack: Boolean;
                 begin
+                    //Customize BW.WW LEK Wannarat 19-12-2024 
+                    checkpack := false;
                     AssemOrderLine.Reset();
                     AssemOrderLine.SetFilter("Document Type", '%1', Rec."Document Type");
                     AssemOrderLine.SetFilter("Document No.", '%1', Rec."No.");
@@ -452,7 +460,7 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                                         Reservation.SetFilter("Source Ref. No.", '%1', AssemOrderLine."Line No.");
                                         if Reservation.FindFirst() then begin
                                             Reservation.CalcSums(Quantity);
-                                            if AssemOrderLine.Quantity <> Reservation.Quantity then
+                                            if abs(AssemOrderLine.Quantity) <> abs(Reservation.Quantity) then
                                                 Error('Can not Re Cal. because Item %1 Line No. %2 Item Tracking Line is incomplete!!', AssemOrderLine."No.", AssemOrderLine."Line No.");
                                         end;
                                     end;
@@ -465,47 +473,184 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                     case Rec."NXT Production Type" of
                         Rec."NXT Production Type"::"Sauce and Soup":
                             begin
+
                                 Rec.TestField("NXT Soup Weight After Boiling(Kg)");
                                 Rec.TestField("NXT Soup Total Weight Before Packing(Kg)");
                                 Rec.TestField("NXT Soup Amount Per Pack(Kg)");
                                 Rec.TestField("NXT Soup Finish Goods After Packing(Pack)");
 
-                                if (Rec."NXT Soup Finish Goods After Packing(Pack)") <> (Rec.Quantity) then begin
-                                    AssemOrderHeader.Reset();
-                                    AssemOrderHeader.SetFilter("Document Type", '%1', Rec."Document Type");
-                                    AssemOrderHeader.SetFilter("No.", '%1', Rec."No.");
-                                    if AssemOrderHeader.FindFirst() then begin
-                                        AssemOrderHeader.Validate(Quantity, Rec."NXT Soup Finish Goods After Packing(Pack)");
-                                        AssemOrderHeader.Modify;
+                                AssemOrderHeader.Validate("NXT Soup Total Weight Before Packing(Pack)", 0);
+                                AssemOrderHeader.Validate("NXT Soup Finish Goods After Packing(Kg)", 0);
+                                AssemOrderHeader.Validate("NXT Soup Finish Goods After Packing(Kg)", 0);
+                                AssemOrderHeader.Validate("NXT Total Material Weight(Kg)", 0);
+                                AssemOrderHeader.Validate("NXT Total Material Cost", 0);
+                                AssemOrderHeader.Validate("NXT Soup Average Weight par Pack", 0);
+                                AssemOrderHeader.Validate("NXT Soup Cost After Packing", 0);
+                                AssemOrderHeader.Validate("NXT Material Cost(B/kg)", 0);
+                                AssemOrderHeader.Validate("NXT Soup Yield After Boiling(%)", 0);
+                                AssemOrderHeader.Validate("NXT Soup Cost After Boiling(B/kg)", 0);
+                                AssemOrderHeader.Validate("NXT Soup Yield Before Packing(%)", 0);
+                                AssemOrderHeader.Validate("NXT Soup Cost Before Packing", 0);
+                                AssemOrderHeader.Validate("NXT Soup Finish Goods Yield After Packing(%)", 0);
+
+                                AssemOrderHeader.Reset();
+                                AssemOrderHeader.SetFilter("Document Type", '%1', Rec."Document Type");
+                                AssemOrderHeader.SetFilter("No.", '%1', Rec."No.");
+                                if AssemOrderHeader.FindFirst() then begin
+
+                                    LitemBaseunit.Reset();
+                                    LitemBaseunit.SetFilter("No.", '%1', AssemOrderHeader."Item No.");
+                                    if LitemBaseunit.FindFirst() then begin
+                                        if LitemBaseunit."Base Unit of Measure" = 'PK' then begin
+                                            BaseItemunitofmeasure.Reset();
+                                            BaseItemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                            BaseItemunitofmeasure.SetFilter(Code, '%1', LitemBaseunit."Base Unit of Measure");
+                                            if BaseItemunitofmeasure.FindFirst() then begin
+                                                unitofmeasure.Reset();
+                                                unitofmeasure.SetFilter("NXT Convert Pack", '%1', true);
+                                                if unitofmeasure.FindFirst() then begin
+                                                    Itemunitofmeasure.Reset();
+                                                    Itemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                    Itemunitofmeasure.SetFilter(Code, '%1', unitofmeasure.Code);
+                                                    if Itemunitofmeasure.FindFirst() then begin
+
+                                                        //Field KG to PACK
+                                                        ValueFieldConvert.Reset();
+                                                        ValueFieldConvert.SetFilter("NXT Convert KG", '%1', true);
+                                                        if ValueFieldConvert.FindFirst() then begin
+                                                            ItemValueFieldConvert.Reset();
+                                                            ItemValueFieldConvert.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                            ItemValueFieldConvert.SetFilter(Code, '%1', ValueFieldConvert.Code);
+                                                            if ItemValueFieldConvert.FindFirst() then begin
+                                                                if BaseItemunitofmeasure."Qty. per Unit of Measure" < ItemValueFieldConvert."Qty. per Unit of Measure" then begin
+                                                                    if ItemValueFieldConvert."Qty. per Unit of Measure" <> 0 then begin
+                                                                        AssemOrderHeader.Validate("NXT Soup Total Weight Before Packing(Pack)", AssemOrderHeader."NXT Soup Total Weight Before Packing(Kg)" * ItemValueFieldConvert."Qty. per Unit of Measure");
+                                                                    end;
+                                                                end else if BaseItemunitofmeasure."Qty. per Unit of Measure" > ItemValueFieldConvert."Qty. per Unit of Measure" then begin
+                                                                    AssemOrderHeader.Validate("NXT Soup Total Weight Before Packing(Pack)", AssemOrderHeader."NXT Soup Total Weight Before Packing(Kg)" / ItemValueFieldConvert."Qty. per Unit of Measure");
+                                                                end else if BaseItemunitofmeasure."Qty. per Unit of Measure" = ItemValueFieldConvert."Qty. per Unit of Measure" then begin
+                                                                    AssemOrderHeader.Validate("NXT Soup Total Weight Before Packing(Pack)", AssemOrderHeader."NXT Soup Total Weight Before Packing(Kg)");
+                                                                end;
+                                                            end;
+                                                        end;
+                                                        //Field KG to PACK
+                                                    end;
+                                                end;
+                                            end;
+
+                                            LitemBaseunit.Reset();
+                                            LitemBaseunit.SetFilter("No.", '%1', AssemOrderHeader."Item No.");
+                                            if LitemBaseunit.FindFirst() then begin
+                                                BaseItemunitofmeasure.Reset();
+                                                BaseItemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                BaseItemunitofmeasure.SetFilter(Code, '%1', LitemBaseunit."Base Unit of Measure");
+                                                if BaseItemunitofmeasure.FindFirst() then begin
+                                                    unitofmeasure.Reset();
+                                                    unitofmeasure.SetFilter("NXT Convert KG", '%1', true);
+                                                    if unitofmeasure.FindFirst() then begin
+                                                        Itemunitofmeasure.Reset();
+                                                        Itemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                        Itemunitofmeasure.SetFilter(Code, '%1', unitofmeasure.Code);
+                                                        if Itemunitofmeasure.FindFirst() then begin
+                                                            if BaseItemunitofmeasure."Qty. per Unit of Measure" < Itemunitofmeasure."Qty. per Unit of Measure" then begin
+                                                                AssemOrderHeader.Validate("NXT Soup Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Soup Finish Goods After Packing(Pack)" / Itemunitofmeasure."Qty. per Unit of Measure");
+                                                            end else if BaseItemunitofmeasure."Qty. per Unit of Measure" > Itemunitofmeasure."Qty. per Unit of Measure" then begin
+                                                                if Itemunitofmeasure."Qty. per Unit of Measure" <> 0 then begin
+                                                                    AssemOrderHeader.Validate("NXT Soup Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Soup Finish Goods After Packing(Pack)" * Itemunitofmeasure."Qty. per Unit of Measure");
+                                                                end;
+                                                            end else if BaseItemunitofmeasure."Qty. per Unit of Measure" = Itemunitofmeasure."Qty. per Unit of Measure" then begin
+                                                                AssemOrderHeader.Validate("NXT Soup Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Soup Finish Goods After Packing(Pack)");
+                                                            end;
+                                                        end;
+                                                    end;
+                                                end;
+                                            end;
+                                        end else if LitemBaseunit."Base Unit of Measure" = 'KG' then begin
+                                            BaseItemunitofmeasure.Reset();
+                                            BaseItemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                            BaseItemunitofmeasure.SetFilter(Code, '%1', LitemBaseunit."Base Unit of Measure");
+                                            if BaseItemunitofmeasure.FindFirst() then begin
+                                                unitofmeasure.Reset();
+                                                unitofmeasure.SetFilter("NXT Convert Pack", '%1', true);
+                                                if unitofmeasure.FindFirst() then begin
+                                                    Itemunitofmeasure.Reset();
+                                                    Itemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                    Itemunitofmeasure.SetFilter(Code, '%1', unitofmeasure.Code);
+                                                    if Itemunitofmeasure.FindFirst() then begin
+
+                                                        //Field KG to PACK
+                                                        ValueFieldConvert.Reset();
+                                                        ValueFieldConvert.SetFilter("NXT Convert Pack", '%1', true);
+                                                        if ValueFieldConvert.FindFirst() then begin
+                                                            ItemValueFieldConvert.Reset();
+                                                            ItemValueFieldConvert.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                            ItemValueFieldConvert.SetFilter(Code, '%1', ValueFieldConvert.Code);
+                                                            if ItemValueFieldConvert.FindFirst() then begin
+                                                                if BaseItemunitofmeasure."Qty. per Unit of Measure" < ItemValueFieldConvert."Qty. per Unit of Measure" then begin
+                                                                    if ItemValueFieldConvert."Qty. per Unit of Measure" <> 0 then begin
+                                                                        AssemOrderHeader.Validate("NXT Soup Total Weight Before Packing(Pack)", AssemOrderHeader."NXT Soup Total Weight Before Packing(Kg)" / ItemValueFieldConvert."Qty. per Unit of Measure");
+                                                                    end;
+                                                                end else if BaseItemunitofmeasure."Qty. per Unit of Measure" > ItemValueFieldConvert."Qty. per Unit of Measure" then begin
+                                                                    AssemOrderHeader.Validate("NXT Soup Total Weight Before Packing(Pack)", AssemOrderHeader."NXT Soup Total Weight Before Packing(Kg)" * ItemValueFieldConvert."Qty. per Unit of Measure");
+                                                                end else if BaseItemunitofmeasure."Qty. per Unit of Measure" = ItemValueFieldConvert."Qty. per Unit of Measure" then begin
+                                                                    AssemOrderHeader.Validate("NXT Soup Total Weight Before Packing(Pack)", AssemOrderHeader."NXT Soup Total Weight Before Packing(Kg)");
+                                                                end;
+                                                            end;
+                                                        end;
+                                                        //Field KG to PACK
+                                                    end;
+                                                end;
+                                            end;
+
+                                            LitemBaseunit.Reset();
+                                            LitemBaseunit.SetFilter("No.", '%1', AssemOrderHeader."Item No.");
+                                            if LitemBaseunit.FindFirst() then begin
+                                                BaseItemunitofmeasure.Reset();
+                                                BaseItemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                BaseItemunitofmeasure.SetFilter(Code, '%1', LitemBaseunit."Base Unit of Measure");
+                                                if BaseItemunitofmeasure.FindFirst() then begin
+                                                    unitofmeasure.Reset();
+                                                    unitofmeasure.SetFilter("NXT Convert Pack", '%1', true);
+                                                    if unitofmeasure.FindFirst() then begin
+                                                        Itemunitofmeasure.Reset();
+                                                        Itemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                        Itemunitofmeasure.SetFilter(Code, '%1', unitofmeasure.Code);
+                                                        if Itemunitofmeasure.FindFirst() then begin
+                                                            if BaseItemunitofmeasure."Qty. per Unit of Measure" < Itemunitofmeasure."Qty. per Unit of Measure" then begin
+                                                                AssemOrderHeader.Validate("NXT Soup Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Soup Finish Goods After Packing(Pack)" * Itemunitofmeasure."Qty. per Unit of Measure");
+                                                            end else if BaseItemunitofmeasure."Qty. per Unit of Measure" > Itemunitofmeasure."Qty. per Unit of Measure" then begin
+                                                                if Itemunitofmeasure."Qty. per Unit of Measure" <> 0 then
+                                                                    AssemOrderHeader.Validate("NXT Soup Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Soup Finish Goods After Packing(Pack)" / Itemunitofmeasure."Qty. per Unit of Measure");
+                                                            end else if BaseItemunitofmeasure."Qty. per Unit of Measure" = Itemunitofmeasure."Qty. per Unit of Measure" then begin
+                                                                AssemOrderHeader.Validate("NXT Soup Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Soup Finish Goods After Packing(Pack)");
+                                                            end;
+                                                        end;
+                                                    end;
+                                                end;
+                                            end;
+                                        end;
                                     end;
+
+                                    unitofmeasure.Get(AssemOrderHeader."Unit of Measure Code");
+                                    if unitofmeasure."NXT Convert Pack" then begin
+                                        // AssemOrderHeader.Validate(Quantity, AssemOrderHeader."NXT Soup Finish Goods After Packing(Pack)");
+                                        QtyFG := AssemOrderHeader."NXT Soup Finish Goods After Packing(Pack)";
+                                    end;
+                                    if unitofmeasure."NXT Convert KG" then begin
+                                        // AssemOrderHeader.Validate(Quantity, AssemOrderHeader."NXT Soup Finish Goods After Packing(Kg)");
+                                        QtyFG := AssemOrderHeader."NXT Soup Finish Goods After Packing(Kg)";
+                                    end;
+                                    AssemOrderHeader.Modify;
                                 end;
-
-                                // AssemOrderLine.Reset();
-                                // AssemOrderLine.SetFilter("Document Type", '%1', Rec."Document Type");
-                                // AssemOrderLine.SetFilter("Document No.", '%1', Rec."No.");
-                                // AssemOrderLine.SetFilter(Type, '%1', AssemOrderLine.Type::Item);
-                                // if AssemOrderLine.FindFirst() then begin
-                                //     AssemOrderLine.CalcSums(Quantity, "Unit Cost", "Cost Amount");
-                                // if AssemOrderLine.Quantity <> 0 then
-                                //     Rec.Validate("NXT Soup Yield After Boiling(%)", (Rec."NXT Soup Weight After Boiling(Kg)" / AssemOrderLine.Quantity) * 100);
-                                // if Rec."NXT Soup Yield After Boiling(%)" <> 0 then
-                                // Rec.Validate("NXT Soup Cost After Boiling(B/kg)", AssemOrderLine."Unit Cost" / Rec."NXT Soup Yield After Boiling(%)");
-                                // if Rec."NXT Soup Weight After Boiling(Kg)" <> 0 then
-                                //     Rec.Validate("NXT Soup Yield Before Packing(%)", (Rec."NXT Soup Total Weight Before Packing(Kg)" / Rec."NXT Soup Weight After Boiling(Kg)") * 100);
-                                // if Rec."NXT Soup Yield Before Packing(%)" <> 0 then
-                                //     Rec.Validate("NXT Soup Cost Before Packing", Rec."NXT Soup Cost After Boiling(B/kg)" / Rec."NXT Soup Yield Before Packing(%)");
-
-                                // if Rec."NXT Soup Amount Per Pack(Kg)" <> 0 then
-                                //     Rec.Validate("NXT Soup Finish Goods Yield After Packing(%)", (Rec."NXT Soup Average Weight par Pack" / Rec."NXT Soup Amount Per Pack(Kg)") * 100);
-
 
                                 AssemLineSumAll.Reset();
                                 AssemLineSumAll.SetFilter("Document Type", '%1', Rec."Document Type");
                                 AssemLineSumAll.SetFilter("Document No.", '%1', Rec."No.");
+                                AssemLineSumAll.SetFilter(Type, '%1', AssemLineSumAll.Type::Item);
                                 if AssemLineSumAll.FindFirst() then begin
                                     repeat
-                                        if AssemLineSumAll."NXT Material Weight(Kg)" <> 0 then begin
-                                            AssemLineSumAll.Validate("Quantity per", Round(AssemLineSumAll."NXT Material Weight(Kg)" / Rec."NXT Soup Finish Goods After Packing(Pack)", 0.00001, '>'));
+                                        if QtyFG <> 0 then begin
+                                            AssemLineSumAll.Validate("Quantity per", Round(AssemLineSumAll."NXT Material Weight(Kg)" / QtyFG, 0.00001, '>'));
                                             AssemLineSumAll.Validate("Quantity to Consume", AssemLineSumAll."NXT Material Weight(Kg)");
                                         end;
                                         AssemLineSumAll.Validate("NXT Material Cost", AssemLineSumAll."NXT Material Weight(Kg)" * AssemLineSumAll."Unit Cost");
@@ -541,26 +686,6 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                                         if AssemOrderHeader."NXT Soup Yield Before Packing(%)" <> 0 then
                                             AssemOrderHeader.Validate("NXT Soup Cost Before Packing", (AssemOrderHeader."NXT Soup Cost After Boiling(B/kg)" / AssemOrderHeader."NXT Soup Yield Before Packing(%)") * 100);
 
-                                        unitofmeasure.Reset();
-                                        unitofmeasure.SetFilter("NXT Convert Pack", '%1', true);
-                                        if unitofmeasure.FindFirst() then begin
-                                            Itemunitofmeasure.Reset();
-                                            Itemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
-                                            Itemunitofmeasure.SetFilter(Code, '%1', unitofmeasure.Code);
-                                            if Itemunitofmeasure.FindFirst() then
-                                                if Itemunitofmeasure."Qty. per Unit of Measure" <> 0 then
-                                                    AssemOrderHeader.Validate("NXT Soup Total Weight Before Packing(Pack)", AssemOrderHeader."NXT Soup Total Weight Before Packing(Kg)" / Itemunitofmeasure."Qty. per Unit of Measure");
-                                        end;
-                                        unitofmeasure.Reset();
-                                        unitofmeasure.SetFilter("NXT Convert KG", '%1', true);
-                                        if unitofmeasure.FindFirst() then begin
-                                            Itemunitofmeasure.Reset();
-                                            Itemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
-                                            Itemunitofmeasure.SetFilter(Code, '%1', unitofmeasure.Code);
-                                            if Itemunitofmeasure.FindFirst() then
-                                                if Itemunitofmeasure."Qty. per Unit of Measure" <> 0 then
-                                                    AssemOrderHeader.Validate("NXT Soup Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Soup Finish Goods After Packing(Pack)" * Itemunitofmeasure."Qty. per Unit of Measure");
-                                        end;
                                         if AssemOrderHeader."NXT Soup Total Weight Before Packing(Pack)" <> 0 then
                                             AssemOrderHeader.Validate("NXT Soup Finish Goods Yield After Packing(%)", ((AssemOrderHeader."NXT Soup Finish Goods After Packing(Pack)" / AssemOrderHeader."NXT Soup Total Weight Before Packing(Pack)") * 100));
 
@@ -572,36 +697,189 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                         // end;
                         Rec."NXT Production Type"::"Pork Cha-Shu":
                             begin
-                                // AssemOrderLine.Reset();
-                                // AssemOrderLine.SetFilter("Document Type", '%1', Rec."Document Type");
-                                // AssemOrderLine.SetFilter("Document No.", '%1', Rec."No.");
-                                // AssemOrderLine.SetFilter(Type, '%1', AssemOrderLine.Type::Item);
-                                // if AssemOrderLine.FindFirst() then begin
-                                //     AssemOrderLine.CalcSums(Quantity, "Unit Cost");
-                                // if AssemOrderLine."Unit Cost" <> 0 then
-                                //     Rec.Validate("NXT Pork Material Cost Total Amt.", AssemOrderLine."Unit Cost");
-                                // if AssemOrderLine.Quantity <> 0 then
-                                //     Rec.Validate("NXT Pork Material Total Weight", AssemOrderLine.Quantity);
+                                Itemunitofmeasure.Reset();
+                                Itemunitofmeasure.SetFilter("Item No.", '%1', Rec."Item No.");
+                                Itemunitofmeasure.SetFilter(Code, '%1', 'KG');
+                                if Itemunitofmeasure.FindFirst() then begin
+                                    Rec.TestField("NXT Pork Weight Before Packing(Kg)");
+                                end;
 
-                                Rec.TestField("NXT Pork Weight Before Packing(Kg)");
+                                AssemOrderHeader.Validate("NXT Pork Weight Before Packing(Pack)", 0);
+                                AssemOrderHeader.Validate("NXT Pork Weight Before Packing(Kg)", 0);
+                                AssemOrderHeader.Validate("NXT Pork Finish Goods After Packing(Kg)", 0);
+                                AssemOrderHeader.Validate("NXT Pork Finish Goods After Packing(Pack)", 0);
+                                AssemOrderHeader.Validate("NXT Beef Total Material Weight(Kg)", 0);
+                                AssemOrderHeader.Validate("NXT Beef Material Cost(B/kg)", 0);
+                                AssemOrderHeader.Validate("NXT Beef Total Material Cost", 0);
+                                AssemOrderHeader.Validate("NXT Total Material Weight(Kg)", 0);
+                                AssemOrderHeader.Validate("NXT Total Material Cost", 0);
+                                AssemOrderHeader.Validate("NXT Material Cost(B/kg)", 0);
+                                AssemOrderHeader.Validate("NXT Pork Total Packing(B/kg)", 0);
+                                AssemOrderHeader.Validate("NXT Pork Material Cost Total Amt.", 0);
+                                AssemOrderHeader.Validate("NXT Pork Material Total Weight", 0);
+                                AssemOrderHeader.Validate("NXT Total After Weight Cut/Trim", 0);
+                                AssemOrderHeader.Validate("NXT Pork Material Cost/kg", 0);
+                                AssemOrderHeader.Validate("NXT Pork Cost Before Packing", 0);
+                                AssemOrderHeader.Validate("NXT Pork Material Cost/kg", 0);
+                                AssemOrderHeader.Validate("NXT Pork Yield Before Packing(%)", 0);
+                                AssemOrderHeader.Validate("NXT Pork Total Cost(B/kg)", 0);
+                                AssemOrderHeader.Validate("NXT Pork Finish Goods Yield After Packing(%)", 0);
+                                AssemOrderHeader.Validate("NXT Pork Cost After Packing", 0);
 
-                                if (Rec."NXT Pork Weight Before Packing(Kg)") <> (Rec.Quantity) then begin
-                                    AssemOrderHeader.Reset();
-                                    AssemOrderHeader.SetFilter("Document Type", '%1', Rec."Document Type");
-                                    AssemOrderHeader.SetFilter("No.", '%1', Rec."No.");
-                                    if AssemOrderHeader.FindFirst() then begin
-                                        AssemOrderHeader.Validate(Quantity, Rec."NXT Pork Weight Before Packing(Kg)");
-                                        AssemOrderHeader.Modify;
+                                AssemOrderHeader.Reset();
+                                AssemOrderHeader.SetFilter("Document Type", '%1', Rec."Document Type");
+                                AssemOrderHeader.SetFilter("No.", '%1', Rec."No.");
+                                if AssemOrderHeader.FindFirst() then begin
+
+                                    LitemBaseunit.Reset();
+                                    LitemBaseunit.SetFilter("No.", '%1', AssemOrderHeader."Item No.");
+                                    if LitemBaseunit.FindFirst() then begin
+                                        if LitemBaseunit."Base Unit of Measure" = 'PK' then begin
+                                            BaseItemunitofmeasure.Reset();
+                                            BaseItemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                            BaseItemunitofmeasure.SetFilter(Code, '%1', LitemBaseunit."Base Unit of Measure");
+                                            if BaseItemunitofmeasure.FindFirst() then begin
+                                                unitofmeasure.Reset();
+                                                unitofmeasure.SetFilter("NXT Convert Pack", '%1', true);
+                                                if unitofmeasure.FindFirst() then begin
+                                                    Itemunitofmeasure.Reset();
+                                                    Itemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                    Itemunitofmeasure.SetFilter(Code, '%1', unitofmeasure.Code);
+                                                    if Itemunitofmeasure.FindFirst() then begin
+
+                                                        //Field KG to PACK
+                                                        ValueFieldConvert.Reset();
+                                                        ValueFieldConvert.SetFilter("NXT Convert KG", '%1', true);
+                                                        if ValueFieldConvert.FindFirst() then begin
+                                                            ItemValueFieldConvert.Reset();
+                                                            ItemValueFieldConvert.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                            ItemValueFieldConvert.SetFilter(Code, '%1', ValueFieldConvert.Code);
+                                                            if ItemValueFieldConvert.FindFirst() then begin
+                                                                if BaseItemunitofmeasure."Qty. per Unit of Measure" < ItemValueFieldConvert."Qty. per Unit of Measure" then begin
+                                                                    if ItemValueFieldConvert."Qty. per Unit of Measure" <> 0 then
+                                                                        AssemOrderHeader.Validate("NXT Pork Weight Before Packing(Pack)", AssemOrderHeader."NXT Pork Weight Before Packing(Kg)" * ItemValueFieldConvert."Qty. per Unit of Measure");
+                                                                end else if BaseItemunitofmeasure."Qty. per Unit of Measure" > ItemValueFieldConvert."Qty. per Unit of Measure" then begin
+                                                                    AssemOrderHeader.Validate("NXT Pork Weight Before Packing(Pack)", AssemOrderHeader."NXT Pork Weight Before Packing(Kg)" / ItemValueFieldConvert."Qty. per Unit of Measure");
+                                                                end else if BaseItemunitofmeasure."Qty. per Unit of Measure" = ItemValueFieldConvert."Qty. per Unit of Measure" then begin
+                                                                    AssemOrderHeader.Validate("NXT Pork Weight Before Packing(Pack)", AssemOrderHeader."NXT Pork Weight Before Packing(Kg)");
+                                                                end;
+                                                            end;
+                                                        end;
+                                                        //Field KG to PACK
+                                                    end;
+                                                end;
+                                            end;
+
+                                            LitemBaseunit.Reset();
+                                            LitemBaseunit.SetFilter("No.", '%1', AssemOrderHeader."Item No.");
+                                            if LitemBaseunit.FindFirst() then begin
+                                                BaseItemunitofmeasure.Reset();
+                                                BaseItemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                BaseItemunitofmeasure.SetFilter(Code, '%1', LitemBaseunit."Base Unit of Measure");
+                                                if BaseItemunitofmeasure.FindFirst() then begin
+                                                    unitofmeasure.Reset();
+                                                    unitofmeasure.SetFilter("NXT Convert KG", '%1', true);
+                                                    if unitofmeasure.FindFirst() then begin
+                                                        Itemunitofmeasure.Reset();
+                                                        Itemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                        Itemunitofmeasure.SetFilter(Code, '%1', unitofmeasure.Code);
+                                                        if Itemunitofmeasure.FindFirst() then begin
+                                                            if BaseItemunitofmeasure."Qty. per Unit of Measure" < Itemunitofmeasure."Qty. per Unit of Measure" then begin
+                                                                AssemOrderHeader.Validate("NXT Pork Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Pork Finish Goods After Packing(Pack)" / Itemunitofmeasure."Qty. per Unit of Measure");
+                                                            end else if BaseItemunitofmeasure."Qty. per Unit of Measure" > Itemunitofmeasure."Qty. per Unit of Measure" then begin
+                                                                if Itemunitofmeasure."Qty. per Unit of Measure" <> 0 then
+                                                                    AssemOrderHeader.Validate("NXT Pork Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Pork Finish Goods After Packing(Pack)" * Itemunitofmeasure."Qty. per Unit of Measure");
+                                                            end else if BaseItemunitofmeasure."Qty. per Unit of Measure" = Itemunitofmeasure."Qty. per Unit of Measure" then begin
+                                                                AssemOrderHeader.Validate("NXT Pork Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Pork Finish Goods After Packing(Pack)");
+                                                            end;
+                                                        end;
+                                                    end;
+                                                end;
+                                            end;
+                                        end else if LitemBaseunit."Base Unit of Measure" = 'KG' then begin
+                                            BaseItemunitofmeasure.Reset();
+                                            BaseItemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                            BaseItemunitofmeasure.SetFilter(Code, '%1', LitemBaseunit."Base Unit of Measure");
+                                            if BaseItemunitofmeasure.FindFirst() then begin
+                                                unitofmeasure.Reset();
+                                                unitofmeasure.SetFilter("NXT Convert Pack", '%1', true);
+                                                if unitofmeasure.FindFirst() then begin
+                                                    Itemunitofmeasure.Reset();
+                                                    Itemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                    Itemunitofmeasure.SetFilter(Code, '%1', unitofmeasure.Code);
+                                                    if Itemunitofmeasure.FindFirst() then begin
+
+                                                        //Field KG to PACK
+                                                        ValueFieldConvert.Reset();
+                                                        ValueFieldConvert.SetFilter("NXT Convert Pack", '%1', true);
+                                                        if ValueFieldConvert.FindFirst() then begin
+                                                            ItemValueFieldConvert.Reset();
+                                                            ItemValueFieldConvert.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                            ItemValueFieldConvert.SetFilter(Code, '%1', ValueFieldConvert.Code);
+                                                            if ItemValueFieldConvert.FindFirst() then begin
+                                                                if BaseItemunitofmeasure."Qty. per Unit of Measure" < ItemValueFieldConvert."Qty. per Unit of Measure" then begin
+                                                                    if ItemValueFieldConvert."Qty. per Unit of Measure" <> 0 then
+                                                                        AssemOrderHeader.Validate("NXT Pork Weight Before Packing(Pack)", AssemOrderHeader."NXT Pork Weight Before Packing(Kg)" / ItemValueFieldConvert."Qty. per Unit of Measure");
+                                                                end else if BaseItemunitofmeasure."Qty. per Unit of Measure" > ItemValueFieldConvert."Qty. per Unit of Measure" then begin
+                                                                    AssemOrderHeader.Validate("NXT Pork Weight Before Packing(Pack)", AssemOrderHeader."NXT Pork Weight Before Packing(Kg)" * ItemValueFieldConvert."Qty. per Unit of Measure");
+                                                                end else if BaseItemunitofmeasure."Qty. per Unit of Measure" = ItemValueFieldConvert."Qty. per Unit of Measure" then begin
+                                                                    AssemOrderHeader.Validate("NXT Pork Weight Before Packing(Pack)", AssemOrderHeader."NXT Pork Weight Before Packing(Kg)");
+                                                                end;
+                                                            end;
+                                                        end;
+                                                        //Field KG to PACK
+                                                    end;
+                                                end;
+                                            end;
+
+                                            LitemBaseunit.Reset();
+                                            LitemBaseunit.SetFilter("No.", '%1', AssemOrderHeader."Item No.");
+                                            if LitemBaseunit.FindFirst() then begin
+                                                BaseItemunitofmeasure.Reset();
+                                                BaseItemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                BaseItemunitofmeasure.SetFilter(Code, '%1', LitemBaseunit."Base Unit of Measure");
+                                                if BaseItemunitofmeasure.FindFirst() then begin
+                                                    unitofmeasure.Reset();
+                                                    unitofmeasure.SetFilter("NXT Convert Pack", '%1', true);
+                                                    if unitofmeasure.FindFirst() then begin
+                                                        Itemunitofmeasure.Reset();
+                                                        Itemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                        Itemunitofmeasure.SetFilter(Code, '%1', unitofmeasure.Code);
+                                                        if Itemunitofmeasure.FindFirst() then begin
+                                                            if BaseItemunitofmeasure."Qty. per Unit of Measure" < Itemunitofmeasure."Qty. per Unit of Measure" then begin
+                                                                AssemOrderHeader.Validate("NXT Pork Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Pork Finish Goods After Packing(Pack)" * Itemunitofmeasure."Qty. per Unit of Measure");
+                                                            end else if BaseItemunitofmeasure."Qty. per Unit of Measure" > Itemunitofmeasure."Qty. per Unit of Measure" then begin
+                                                                if Itemunitofmeasure."Qty. per Unit of Measure" <> 0 then
+                                                                    AssemOrderHeader.Validate("NXT Pork Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Pork Finish Goods After Packing(Pack)" / Itemunitofmeasure."Qty. per Unit of Measure");
+                                                            end else if BaseItemunitofmeasure."Qty. per Unit of Measure" = Itemunitofmeasure."Qty. per Unit of Measure" then begin
+                                                                AssemOrderHeader.Validate("NXT Pork Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Pork Finish Goods After Packing(Pack)");
+                                                            end;
+                                                        end;
+                                                    end;
+                                                end;
+                                            end;
+                                        end;
                                     end;
+
+                                    unitofmeasure.Get(AssemOrderHeader."Unit of Measure Code");
+                                    if unitofmeasure."NXT Convert Pack" then begin
+                                        // AssemOrderHeader.Validate(Quantity, AssemOrderHeader."NXT Pork Finish Goods After Packing(Pack)");
+                                        QtyFG := AssemOrderHeader."NXT Pork Finish Goods After Packing(Pack)";
+                                    end else if unitofmeasure."NXT Convert KG" then begin
+                                        // AssemOrderHeader.Validate(Quantity, AssemOrderHeader."NXT Pork Finish Goods After Packing(Kg)");
+                                        QtyFG := AssemOrderHeader."NXT Pork Finish Goods After Packing(Kg)";
+                                    end;
+                                    AssemOrderHeader.Modify;
                                 end;
 
                                 AssemLineSumAll.Reset();
                                 AssemLineSumAll.SetFilter("Document Type", '%1', Rec."Document Type");
                                 AssemLineSumAll.SetFilter("Document No.", '%1', Rec."No.");
+                                AssemLineSumAll.SetFilter(Type, '%1', AssemLineSumAll.Type::Item);
                                 if AssemLineSumAll.FindFirst() then begin
                                     repeat
-                                        if AssemLineSumAll."NXT Material Weight(Kg)" <> 0 then begin
-                                            AssemLineSumAll.Validate("Quantity per", Round(AssemLineSumAll."NXT Material Weight(Kg)" / Rec."NXT Pork Weight Before Packing(Kg)", 0.00001, '>'));
+                                        if QtyFG <> 0 then begin
+                                            AssemLineSumAll.Validate("Quantity per", Round(AssemLineSumAll."NXT Material Weight(Kg)" / QtyFG, 0.00001, '>'));
                                             AssemLineSumAll.Validate("Quantity to Consume", AssemLineSumAll."NXT Material Weight(Kg)");
                                         end;
                                         AssemLineSumAll.Validate("NXT Material Cost", AssemLineSumAll."NXT Material Weight(Kg)" * AssemLineSumAll."Unit Cost");
@@ -634,7 +912,8 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                                         AssemLineCalPorkRM.CalcSums("NXT Material Weight(Kg)", "NXT Material Cost");
                                         AssemOrderHeader.Validate("NXT Total Material Weight(Kg)", AssemLineCalPorkRM."NXT Material Weight(Kg)");
                                         AssemOrderHeader.Validate("NXT Total Material Cost", AssemLineCalPorkRM."NXT Material Cost");
-                                        AssemOrderHeader.Validate("NXT Material Cost(B/kg)", AssemOrderHeader."NXT Total Material Cost" / AssemOrderHeader."NXT Total Material Weight(Kg)");
+                                        if AssemOrderHeader."NXT Total Material Weight(Kg)" <> 0 then
+                                            AssemOrderHeader.Validate("NXT Material Cost(B/kg)", AssemOrderHeader."NXT Total Material Cost" / AssemOrderHeader."NXT Total Material Weight(Kg)");
                                     end;
 
                                     AssemLineCalRM.Reset();
@@ -646,6 +925,7 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                                         AssemOrderHeader.Validate("NXT Pork Total Packing(B/kg)", AssemLineCalRM."Unit Cost");
                                     end;
 
+
                                     AssemOrderHeader.Validate("NXT Pork Material Cost Total Amt.", AssemOrderHeader."NXT Beef Total Material Cost" + AssemOrderHeader."NXT Total Material Cost");
                                     AssemOrderHeader.Validate("NXT Pork Material Total Weight", AssemOrderHeader."NXT Total Material Weight(Kg)" + AssemLineCalPorkBeef."NXT Pork Weight After Cut/Trim");
                                     AssemOrderHeader.Validate("NXT Total After Weight Cut/Trim", AssemLineCalPorkBeef."NXT Pork Weight After Cut/Trim");
@@ -655,32 +935,9 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                                         AssemOrderHeader.Validate("NXT Pork Cost Before Packing", AssemOrderHeader."NXT Pork Material Cost Total Amt." / AssemOrderHeader."NXT Pork Weight Before Packing(Kg)");
                                     if AssemOrderHeader."NXT Pork Material Total Weight" <> 0 then
                                         AssemOrderHeader.Validate("NXT Pork Material Cost/kg", AssemOrderHeader."NXT Pork Material Cost Total Amt." / AssemOrderHeader."NXT Pork Material Total Weight");
-
-                                    unitofmeasure.Reset();
-                                    unitofmeasure.SetFilter("NXT Convert Pack", '%1', true);
-                                    if unitofmeasure.FindFirst() then begin
-                                        Itemunitofmeasure.Reset();
-                                        Itemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
-                                        Itemunitofmeasure.SetFilter(Code, '%1', unitofmeasure.Code);
-                                        if Itemunitofmeasure.FindFirst() then
-                                            if Itemunitofmeasure."Qty. per Unit of Measure" <> 0 then
-                                                AssemOrderHeader.Validate("NXT Pork Weight Before Packing(Pack)", AssemOrderHeader."NXT Pork Weight Before Packing(Kg)" / Itemunitofmeasure."Qty. per Unit of Measure");
-                                    end;
-
                                     if AssemOrderHeader."NXT Pork Material Total Weight" <> 0 then
                                         AssemOrderHeader.Validate("NXT Pork Yield Before Packing(%)", (AssemOrderHeader."NXT Pork Weight Before Packing(Kg)" / AssemOrderHeader."NXT Pork Material Total Weight") * 100);
                                     AssemOrderHeader.Validate("NXT Pork Total Cost(B/kg)", AssemOrderHeader."NXT Pork Cost Before Packing" + AssemOrderHeader."NXT Pork Total Packing(B/kg)");
-
-                                    unitofmeasure.Reset();
-                                    unitofmeasure.SetFilter("NXT Convert KG", '%1', true);
-                                    if unitofmeasure.FindFirst() then begin
-                                        Itemunitofmeasure.Reset();
-                                        Itemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
-                                        Itemunitofmeasure.SetFilter(Code, '%1', unitofmeasure.Code);
-                                        if Itemunitofmeasure.FindFirst() then
-                                            AssemOrderHeader.Validate("NXT Pork Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Pork Finish Goods After Packing(Pack)" * Itemunitofmeasure."Qty. per Unit of Measure");
-                                    end;
-
                                     if AssemOrderHeader."NXT Pork Weight Before Packing(Pack)" <> 0 then
                                         AssemOrderHeader.Validate("NXT Pork Finish Goods Yield After Packing(%)", (AssemOrderHeader."NXT Pork Finish Goods After Packing(Pack)" / AssemOrderHeader."NXT Pork Weight Before Packing(Pack)") * 100);
 
@@ -694,59 +951,180 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                             end;
                         Rec."NXT Production Type"::Tumbling:
                             begin
-                                // AssemOrderLine.Reset();
-                                // AssemOrderLine.SetFilter("Document Type", '%1', Rec."Document Type");
-                                // AssemOrderLine.SetFilter("Document No.", '%1', Rec."No.");
-                                // AssemOrderLine.SetFilter(Type, '%1', AssemOrderLine.Type::Item);
-                                // if AssemOrderLine.FindFirst() then begin
-                                //     AssemOrderLine.CalcSums(Quantity, "Unit Cost", "Cost Amount");
-                                //     if AssemOrderLine."Unit Cost" <> 0 then
-                                //         Rec.Validate("NXT Tumb. Cost Finished(B/kg)", AssemOrderLine."Unit Cost");
-                                //     // Rec.Validate("NXT Tumb. Cost per Pack",);
-                                //     if Rec."NXT Tumb. Packing Yield(%)" <> 0 then
-                                //         Rec.Validate("NXT Tumb. Cost After Yield per Pack", Rec."NXT Tumb. Cost per Pack" / Rec."NXT Tumb. Packing Yield(%)");
+                                Itemunitofmeasure.Reset();
+                                Itemunitofmeasure.SetFilter("Item No.", '%1', Rec."Item No.");
+                                Itemunitofmeasure.SetFilter(Code, '%1', 'PK');
+                                if Itemunitofmeasure.FindFirst() then begin
+                                    Rec.TestField("NXT Tumb. Finish Goods After Packing(Pack)");
+                                    checkpack := true;
+                                end;
 
-                                //     AssemLineSumAll.Reset();
-                                //     AssemLineSumAll.SetFilter("Document Type", '%1', Rec."Document Type");
-                                //     AssemLineSumAll.SetFilter("Document No.", '%1', Rec."No.");
-                                //     if AssemLineSumAll.FindFirst() then begin
-                                //         AssemLineSumAll.CalcSums("Cost Amount", "NXT Tumb. Cutting Wt.");
-                                //         if AssemLineSumAll."NXT Tumb. Cutting Wt." <> 0 then
-                                //             Rec.Validate("NXT Tumb. Total Cost(B/kg)", AssemLineSumAll."Cost Amount" / AssemLineSumAll."NXT Tumb. Cutting Wt.");
-                                //     end;
+                                AssemOrderHeader.Validate("NXT Tumb. Total Weight Before Packing(Pack)", 0);
+                                AssemOrderHeader.Validate("NXT Tumb. Finish Goods After Packing(Kg)", 0);
+                                AssemOrderHeader.Validate("NXT Total Material Weight(Kg)", 0);
+                                AssemOrderHeader.Validate("NXT Total Material Cost", 0);
+                                AssemOrderHeader.Validate("NXT Material Cost(B/kg)", 0);
+                                AssemOrderHeader.Validate("NXT Tumb. Cost Finished(B/kg)", 0);
+                                AssemOrderHeader.Validate("NXT Tumb. Cost After Yield per Pack", 0);
+                                AssemOrderHeader.Validate("NXT Tumb. Packing Yield(%)", 0);
+                                AssemOrderHeader.Validate("NXT Tumb. Cost Before Packing", 0);
+                                AssemOrderHeader.Validate("NXT Tumb. Finish Goods Yield After Packing(%)", 0);
+                                AssemOrderHeader.Validate("NXT Tumb. Cost After Packing", 0);
 
-                                //     if AssemLineSumAll."NXT Tumb. Cutting Wt." <> 0 then
-                                //         Rec.Validate("NXT Tumb. Cost Finished(B/kg)", AssemOrderLine."Cost Amount" / AssemLineSumAll."NXT Tumb. Cutting Wt.");
-
-                                //     Rec.Validate("NXT Tumb. Cost per Pack", Rec."NXT Tumb. Total Cost(B/kg)" / 2);
-                                //     Rec.Modify;
-                                // end;
 
                                 AssemOrderHeader.Reset();
                                 AssemOrderHeader.SetFilter("Document Type", '%1', Rec."Document Type");
                                 AssemOrderHeader.SetFilter("No.", '%1', Rec."No.");
                                 if AssemOrderHeader.FindFirst() then begin
-                                    AssemLineCalTumb.Reset();
-                                    AssemLineCalTumb.SetFilter("Document Type", '%1', Rec."Document Type");
-                                    AssemLineCalTumb.SetFilter("Document No.", '%1', Rec."No.");
-                                    AssemLineCalTumb.SetFilter(Type, '%1', AssemLineCalTumb.Type::Item);
-                                    AssemLineCalTumb.SetFilter("NXT Tumb. Cutting Wt.", '<>%1', 0);
-                                    if AssemLineCalTumb.FindFirst() then begin
-                                        AssemLineCalTumb.CalcSums("NXT Tumb. Cutting Wt.");
 
-                                        AssemOrderHeader.Validate(Quantity, AssemLineCalTumb."NXT Tumb. Cutting Wt.");
-                                        AssemOrderHeader.Modify;
-                                        QtyFG := AssemLineCalTumb."NXT Tumb. Cutting Wt.";
-                                    end else
-                                        AssemLineCalTumb.TestField("NXT Tumb. Cutting Wt.");
+                                    LitemBaseunit.Reset();
+                                    LitemBaseunit.SetFilter("No.", '%1', AssemOrderHeader."Item No.");
+                                    if LitemBaseunit.FindFirst() then begin
+                                        if LitemBaseunit."Base Unit of Measure" = 'PK' then begin
+                                            BaseItemunitofmeasure.Reset();
+                                            BaseItemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                            BaseItemunitofmeasure.SetFilter(Code, '%1', LitemBaseunit."Base Unit of Measure");
+                                            if BaseItemunitofmeasure.FindFirst() then begin
+                                                unitofmeasure.Reset();
+                                                unitofmeasure.SetFilter("NXT Convert Pack", '%1', true);
+                                                if unitofmeasure.FindFirst() then begin
+                                                    Itemunitofmeasure.Reset();
+                                                    Itemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                    Itemunitofmeasure.SetFilter(Code, '%1', unitofmeasure.Code);
+                                                    if Itemunitofmeasure.FindFirst() then begin
+
+                                                        //Field KG to PACK
+                                                        ValueFieldConvert.Reset();
+                                                        ValueFieldConvert.SetFilter("NXT Convert KG", '%1', true);
+                                                        if ValueFieldConvert.FindFirst() then begin
+                                                            ItemValueFieldConvert.Reset();
+                                                            ItemValueFieldConvert.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                            ItemValueFieldConvert.SetFilter(Code, '%1', ValueFieldConvert.Code);
+                                                            if ItemValueFieldConvert.FindFirst() then begin
+                                                                if BaseItemunitofmeasure."Qty. per Unit of Measure" < ItemValueFieldConvert."Qty. per Unit of Measure" then begin
+                                                                    if ItemValueFieldConvert."Qty. per Unit of Measure" <> 0 then
+                                                                        AssemOrderHeader.Validate("NXT Tumb. Total Weight Before Packing(Pack)", AssemOrderHeader."NXT Tumb. Total Weight Before Packing(Kg)" / ItemValueFieldConvert."Qty. per Unit of Measure");
+                                                                end else if BaseItemunitofmeasure."Qty. per Unit of Measure" > ItemValueFieldConvert."Qty. per Unit of Measure" then begin
+                                                                    AssemOrderHeader.Validate("NXT Tumb. Total Weight Before Packing(Pack)", AssemOrderHeader."NXT Tumb. Total Weight Before Packing(Kg)" * ItemValueFieldConvert."Qty. per Unit of Measure");
+                                                                end else if BaseItemunitofmeasure."Qty. per Unit of Measure" = ItemValueFieldConvert."Qty. per Unit of Measure" then begin
+                                                                    AssemOrderHeader.Validate("NXT Tumb. Total Weight Before Packing(Pack)", AssemOrderHeader."NXT Tumb. Total Weight Before Packing(Kg)");
+                                                                end;
+                                                            end;
+                                                        end;
+                                                        //Field KG to PACK
+                                                    end;
+                                                end;
+                                            end;
+
+                                            LitemBaseunit.Reset();
+                                            LitemBaseunit.SetFilter("No.", '%1', AssemOrderHeader."Item No.");
+                                            if LitemBaseunit.FindFirst() then begin
+                                                BaseItemunitofmeasure.Reset();
+                                                BaseItemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                BaseItemunitofmeasure.SetFilter(Code, '%1', LitemBaseunit."Base Unit of Measure");
+                                                if BaseItemunitofmeasure.FindFirst() then begin
+                                                    unitofmeasure.Reset();
+                                                    unitofmeasure.SetFilter("NXT Convert KG", '%1', true);
+                                                    if unitofmeasure.FindFirst() then begin
+                                                        Itemunitofmeasure.Reset();
+                                                        Itemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                        Itemunitofmeasure.SetFilter(Code, '%1', unitofmeasure.Code);
+                                                        if Itemunitofmeasure.FindFirst() then begin
+                                                            if BaseItemunitofmeasure."Qty. per Unit of Measure" < Itemunitofmeasure."Qty. per Unit of Measure" then begin
+                                                                AssemOrderHeader.Validate("NXT Tumb. Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Tumb. Finish Goods After Packing(Pack)" / Itemunitofmeasure."Qty. per Unit of Measure");
+                                                            end else if BaseItemunitofmeasure."Qty. per Unit of Measure" > Itemunitofmeasure."Qty. per Unit of Measure" then begin
+                                                                if Itemunitofmeasure."Qty. per Unit of Measure" <> 0 then
+                                                                    AssemOrderHeader.Validate("NXT Tumb. Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Tumb. Finish Goods After Packing(Pack)" * Itemunitofmeasure."Qty. per Unit of Measure");
+                                                            end else if BaseItemunitofmeasure."Qty. per Unit of Measure" = Itemunitofmeasure."Qty. per Unit of Measure" then begin
+                                                                AssemOrderHeader.Validate("NXT Tumb. Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Tumb. Finish Goods After Packing(Pack)");
+                                                            end;
+                                                        end;
+                                                    end;
+                                                end;
+                                            end;
+                                        end else if LitemBaseunit."Base Unit of Measure" = 'KG' then begin
+                                            BaseItemunitofmeasure.Reset();
+                                            BaseItemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                            BaseItemunitofmeasure.SetFilter(Code, '%1', LitemBaseunit."Base Unit of Measure");
+                                            if BaseItemunitofmeasure.FindFirst() then begin
+                                                unitofmeasure.Reset();
+                                                unitofmeasure.SetFilter("NXT Convert Pack", '%1', true);
+                                                if unitofmeasure.FindFirst() then begin
+                                                    Itemunitofmeasure.Reset();
+                                                    Itemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                    Itemunitofmeasure.SetFilter(Code, '%1', unitofmeasure.Code);
+                                                    if Itemunitofmeasure.FindFirst() then begin
+
+                                                        //Field KG to PACK
+                                                        ValueFieldConvert.Reset();
+                                                        ValueFieldConvert.SetFilter("NXT Convert Pack", '%1', true);
+                                                        if ValueFieldConvert.FindFirst() then begin
+                                                            ItemValueFieldConvert.Reset();
+                                                            ItemValueFieldConvert.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                            ItemValueFieldConvert.SetFilter(Code, '%1', ValueFieldConvert.Code);
+                                                            if ItemValueFieldConvert.FindFirst() then begin
+                                                                if BaseItemunitofmeasure."Qty. per Unit of Measure" < ItemValueFieldConvert."Qty. per Unit of Measure" then begin
+                                                                    if ItemValueFieldConvert."Qty. per Unit of Measure" <> 0 then
+                                                                        AssemOrderHeader.Validate("NXT Tumb. Total Weight Before Packing(Pack)", AssemOrderHeader."NXT Tumb. Total Weight Before Packing(Kg)" / ItemValueFieldConvert."Qty. per Unit of Measure");
+                                                                end else if BaseItemunitofmeasure."Qty. per Unit of Measure" > ItemValueFieldConvert."Qty. per Unit of Measure" then begin
+                                                                    AssemOrderHeader.Validate("NXT Tumb. Total Weight Before Packing(Pack)", AssemOrderHeader."NXT Tumb. Total Weight Before Packing(Kg)" * ItemValueFieldConvert."Qty. per Unit of Measure");
+                                                                end else if BaseItemunitofmeasure."Qty. per Unit of Measure" = ItemValueFieldConvert."Qty. per Unit of Measure" then begin
+                                                                    AssemOrderHeader.Validate("NXT Tumb. Total Weight Before Packing(Pack)", AssemOrderHeader."NXT Tumb. Total Weight Before Packing(Kg)");
+                                                                end;
+                                                            end;
+                                                        end;
+                                                        //Field KG to PACK
+                                                    end;
+                                                end;
+                                            end;
+
+                                            LitemBaseunit.Reset();
+                                            LitemBaseunit.SetFilter("No.", '%1', AssemOrderHeader."Item No.");
+                                            if LitemBaseunit.FindFirst() then begin
+                                                BaseItemunitofmeasure.Reset();
+                                                BaseItemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                BaseItemunitofmeasure.SetFilter(Code, '%1', LitemBaseunit."Base Unit of Measure");
+                                                if BaseItemunitofmeasure.FindFirst() then begin
+                                                    unitofmeasure.Reset();
+                                                    unitofmeasure.SetFilter("NXT Convert Pack", '%1', true);
+                                                    if unitofmeasure.FindFirst() then begin
+                                                        Itemunitofmeasure.Reset();
+                                                        Itemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
+                                                        Itemunitofmeasure.SetFilter(Code, '%1', unitofmeasure.Code);
+                                                        if Itemunitofmeasure.FindFirst() then begin
+                                                            if BaseItemunitofmeasure."Qty. per Unit of Measure" < Itemunitofmeasure."Qty. per Unit of Measure" then begin
+                                                                AssemOrderHeader.Validate("NXT Tumb. Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Tumb. Finish Goods After Packing(Pack)" * Itemunitofmeasure."Qty. per Unit of Measure");
+                                                            end else if BaseItemunitofmeasure."Qty. per Unit of Measure" > Itemunitofmeasure."Qty. per Unit of Measure" then begin
+                                                                if Itemunitofmeasure."Qty. per Unit of Measure" <> 0 then
+                                                                    AssemOrderHeader.Validate("NXT Tumb. Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Tumb. Finish Goods After Packing(Pack)" / Itemunitofmeasure."Qty. per Unit of Measure");
+                                                            end else if BaseItemunitofmeasure."Qty. per Unit of Measure" = Itemunitofmeasure."Qty. per Unit of Measure" then begin
+                                                                AssemOrderHeader.Validate("NXT Tumb. Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Tumb. Finish Goods After Packing(Pack)");
+                                                            end;
+                                                        end;
+                                                    end;
+                                                end;
+                                            end;
+                                        end;
+                                    end;
+
+                                    unitofmeasure.Get(AssemOrderHeader."Unit of Measure Code");
+                                    if unitofmeasure."NXT Convert Pack" then begin
+                                        // AssemOrderHeader.Validate(Quantity, AssemOrderHeader."NXT Tumb. Finish Goods After Packing(Pack)");
+                                        QtyFG := AssemOrderHeader."NXT Tumb. Finish Goods After Packing(Pack)";
+                                    end else if unitofmeasure."NXT Convert KG" then begin
+                                        // AssemOrderHeader.Validate(Quantity, AssemOrderHeader."NXT Tumb. Finish Goods After Packing(Kg)");
+                                        QtyFG := AssemOrderHeader."NXT Tumb. Finish Goods After Packing(Kg)";
+                                    end;
+                                    AssemOrderHeader.Modify;
                                 end;
 
                                 AssemLineSumAll.Reset();
                                 AssemLineSumAll.SetFilter("Document Type", '%1', Rec."Document Type");
                                 AssemLineSumAll.SetFilter("Document No.", '%1', Rec."No.");
+                                AssemLineSumAll.SetFilter(Type, '%1', AssemLineSumAll.Type::Item);
                                 if AssemLineSumAll.FindFirst() then begin
                                     repeat
-                                        if AssemLineSumAll."NXT Material Weight(Kg)" <> 0 then begin
+                                        if QtyFG <> 0 then begin
                                             AssemLineSumAll.Validate("Quantity per", Round(AssemLineSumAll."NXT Material Weight(Kg)" / QtyFG, 0.00001, '>'));
                                             AssemLineSumAll.Validate("Quantity to Consume", AssemLineSumAll."NXT Material Weight(Kg)");
                                         end;
@@ -791,34 +1169,17 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                                                 AssemOrderHeader.Validate("NXT Tumb. Cost After Yield per Pack", (AssemOrderHeader."NXT Tumb. Cost per Pack" / AssemOrderHeader."NXT Tumb. Packing Yield(%)") * 100);
                                         end;
                                     end;
-
-                                    unitofmeasure.Reset();
-                                    unitofmeasure.SetFilter("NXT Convert Pack", '%1', true);
-                                    if unitofmeasure.FindFirst() then begin
-                                        Itemunitofmeasure.Reset();
-                                        Itemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
-                                        Itemunitofmeasure.SetFilter(Code, '%1', unitofmeasure.Code);
-                                        if Itemunitofmeasure.FindFirst() then
-                                            if Itemunitofmeasure."Qty. per Unit of Measure" <> 0 then
-                                                AssemOrderHeader.Validate("NXT Tumb. Total Weight Before Packing(Pack)", AssemOrderHeader."NXT Tumb. Total Weight Before Packing(Kg)" / Itemunitofmeasure."Qty. per Unit of Measure");
-                                    end;
-                                    AssemOrderHeader.Validate("NXT Tumb. Cost Before Packing", (AssemOrderHeader."NXT Total Material Cost" / AssemOrderHeader."NXT Tumb. Total Weight Before Packing(Kg)") * 100);
-
-                                    unitofmeasure.Reset();
-                                    unitofmeasure.SetFilter("NXT Convert KG", '%1', true);
-                                    if unitofmeasure.FindFirst() then begin
-                                        Itemunitofmeasure.Reset();
-                                        Itemunitofmeasure.SetFilter("Item No.", '%1', AssemOrderHeader."Item No.");
-                                        Itemunitofmeasure.SetFilter(Code, '%1', unitofmeasure.Code);
-                                        if Itemunitofmeasure.FindFirst() then
-                                            AssemOrderHeader.Validate("NXT Tumb. Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Tumb. Finish Goods After Packing(Pack)" * Itemunitofmeasure."Qty. per Unit of Measure");
-                                    end;
-
+                                    if AssemOrderHeader."NXT Tumb. Total Weight Before Packing(Kg)" <> 0 then
+                                        AssemOrderHeader.Validate("NXT Tumb. Cost Before Packing", (AssemOrderHeader."NXT Total Material Cost" / AssemOrderHeader."NXT Tumb. Total Weight Before Packing(Kg)") * 100);
                                     AssemOrderHeader.Validate("NXT Tumb. Finish Goods After Packing(Kg)", AssemOrderHeader."NXT Tumb. Finish Goods After Packing(Pack)" * Itemunitofmeasure."Qty. per Unit of Measure");
                                     if AssemOrderHeader."NXT Tumb. Total Weight Before Packing(Pack)" <> 0 then
                                         AssemOrderHeader.Validate("NXT Tumb. Finish Goods Yield After Packing(%)", (AssemOrderHeader."NXT Tumb. Finish Goods After Packing(Pack)" / AssemOrderHeader."NXT Tumb. Total Weight Before Packing(Pack)") * 100);
                                     if AssemOrderHeader."NXT Tumb. Finish Goods After Packing(Kg)" <> 0 then
                                         AssemOrderHeader.Validate("NXT Tumb. Cost After Packing", AssemOrderHeader."NXT Total Material Cost" / AssemOrderHeader."NXT Tumb. Finish Goods After Packing(Kg)");
+
+                                    if not checkpack then begin
+                                        AssemOrderHeader.Validate("NXT Tumb. Total Weight Before Packing(Pack)", 0);
+                                    end;
 
                                     AssemOrderHeader."NXT Re Cal. QTY Assemblys" := true;
                                     AssemOrderHeader.Modify;
@@ -828,6 +1189,7 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
 
                     CurrPage.Update(true);
                     Message('Re Cal. QTY Assembly Completed!');
+                    //Customize BW.WW LEK Wannarat 19-12-2024 
                 end;
             }
             action("NXT Tumbling Report")
@@ -839,12 +1201,14 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                 var
                     AssemOrder: Record "Assembly Header";
                 begin
+                    //Customize BW.WW LEK Wannarat 19-12-2024 
                     AssemOrder.Reset();
                     AssemOrder.SetFilter("NXT Production Type", '%1', Rec."NXT Production Type");
                     AssemOrder.SetFilter("No.", '%1', Rec."No.");
                     if AssemOrder.FindFirst() then begin
                         Report.Run(Report::"NXT Tumbling Order Report", true, true, AssemOrder);
                     end;
+                    //Customize BW.WW LEK Wannarat 19-12-2024 
                 end;
             }
             action("NXT Pork Cha-Shu Report")
@@ -856,12 +1220,14 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                 var
                     AssemOrder: Record "Assembly Header";
                 begin
+                    //Customize BW.WW LEK Wannarat 19-12-2024 
                     AssemOrder.Reset();
                     AssemOrder.SetFilter("NXT Production Type", '%1', Rec."NXT Production Type");
                     AssemOrder.SetFilter("No.", '%1', Rec."No.");
                     if AssemOrder.FindFirst() then begin
                         Report.Run(Report::"NXT Pork Cha-Shu Report", true, true, AssemOrder);
                     end;
+                    //Customize BW.WW LEK Wannarat 19-12-2024 
                 end;
             }
             action("NXT Sauce and Soup Report")
@@ -873,12 +1239,14 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                 var
                     AssemOrder: Record "Assembly Header";
                 begin
+                    //Customize BW.WW LEK Wannarat 19-12-2024 
                     AssemOrder.Reset();
                     AssemOrder.SetFilter("NXT Production Type", '%1', Rec."NXT Production Type");
                     AssemOrder.SetFilter("No.", '%1', Rec."No.");
                     if AssemOrder.FindFirst() then begin
                         Report.Run(Report::"NXT Saurce and Soup Report", true, true, AssemOrder);
                     end;
+                    //Customize BW.WW LEK Wannarat 19-12-2024 
                 end;
             }
         }
