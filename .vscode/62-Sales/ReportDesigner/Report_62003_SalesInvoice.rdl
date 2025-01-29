@@ -11,310 +11,6 @@
       <rd:DataSourceID>a1248a25-4676-4500-8933-f918751e9abb</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="PaperType">
-          <DataField>PaperType</DataField>
-        </Field>
-        <Field Name="CaptionPaperTypeText">
-          <DataField>CaptionPaperTypeText</DataField>
-        </Field>
-        <Field Name="CaptionPaperTypeTextEng">
-          <DataField>CaptionPaperTypeTextEng</DataField>
-        </Field>
-        <Field Name="CaptionOptionEng">
-          <DataField>CaptionOptionEng</DataField>
-        </Field>
-        <Field Name="CaptionOptionThai">
-          <DataField>CaptionOptionThai</DataField>
-        </Field>
-        <Field Name="ComInfo_Name">
-          <DataField>ComInfo_Name</DataField>
-        </Field>
-        <Field Name="ComInfo_Address">
-          <DataField>ComInfo_Address</DataField>
-        </Field>
-        <Field Name="ComInfo_PhoneNo">
-          <DataField>ComInfo_PhoneNo</DataField>
-        </Field>
-        <Field Name="ComInfo_FaxNo">
-          <DataField>ComInfo_FaxNo</DataField>
-        </Field>
-        <Field Name="ComInfo_VatRegis">
-          <DataField>ComInfo_VatRegis</DataField>
-        </Field>
-        <Field Name="ComInfo_BranchName">
-          <DataField>ComInfo_BranchName</DataField>
-        </Field>
-        <Field Name="ComInfo_Picture">
-          <DataField>ComInfo_Picture</DataField>
-        </Field>
-        <Field Name="SalesHeader_No_">
-          <DataField>SalesHeader_No_</DataField>
-        </Field>
-        <Field Name="SalesHeader_Customer_No_">
-          <DataField>SalesHeader_Customer_No_</DataField>
-        </Field>
-        <Field Name="SalesHeader_Customer_Name">
-          <DataField>SalesHeader_Customer_Name</DataField>
-        </Field>
-        <Field Name="SalesHeader_Sell_to_Address">
-          <DataField>SalesHeader_Sell_to_Address</DataField>
-        </Field>
-        <Field Name="SalesHeader_Sell_to_Fax_Phone">
-          <DataField>SalesHeader_Sell_to_Fax_Phone</DataField>
-        </Field>
-        <Field Name="SalesHeader_Amount">
-          <DataField>SalesHeader_Amount</DataField>
-        </Field>
-        <Field Name="SalesHeader_AmountFormat">
-          <DataField>SalesHeader_AmountFormat</DataField>
-        </Field>
-        <Field Name="SalesHeader_Amount_Including_VAT">
-          <DataField>SalesHeader_Amount_Including_VAT</DataField>
-        </Field>
-        <Field Name="SalesHeader_Amount_Including_VATFormat">
-          <DataField>SalesHeader_Amount_Including_VATFormat</DataField>
-        </Field>
-        <Field Name="SalesHeader_PaymentTermsCode">
-          <DataField>SalesHeader_PaymentTermsCode</DataField>
-        </Field>
-        <Field Name="SalesHeader_PaymentMethodCode">
-          <DataField>SalesHeader_PaymentMethodCode</DataField>
-        </Field>
-        <Field Name="SalesHeader_ExternalDocumentNo">
-          <DataField>SalesHeader_ExternalDocumentNo</DataField>
-        </Field>
-        <Field Name="SalesHeader_DocumentDate">
-          <DataField>SalesHeader_DocumentDate</DataField>
-        </Field>
-        <Field Name="SalesHeader_PostingDate">
-          <DataField>SalesHeader_PostingDate</DataField>
-        </Field>
-        <Field Name="SalesHeader_Shipment_Date">
-          <DataField>SalesHeader_Shipment_Date</DataField>
-        </Field>
-        <Field Name="SalesHeader_Requested_Delivery_Date">
-          <DataField>SalesHeader_Requested_Delivery_Date</DataField>
-        </Field>
-        <Field Name="SalesHeader_Currency_Code">
-          <DataField>SalesHeader_Currency_Code</DataField>
-        </Field>
-        <Field Name="SalesHeader_PaymentTerms">
-          <DataField>SalesHeader_PaymentTerms</DataField>
-        </Field>
-        <Field Name="SalesHeader_ShipmentMethod">
-          <DataField>SalesHeader_ShipmentMethod</DataField>
-        </Field>
-        <Field Name="SalesHeader_SalesPersonName">
-          <DataField>SalesHeader_SalesPersonName</DataField>
-        </Field>
-        <Field Name="SalesHeader_Due_Date">
-          <DataField>SalesHeader_Due_Date</DataField>
-        </Field>
-        <Field Name="SalesHeader_Sell_to_Contact">
-          <DataField>SalesHeader_Sell_to_Contact</DataField>
-        </Field>
-        <Field Name="SalesHeader_CommentText_1">
-          <DataField>SalesHeader_CommentText_1</DataField>
-        </Field>
-        <Field Name="SalesHeader_CommentText_2">
-          <DataField>SalesHeader_CommentText_2</DataField>
-        </Field>
-        <Field Name="SalesHeader_CommentText_3">
-          <DataField>SalesHeader_CommentText_3</DataField>
-        </Field>
-        <Field Name="SalesHeader_CommentText_4">
-          <DataField>SalesHeader_CommentText_4</DataField>
-        </Field>
-        <Field Name="SalesHeader_CommentText_5">
-          <DataField>SalesHeader_CommentText_5</DataField>
-        </Field>
-        <Field Name="SalesHeader_BranchName">
-          <DataField>SalesHeader_BranchName</DataField>
-        </Field>
-        <Field Name="SalesStat_1">
-          <DataField>SalesStat_1</DataField>
-        </Field>
-        <Field Name="SalesStat_1Format">
-          <DataField>SalesStat_1Format</DataField>
-        </Field>
-        <Field Name="SalesStat_2">
-          <DataField>SalesStat_2</DataField>
-        </Field>
-        <Field Name="SalesStat_2Format">
-          <DataField>SalesStat_2Format</DataField>
-        </Field>
-        <Field Name="SalesStat_3">
-          <DataField>SalesStat_3</DataField>
-        </Field>
-        <Field Name="SalesStat_3Format">
-          <DataField>SalesStat_3Format</DataField>
-        </Field>
-        <Field Name="SalesStat_4">
-          <DataField>SalesStat_4</DataField>
-        </Field>
-        <Field Name="SalesStat_4Format">
-          <DataField>SalesStat_4Format</DataField>
-        </Field>
-        <Field Name="SalesStat_5">
-          <DataField>SalesStat_5</DataField>
-        </Field>
-        <Field Name="SalesStat_5Format">
-          <DataField>SalesStat_5Format</DataField>
-        </Field>
-        <Field Name="VatText">
-          <DataField>VatText</DataField>
-        </Field>
-        <Field Name="AmountText">
-          <DataField>AmountText</DataField>
-        </Field>
-        <Field Name="ComInfo_Text_1">
-          <DataField>ComInfo_Text_1</DataField>
-        </Field>
-        <Field Name="ComInfo_Text_2">
-          <DataField>ComInfo_Text_2</DataField>
-        </Field>
-        <Field Name="ComInfo_Text_3">
-          <DataField>ComInfo_Text_3</DataField>
-        </Field>
-        <Field Name="ComInfo_Text_4">
-          <DataField>ComInfo_Text_4</DataField>
-        </Field>
-        <Field Name="ComInfo_Text_5">
-          <DataField>ComInfo_Text_5</DataField>
-        </Field>
-        <Field Name="ComInfo_Text_6">
-          <DataField>ComInfo_Text_6</DataField>
-        </Field>
-        <Field Name="ComInfo_Text_7">
-          <DataField>ComInfo_Text_7</DataField>
-        </Field>
-        <Field Name="ComInfo_Text_8">
-          <DataField>ComInfo_Text_8</DataField>
-        </Field>
-        <Field Name="DocInfo_1">
-          <DataField>DocInfo_1</DataField>
-        </Field>
-        <Field Name="DocInfo_2">
-          <DataField>DocInfo_2</DataField>
-        </Field>
-        <Field Name="DocInfo_3">
-          <DataField>DocInfo_3</DataField>
-        </Field>
-        <Field Name="DocInfo_4">
-          <DataField>DocInfo_4</DataField>
-        </Field>
-        <Field Name="DocInfo_5">
-          <DataField>DocInfo_5</DataField>
-        </Field>
-        <Field Name="DocInfo_6">
-          <DataField>DocInfo_6</DataField>
-        </Field>
-        <Field Name="DocInfo_9">
-          <DataField>DocInfo_9</DataField>
-        </Field>
-        <Field Name="DocInfo_10">
-          <DataField>DocInfo_10</DataField>
-        </Field>
-        <Field Name="ShipInfo_Text_1">
-          <DataField>ShipInfo_Text_1</DataField>
-        </Field>
-        <Field Name="ShipInfo_Text_2">
-          <DataField>ShipInfo_Text_2</DataField>
-        </Field>
-        <Field Name="ShipInfo_Text_3">
-          <DataField>ShipInfo_Text_3</DataField>
-        </Field>
-        <Field Name="ShipInfo_Text_4">
-          <DataField>ShipInfo_Text_4</DataField>
-        </Field>
-        <Field Name="ShipInfo_Text_5">
-          <DataField>ShipInfo_Text_5</DataField>
-        </Field>
-        <Field Name="ShipInfo_Text_6">
-          <DataField>ShipInfo_Text_6</DataField>
-        </Field>
-        <Field Name="ShipInfo_Text_9">
-          <DataField>ShipInfo_Text_9</DataField>
-        </Field>
-        <Field Name="ShipInfo_Text_10">
-          <DataField>ShipInfo_Text_10</DataField>
-        </Field>
-        <Field Name="IsoNo">
-          <DataField>IsoNo</DataField>
-        </Field>
-        <Field Name="SelectedIndex">
-          <DataField>SelectedIndex</DataField>
-        </Field>
-        <Field Name="BWK_Description_EN">
-          <DataField>BWK_Description_EN</DataField>
-        </Field>
-        <Field Name="ShowDecription">
-          <DataField>ShowDecription</DataField>
-        </Field>
-        <Field Name="RecPaymentMethod_Description">
-          <DataField>RecPaymentMethod_Description</DataField>
-        </Field>
-        <Field Name="SalesLine_No_">
-          <DataField>SalesLine_No_</DataField>
-        </Field>
-        <Field Name="SalesLine_Description">
-          <DataField>SalesLine_Description</DataField>
-        </Field>
-        <Field Name="SalesLine_Description_2">
-          <DataField>SalesLine_Description_2</DataField>
-        </Field>
-        <Field Name="SalesLine_Unit_Price">
-          <DataField>SalesLine_Unit_Price</DataField>
-        </Field>
-        <Field Name="SalesLine_Unit_PriceFormat">
-          <DataField>SalesLine_Unit_PriceFormat</DataField>
-        </Field>
-        <Field Name="SalesLine_Line_Discount_Amount">
-          <DataField>SalesLine_Line_Discount_Amount</DataField>
-        </Field>
-        <Field Name="SalesLine_Line_Discount_AmountFormat">
-          <DataField>SalesLine_Line_Discount_AmountFormat</DataField>
-        </Field>
-        <Field Name="SalesLine_Line_Amount">
-          <DataField>SalesLine_Line_Amount</DataField>
-        </Field>
-        <Field Name="SalesLine_Line_AmountFormat">
-          <DataField>SalesLine_Line_AmountFormat</DataField>
-        </Field>
-        <Field Name="SalesLine_LineNo">
-          <DataField>SalesLine_LineNo</DataField>
-        </Field>
-        <Field Name="SalesLine_Quantity">
-          <DataField>SalesLine_Quantity</DataField>
-        </Field>
-        <Field Name="SalesLine_QuantityFormat">
-          <DataField>SalesLine_QuantityFormat</DataField>
-        </Field>
-        <Field Name="SalesLine_Unit_of_Measure_Code">
-          <DataField>SalesLine_Unit_of_Measure_Code</DataField>
-        </Field>
-        <Field Name="SalesLine_DocumentNo">
-          <DataField>SalesLine_DocumentNo</DataField>
-        </Field>
-        <Field Name="RowNo">
-          <DataField>RowNo</DataField>
-        </Field>
-        <Field Name="Amount">
-          <DataField>Amount</DataField>
-        </Field>
-        <Field Name="AmountFormat">
-          <DataField>AmountFormat</DataField>
-        </Field>
-      </Fields>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -1334,12 +1030,6 @@
       </Page>
     </ReportSection>
   </ReportSections>
-  <ReportParametersLayout>
-    <GridLayoutDefinition>
-      <NumberOfColumns>4</NumberOfColumns>
-      <NumberOfRows>2</NumberOfRows>
-    </GridLayoutDefinition>
-  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -1387,4 +1077,308 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="PaperType">
+          <DataField>PaperType</DataField>
+        </Field>
+        <Field Name="CaptionPaperTypeText">
+          <DataField>CaptionPaperTypeText</DataField>
+        </Field>
+        <Field Name="CaptionPaperTypeTextEng">
+          <DataField>CaptionPaperTypeTextEng</DataField>
+        </Field>
+        <Field Name="CaptionOptionEng">
+          <DataField>CaptionOptionEng</DataField>
+        </Field>
+        <Field Name="CaptionOptionThai">
+          <DataField>CaptionOptionThai</DataField>
+        </Field>
+        <Field Name="ComInfo_Name">
+          <DataField>ComInfo_Name</DataField>
+        </Field>
+        <Field Name="ComInfo_Address">
+          <DataField>ComInfo_Address</DataField>
+        </Field>
+        <Field Name="ComInfo_PhoneNo">
+          <DataField>ComInfo_PhoneNo</DataField>
+        </Field>
+        <Field Name="ComInfo_FaxNo">
+          <DataField>ComInfo_FaxNo</DataField>
+        </Field>
+        <Field Name="ComInfo_VatRegis">
+          <DataField>ComInfo_VatRegis</DataField>
+        </Field>
+        <Field Name="ComInfo_BranchName">
+          <DataField>ComInfo_BranchName</DataField>
+        </Field>
+        <Field Name="ComInfo_Picture">
+          <DataField>ComInfo_Picture</DataField>
+        </Field>
+        <Field Name="SalesHeader_No_">
+          <DataField>SalesHeader_No_</DataField>
+        </Field>
+        <Field Name="SalesHeader_Customer_No_">
+          <DataField>SalesHeader_Customer_No_</DataField>
+        </Field>
+        <Field Name="SalesHeader_Customer_Name">
+          <DataField>SalesHeader_Customer_Name</DataField>
+        </Field>
+        <Field Name="SalesHeader_Sell_to_Address">
+          <DataField>SalesHeader_Sell_to_Address</DataField>
+        </Field>
+        <Field Name="SalesHeader_Sell_to_Fax_Phone">
+          <DataField>SalesHeader_Sell_to_Fax_Phone</DataField>
+        </Field>
+        <Field Name="SalesHeader_Amount">
+          <DataField>SalesHeader_Amount</DataField>
+        </Field>
+        <Field Name="SalesHeader_AmountFormat">
+          <DataField>SalesHeader_AmountFormat</DataField>
+        </Field>
+        <Field Name="SalesHeader_Amount_Including_VAT">
+          <DataField>SalesHeader_Amount_Including_VAT</DataField>
+        </Field>
+        <Field Name="SalesHeader_Amount_Including_VATFormat">
+          <DataField>SalesHeader_Amount_Including_VATFormat</DataField>
+        </Field>
+        <Field Name="SalesHeader_PaymentTermsCode">
+          <DataField>SalesHeader_PaymentTermsCode</DataField>
+        </Field>
+        <Field Name="SalesHeader_PaymentMethodCode">
+          <DataField>SalesHeader_PaymentMethodCode</DataField>
+        </Field>
+        <Field Name="SalesHeader_ExternalDocumentNo">
+          <DataField>SalesHeader_ExternalDocumentNo</DataField>
+        </Field>
+        <Field Name="SalesHeader_DocumentDate">
+          <DataField>SalesHeader_DocumentDate</DataField>
+        </Field>
+        <Field Name="SalesHeader_PostingDate">
+          <DataField>SalesHeader_PostingDate</DataField>
+        </Field>
+        <Field Name="SalesHeader_Shipment_Date">
+          <DataField>SalesHeader_Shipment_Date</DataField>
+        </Field>
+        <Field Name="SalesHeader_Requested_Delivery_Date">
+          <DataField>SalesHeader_Requested_Delivery_Date</DataField>
+        </Field>
+        <Field Name="SalesHeader_Currency_Code">
+          <DataField>SalesHeader_Currency_Code</DataField>
+        </Field>
+        <Field Name="SalesHeader_PaymentTerms">
+          <DataField>SalesHeader_PaymentTerms</DataField>
+        </Field>
+        <Field Name="SalesHeader_ShipmentMethod">
+          <DataField>SalesHeader_ShipmentMethod</DataField>
+        </Field>
+        <Field Name="SalesHeader_SalesPersonName">
+          <DataField>SalesHeader_SalesPersonName</DataField>
+        </Field>
+        <Field Name="SalesHeader_Due_Date">
+          <DataField>SalesHeader_Due_Date</DataField>
+        </Field>
+        <Field Name="SalesHeader_Sell_to_Contact">
+          <DataField>SalesHeader_Sell_to_Contact</DataField>
+        </Field>
+        <Field Name="SalesHeader_CommentText_1">
+          <DataField>SalesHeader_CommentText_1</DataField>
+        </Field>
+        <Field Name="SalesHeader_CommentText_2">
+          <DataField>SalesHeader_CommentText_2</DataField>
+        </Field>
+        <Field Name="SalesHeader_CommentText_3">
+          <DataField>SalesHeader_CommentText_3</DataField>
+        </Field>
+        <Field Name="SalesHeader_CommentText_4">
+          <DataField>SalesHeader_CommentText_4</DataField>
+        </Field>
+        <Field Name="SalesHeader_CommentText_5">
+          <DataField>SalesHeader_CommentText_5</DataField>
+        </Field>
+        <Field Name="SalesHeader_BranchName">
+          <DataField>SalesHeader_BranchName</DataField>
+        </Field>
+        <Field Name="SalesStat_1">
+          <DataField>SalesStat_1</DataField>
+        </Field>
+        <Field Name="SalesStat_1Format">
+          <DataField>SalesStat_1Format</DataField>
+        </Field>
+        <Field Name="SalesStat_2">
+          <DataField>SalesStat_2</DataField>
+        </Field>
+        <Field Name="SalesStat_2Format">
+          <DataField>SalesStat_2Format</DataField>
+        </Field>
+        <Field Name="SalesStat_3">
+          <DataField>SalesStat_3</DataField>
+        </Field>
+        <Field Name="SalesStat_3Format">
+          <DataField>SalesStat_3Format</DataField>
+        </Field>
+        <Field Name="SalesStat_4">
+          <DataField>SalesStat_4</DataField>
+        </Field>
+        <Field Name="SalesStat_4Format">
+          <DataField>SalesStat_4Format</DataField>
+        </Field>
+        <Field Name="SalesStat_5">
+          <DataField>SalesStat_5</DataField>
+        </Field>
+        <Field Name="SalesStat_5Format">
+          <DataField>SalesStat_5Format</DataField>
+        </Field>
+        <Field Name="VatText">
+          <DataField>VatText</DataField>
+        </Field>
+        <Field Name="AmountText">
+          <DataField>AmountText</DataField>
+        </Field>
+        <Field Name="ComInfo_Text_1">
+          <DataField>ComInfo_Text_1</DataField>
+        </Field>
+        <Field Name="ComInfo_Text_2">
+          <DataField>ComInfo_Text_2</DataField>
+        </Field>
+        <Field Name="ComInfo_Text_3">
+          <DataField>ComInfo_Text_3</DataField>
+        </Field>
+        <Field Name="ComInfo_Text_4">
+          <DataField>ComInfo_Text_4</DataField>
+        </Field>
+        <Field Name="ComInfo_Text_5">
+          <DataField>ComInfo_Text_5</DataField>
+        </Field>
+        <Field Name="ComInfo_Text_6">
+          <DataField>ComInfo_Text_6</DataField>
+        </Field>
+        <Field Name="ComInfo_Text_7">
+          <DataField>ComInfo_Text_7</DataField>
+        </Field>
+        <Field Name="ComInfo_Text_8">
+          <DataField>ComInfo_Text_8</DataField>
+        </Field>
+        <Field Name="DocInfo_1">
+          <DataField>DocInfo_1</DataField>
+        </Field>
+        <Field Name="DocInfo_2">
+          <DataField>DocInfo_2</DataField>
+        </Field>
+        <Field Name="DocInfo_3">
+          <DataField>DocInfo_3</DataField>
+        </Field>
+        <Field Name="DocInfo_4">
+          <DataField>DocInfo_4</DataField>
+        </Field>
+        <Field Name="DocInfo_5">
+          <DataField>DocInfo_5</DataField>
+        </Field>
+        <Field Name="DocInfo_6">
+          <DataField>DocInfo_6</DataField>
+        </Field>
+        <Field Name="DocInfo_9">
+          <DataField>DocInfo_9</DataField>
+        </Field>
+        <Field Name="DocInfo_10">
+          <DataField>DocInfo_10</DataField>
+        </Field>
+        <Field Name="ShipInfo_Text_1">
+          <DataField>ShipInfo_Text_1</DataField>
+        </Field>
+        <Field Name="ShipInfo_Text_2">
+          <DataField>ShipInfo_Text_2</DataField>
+        </Field>
+        <Field Name="ShipInfo_Text_3">
+          <DataField>ShipInfo_Text_3</DataField>
+        </Field>
+        <Field Name="ShipInfo_Text_4">
+          <DataField>ShipInfo_Text_4</DataField>
+        </Field>
+        <Field Name="ShipInfo_Text_5">
+          <DataField>ShipInfo_Text_5</DataField>
+        </Field>
+        <Field Name="ShipInfo_Text_6">
+          <DataField>ShipInfo_Text_6</DataField>
+        </Field>
+        <Field Name="ShipInfo_Text_9">
+          <DataField>ShipInfo_Text_9</DataField>
+        </Field>
+        <Field Name="ShipInfo_Text_10">
+          <DataField>ShipInfo_Text_10</DataField>
+        </Field>
+        <Field Name="IsoNo">
+          <DataField>IsoNo</DataField>
+        </Field>
+        <Field Name="SelectedIndex">
+          <DataField>SelectedIndex</DataField>
+        </Field>
+        <Field Name="BWK_Description_EN">
+          <DataField>BWK_Description_EN</DataField>
+        </Field>
+        <Field Name="ShowDecription">
+          <DataField>ShowDecription</DataField>
+        </Field>
+        <Field Name="RecPaymentMethod_Description">
+          <DataField>RecPaymentMethod_Description</DataField>
+        </Field>
+        <Field Name="SalesLine_No_">
+          <DataField>SalesLine_No_</DataField>
+        </Field>
+        <Field Name="SalesLine_Description">
+          <DataField>SalesLine_Description</DataField>
+        </Field>
+        <Field Name="SalesLine_Description_2">
+          <DataField>SalesLine_Description_2</DataField>
+        </Field>
+        <Field Name="SalesLine_Unit_Price">
+          <DataField>SalesLine_Unit_Price</DataField>
+        </Field>
+        <Field Name="SalesLine_Unit_PriceFormat">
+          <DataField>SalesLine_Unit_PriceFormat</DataField>
+        </Field>
+        <Field Name="SalesLine_Line_Discount_Amount">
+          <DataField>SalesLine_Line_Discount_Amount</DataField>
+        </Field>
+        <Field Name="SalesLine_Line_Discount_AmountFormat">
+          <DataField>SalesLine_Line_Discount_AmountFormat</DataField>
+        </Field>
+        <Field Name="SalesLine_Line_Amount">
+          <DataField>SalesLine_Line_Amount</DataField>
+        </Field>
+        <Field Name="SalesLine_Line_AmountFormat">
+          <DataField>SalesLine_Line_AmountFormat</DataField>
+        </Field>
+        <Field Name="SalesLine_LineNo">
+          <DataField>SalesLine_LineNo</DataField>
+        </Field>
+        <Field Name="SalesLine_Quantity">
+          <DataField>SalesLine_Quantity</DataField>
+        </Field>
+        <Field Name="SalesLine_QuantityFormat">
+          <DataField>SalesLine_QuantityFormat</DataField>
+        </Field>
+        <Field Name="SalesLine_Unit_of_Measure_Code">
+          <DataField>SalesLine_Unit_of_Measure_Code</DataField>
+        </Field>
+        <Field Name="SalesLine_DocumentNo">
+          <DataField>SalesLine_DocumentNo</DataField>
+        </Field>
+        <Field Name="RowNo">
+          <DataField>RowNo</DataField>
+        </Field>
+        <Field Name="Amount">
+          <DataField>Amount</DataField>
+        </Field>
+        <Field Name="AmountFormat">
+          <DataField>AmountFormat</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

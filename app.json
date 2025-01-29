@@ -2,7 +2,7 @@
   "id": "2531de08-26de-4bd5-87dd-437256f8a732",
   "name": "Customize for NXT",
   "publisher": "Bigwork Co., Ltd.",
-  "version": "24.25.0106.2",
+  "version": "25.25.0128.3",
   "brief": "",
   "description": "",
   "privacyStatement": "",
@@ -14,19 +14,19 @@
     {
       "name": "Bigwork Thai Localized on D365BCV25",
       "id": "420c8b70-9897-492e-acab-c950c06f4775",
-      "version": " 24.24.11212.1",
+      "version": "25.25.0108.0",
       "publisher": "Bigwork Co., Ltd."
     },
     {
       "id": "7c25c5c8-2f2d-450b-ba8e-667eb29622f9",
       "name": "Bigwork Addon D365BC Handheld",
       "publisher": "Bigwork Co., Ltd.",
-      "version": " 24.24.11213.0"
+      "version": "25.25.0108.0"
     }
   ],
   "screenshots": [],
   "platform": "1.0.0.0",
-  "application": "24.0.0.0",
+  "application": "25.0.0.0",
   "idRanges": [
     {
       "from": 60000,
@@ -38,7 +38,7 @@
     "allowDownloadingSource": false,
     "includeSourceInSymbolFile": false
   },
-  "runtime": "13.0",
+  "runtime": "14.0",
   "features": [
     "NoImplicitWith"
   ]

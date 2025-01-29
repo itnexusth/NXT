@@ -500,6 +500,20 @@ page 63103 "NXT Dissect Order Card"
                                     lRecItemJournalLine.Modify(true);
                                 until SumAmount <= 0;
                             end;
+                        end else if Rec."Sum Output Amt." < Rec."Sum Cons. Amt." then begin//Customize BW.WW LEK Wannarat 19-12-2024 
+                            SumAmount := Round((Rec."Sum Cons. Amt." - Rec."Sum Output Amt."), 0.01);
+                            lRecItemJournalLine.Reset();
+                            lRecItemJournalLine.SetFilter("Journal Template Name", '%1', Rec."Item Template Name");
+                            lRecItemJournalLine.SetFilter("Journal Batch Name", '%1', Rec."Item Batch Name");
+                            lRecItemJournalLine.SetFilter("Document No.", '%1', Rec."No.");
+                            lRecItemJournalLine.SetFilter("Entry Type", '%1', lRecItemJournalLine."Entry Type"::"Positive Adjmt.");
+                            lRecItemJournalLine.SetFilter("NXT Costing Method", '<>%1', lRecItemJournalLine."NXT Costing Method"::Standard);
+                            if lRecItemJournalLine.FindFirst() then begin
+                                lRecItemJournalLine.Validate("Unit Cost", Round(Round(lRecItemJournalLine.Amount + SumAmount, 0.01) / lRecItemJournalLine.Quantity, 0.01));
+                                lRecItemJournalLine.Validate("Unit Amount", lRecItemJournalLine."Unit Cost");
+                                lRecItemJournalLine.Validate(Amount, Round(lRecItemJournalLine.Amount + SumAmount, 0.01));
+                                lRecItemJournalLine.Modify(true);
+                            end; //Customize BW.WW LEK Wannarat 19-12-2024 
                         end;
                         //
                         Rec."Sum Cost per Unit" := round(Rec."Sum Cons. Amt." / Rec."Sum Output Qty.", 0.01);

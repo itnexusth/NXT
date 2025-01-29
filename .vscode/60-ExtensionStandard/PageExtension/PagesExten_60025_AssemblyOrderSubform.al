@@ -5,6 +5,7 @@ pageextension 60025 "NXT Assembly Order Subform" extends "Assembly Order Subform
         // Add changes to page layout here
         addafter(Quantity)
         {
+            //Customize BW.WW LEK Wannarat 19-12-2024 
             field("NXT Material Weight(Kg)"; Rec."NXT Material Weight(Kg)")
             {
                 // Visible = ShowSoupMode;
@@ -21,11 +22,11 @@ pageextension 60025 "NXT Assembly Order Subform" extends "Assembly Order Subform
                 Editable = false;
                 Style = Unfavorable;
             }
-
-
+            //Customize BW.WW LEK Wannarat 19-12-2024 
         }
         addafter("Cost Amount")
         {
+
             // Customize BW.WW LEK Wannarat 18-12-2024 ASB2411-0512
             field("NXT Tumb. Triming Wt."; Rec."NXT Tumb. Triming Wt.")
             {

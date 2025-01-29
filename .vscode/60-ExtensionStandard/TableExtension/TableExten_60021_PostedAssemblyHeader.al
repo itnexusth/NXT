@@ -173,6 +173,78 @@ tableextension 60021 "NXT Posted Assembly Header" extends "Posted Assembly Heade
             DataClassification = ToBeClassified;
             Editable = false;
         }
+         //Customize BW.WW LEK Wannarat 19-12-2024 
+        field(60034; "NXT Pork Weight Before Packing(Pack)"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            Editable = false;
+        }
+        field(60035; "NXT Pork Finish Goods After Packing(Pack)"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            Editable = true;
+        }
+        field(60036; "NXT Pork Finish Goods After Packing(Kg)"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            Editable = false;
+        }
+        field(60037; "NXT Pork Finish Goods Yield After Packing(%)"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            Editable = false;
+        }
+        field(60038; "NXT Pork Cost After Packing"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            Editable = false;
+        }
+        field(60039; "NXT Tumb. Total Weight Before Packing(Kg)"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            Editable = true;
+        }
+        field(60040; "NXT Tumb. Total Weight Before Packing(Pack)"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            Editable = false;
+        }
+        field(60041; "NXT Tumb. Cost Before Packing"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            Editable = false;
+        }
+        field(60042; "NXT Tumb. Finish Goods After Packing(Pack)"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            Editable = true;
+        }
+        field(60043; "NXT Tumb. Finish Goods After Packing(Kg)"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            Editable = false;
+        }
+        field(60044; "NXT Tumb. Finish Goods Yield After Packing(%)"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            Editable = false;
+        }
+        field(60045; "NXT Tumb. Cost After Packing"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            Editable = false;
+        }
+        field(60046; "NXT Soup Total Weight Before Packing(Pack)"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            Editable = false;
+        }
+        field(60047; "NXT Soup Finish Goods After Packing(Kg)"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            Editable = false;
+        }
+         //Customize BW.WW LEK Wannarat 19-12-2024 
     }
 
     keys

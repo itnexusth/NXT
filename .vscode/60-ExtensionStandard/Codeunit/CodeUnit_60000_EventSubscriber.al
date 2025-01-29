@@ -117,4 +117,38 @@ codeunit 60001 "NXT EventSubscriber"
         Rec."NXT_Search Name" := Rec."Search Name";
     end;
     //Customize BW.Mongkol 06-01-2025 Onsite support Golive
+
+    //Customize BW.WW LEK Wannarat 19-12-2024 
+    [EventSubscriber(ObjectType::Table, Database::"Assembly Header", 'OnAfterInitRecord', '', false, false)]
+    local procedure OnAfterInitRecord(var AssemblyHeader: Record "Assembly Header")
+    var
+        txt: Text[20];
+    begin
+        // txt := AssemblyHeader.GetFilter("NXT Production Type");
+        //AssemblyHeader.Validate("NXT Production Type");
+        // Message(Format(AssemblyHeader.GetFilter("NXT Production Type")));
+
+        case Format(AssemblyHeader.GetFilter("NXT Production Type")) of
+            'Assembly':
+                begin
+                    AssemblyHeader."NXT Production Type" := AssemblyHeader."NXT Production Type"::Assembly;
+                end;
+            'Pork Cha-Shu':
+                begin
+                    AssemblyHeader."NXT Production Type" := AssemblyHeader."NXT Production Type"::"Pork Cha-Shu";
+                end;
+            'Sauce and Soup':
+                begin
+                    AssemblyHeader."NXT Production Type" := AssemblyHeader."NXT Production Type"::"Sauce and Soup";
+                end;
+            'Tumbling':
+                begin
+                    AssemblyHeader."NXT Production Type" := AssemblyHeader."NXT Production Type"::Tumbling;
+                end
+            else begin
+                AssemblyHeader."NXT Production Type" := AssemblyHeader."NXT Production Type"::Assembly;
+            end;
+        end;
+    end;
+    //Customize BW.WW LEK Wannarat 19-12-2024 
 }

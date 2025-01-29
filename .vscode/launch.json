@@ -1,25 +1,12 @@
 {
     "version": "0.2.0",
     "configurations": [
-        {
-            "name": "NXTD365BC_DEV2",
+      {
+            "name": "NXT-DEVGolive",
             "request": "launch",
             "type": "al",
             "environmentType": "Sandbox",
-            "environmentName": "NXTD365BC_DEV2",
-            "startupObjectId": 22,
-            "startupObjectType": "Page",
-            "breakOnError": "All",
-            "launchBrowser": true,
-            "enableLongRunningSqlStatements": true,
-            "enableSqlInformationDebugger": true,
-            "schemaUpdateMode": "ForceSync"
-        }, {
-            "name": "NXTD365BC_DEV",
-            "request": "launch",
-            "type": "al",
-            "environmentType": "Sandbox",
-            "environmentName": "NXTD365BC_DEV",
+            "environmentName": "NXT-DEVGolive",
             "startupObjectId": 22,
             "startupObjectType": "Page",
             "breakOnError": "All",

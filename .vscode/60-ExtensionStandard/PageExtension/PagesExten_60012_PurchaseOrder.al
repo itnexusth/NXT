@@ -40,6 +40,27 @@ pageextension 60012 "NXT Purchase Order" extends "Purchase Order"
                 end;
             }
             //Customize BW.WW LEK Wannarat ASB2412-0022 02-12-2024
+            //Customize BW.WW LEK Wannarat ASB2412-0021 07-01-2025
+            action("NXT Purchase Order Eng")
+            {
+                Caption = 'NXT Purchase Order (ENG)';
+                Image = PrintReport;
+                ApplicationArea = all;
+                PromotedCategory = Category10;
+                Promoted = true;
+                PromotedIsBig = true;
+                trigger OnAction()
+                var
+
+                    PurchaseHeader: Record "Purchase Header";
+                begin
+                    PurchaseHeader.reset;
+                    PurchaseHeader.SetRange("Document Type", Rec."Document Type");
+                    PurchaseHeader.SetRange("No.", Rec."No.");
+                    REPORT.RunModal(REPORT::"NXT PurchaseOrder Eng", true, true, PurchaseHeader);
+                end;
+            }
+            //Customize BW.WW LEK Wannarat ASB2412-0021 07-01-2025
         }
     }
 

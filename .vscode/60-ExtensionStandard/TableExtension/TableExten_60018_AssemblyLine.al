@@ -10,9 +10,9 @@ tableextension 60018 "NXT Assembly Line" extends "Assembly Line"
             trigger OnValidate()
             var
             begin
-                if ((Rec."NXT Tumb. Triming Wt." <> 0) and (Rec.Quantity <> 0)) then begin
+                if (Rec."NXT Material Weight(Kg)" <> 0) then begin
                     if Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling then
-                        Rec.Validate("NXT Tumb. Triming Yield(%)", ("NXT Tumb. Triming Wt." / Quantity) * 100);
+                        Rec.Validate("NXT Tumb. Triming Yield(%)", (Rec."NXT Tumb. Triming Wt." / Rec."NXT Material Weight(Kg)") * 100);
                 end;
             end;
         }
@@ -27,9 +27,9 @@ tableextension 60018 "NXT Assembly Line" extends "Assembly Line"
             trigger OnValidate()
             var
             begin
-                if ((Rec."NXT Tumb. Tumbling Wt." <> 0) and (Rec.Quantity <> 0)) then begin
+                if (Rec."NXT Material Weight(Kg)" <> 0) then begin
                     if Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling then
-                        Rec.Validate("NXT Tumb. Tumbling Yield(%)", ("NXT Tumb. Tumbling Wt." / Quantity) * 100);
+                        Rec.Validate("NXT Tumb. Tumbling Yield(%)", (Rec."NXT Tumb. Tumbling Wt." / Rec."NXT Material Weight(Kg)") * 100);
                 end;
             end;
         }
@@ -47,35 +47,35 @@ tableextension 60018 "NXT Assembly Line" extends "Assembly Line"
                 AssemLineSumAll: Record "Assembly Line";
                 AssemLineSumItem: Record "Assembly Line";
             begin
-                if Rec."NXT Tumb. Cutting Wt." <> 0 then begin
-                    if Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling then begin
-                        if ((Rec."NXT Tumb. Cutting Wt." <> 0) and (Rec.Quantity <> 0)) then
-                            Rec.Validate("NXT Tumb. Cutting Yield(%)", ("NXT Tumb. Cutting Wt." / Quantity) * 100);
+                if Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling then begin
+                    if (Rec."NXT Material Weight(Kg)" <> 0) then
+                        Rec.Validate("NXT Tumb. Cutting Yield(%)", (Rec."NXT Tumb. Cutting Wt." / Rec."NXT Material Weight(Kg)") * 100);
 
-                        AssemHeader.Reset();
-                        AssemHeader.SetFilter("Document Type", '%1', Rec."Document Type");
-                        AssemHeader.SetFilter("No.", '%1', Rec."Document No.");
-                        if AssemHeader.FindFirst() then begin
-                            AssemLineSumAll.Reset();
-                            AssemLineSumAll.SetFilter("Document Type", '%1', Rec."Document Type");
-                            AssemLineSumAll.SetFilter("Document No.", '%1', Rec."Document No.");
-                            if AssemLineSumAll.FindFirst() then begin
-                                AssemLineSumAll.CalcSums("Cost Amount");
+                    AssemHeader.Reset();
+                    AssemHeader.SetFilter("Document Type", '%1', Rec."Document Type");
+                    AssemHeader.SetFilter("No.", '%1', Rec."Document No.");
+                    if AssemHeader.FindFirst() then begin
+                        AssemLineSumAll.Reset();
+                        AssemLineSumAll.SetFilter("Document Type", '%1', Rec."Document Type");
+                        AssemLineSumAll.SetFilter("Document No.", '%1', Rec."Document No.");
+                        if AssemLineSumAll.FindFirst() then begin
+                            AssemLineSumAll.CalcSums("Cost Amount");
+                            if Rec."NXT Tumb. Cutting Wt." <> 0 then
                                 AssemHeader.Validate("NXT Tumb. Total Cost(B/kg)", AssemLineSumAll."Cost Amount" / Rec."NXT Tumb. Cutting Wt.");
-                            end;
-
-                            AssemLineSumItem.Reset();
-                            AssemLineSumItem.SetFilter("Document Type", '%1', Rec."Document Type");
-                            AssemLineSumItem.SetFilter("Document No.", '%1', Rec."Document No.");
-                            AssemLineSumItem.SetFilter(Type, '%1', AssemLineSumItem.Type::Item);
-                            if AssemLineSumItem.FindFirst() then begin
-                                AssemLineSumItem.CalcSums("Cost Amount");
-                                AssemHeader.Validate("NXT Tumb. Cost Finished(B/kg)", AssemLineSumItem."Cost Amount" / Rec."NXT Tumb. Cutting Wt.");
-                            end;
-
-                            AssemHeader.Validate("NXT Tumb. Cost per Pack", AssemHeader."NXT Tumb. Total Cost(B/kg)" / 2);
-                            AssemHeader.Modify;
                         end;
+
+                        AssemLineSumItem.Reset();
+                        AssemLineSumItem.SetFilter("Document Type", '%1', Rec."Document Type");
+                        AssemLineSumItem.SetFilter("Document No.", '%1', Rec."Document No.");
+                        AssemLineSumItem.SetFilter(Type, '%1', AssemLineSumItem.Type::Item);
+                        if AssemLineSumItem.FindFirst() then begin
+                            AssemLineSumItem.CalcSums("Cost Amount");
+                            if Rec."NXT Tumb. Cutting Wt." <> 0 then
+                                AssemHeader.Validate("NXT Tumb. Cost Finished(B/kg)", AssemLineSumItem."Cost Amount" / Rec."NXT Tumb. Cutting Wt.");
+                        end;
+
+                        AssemHeader.Validate("NXT Tumb. Cost per Pack", AssemHeader."NXT Tumb. Total Cost(B/kg)" / 2);
+                        AssemHeader.Modify;
                     end;
                 end;
             end;
@@ -120,6 +120,7 @@ tableextension 60018 "NXT Assembly Line" extends "Assembly Line"
             Editable = false;
         }
         //Customize BW.WW LEK Wannarat 18-12-2024 ASB2412-0001
+         //Customize BW.WW LEK Wannarat 19-12-2024 
         field(60009; "NXT Production Type"; Option)
         {
             OptionMembers = " ",Assembly,"Pork Cha-Shu","Sauce and Soup",Tumbling;
@@ -128,6 +129,8 @@ tableextension 60018 "NXT Assembly Line" extends "Assembly Line"
         field(60010; "NXT Material Weight(Kg)"; Decimal)
         {
             DataClassification = ToBeClassified;
+            DecimalPlaces = 0 : 3;
+
             trigger OnValidate()
             var
                 AssemLine: Record "Assembly Line";
@@ -162,6 +165,7 @@ tableextension 60018 "NXT Assembly Line" extends "Assembly Line"
             DataClassification = ToBeClassified;
             Editable = false;
         }
+         //Customize BW.WW LEK Wannarat 19-12-2024 
     }
 
     keys
@@ -192,7 +196,6 @@ tableextension 60018 "NXT Assembly Line" extends "Assembly Line"
         AssemblyHeader.SetFilter("Document Type", '%1', Rec."Document Type");
         AssemblyHeader.SetFilter("No.", '%1', Rec."Document No.");
         if AssemblyHeader.FindFirst() then begin
-            Rec."NXT Production Type" := AssemblyHeader."NXT Production Type";
             AssemblyHeader.CalcSums("NXT Total Material Weight(Kg)");
         end;
     end;

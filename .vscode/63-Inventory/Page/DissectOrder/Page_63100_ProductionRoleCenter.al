@@ -223,6 +223,20 @@ page 63100 "NXT Production Role Center"
                     ApplicationArea = all;
                     RunObject = Report "NXT Assembly Packing-List";
                 }
+                /// //Customize BW.WW LEK Wannarat 19-12-2024 
+                action("NXT PD Management-Dissect")
+                {
+                    Caption = 'NXT Dissect-PD Management Daily Report_Slice Meat';
+                    ApplicationArea = all;
+                    RunObject = Report "NXT PD Management-Dissect";
+                }
+                action("NXT PD Management-Assembly")
+                {
+                    Caption = 'NXT Assembly-PD Management Daily Report_Slice Meat';
+                    ApplicationArea = all;
+                    RunObject = Report "NXT PD Management-Assembly";
+                }
+                /// //Customize BW.WW LEK Wannarat 19-12-2024 
             }
         }
     }

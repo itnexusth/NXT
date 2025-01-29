@@ -5,10 +5,12 @@ page 62000 "NXT Sales Order Shipment"
     LinksAllowed = false;
     PageType = List;
     SourceTable = "Sales Line";
-    SourceTableView = sorting("No.") where("Completely Shipped" = filter(false), "Outstanding Quantity" = filter(<> 0), "Document Type" = filter(Order));
+    SourceTableView = sorting("No.") where("Completely Shipped" = filter(false), "Outstanding Quantity" = filter(<> 0), "Document Type" = filter(Order), "NXT Status" = const(Released),
+                                        "NXT Update Qty to Ship" = const(false));
     UsageCategory = Lists;
     InsertAllowed = false;
     DeleteAllowed = false;
+    RefreshOnActivate = true;
 
     layout
     {
@@ -36,6 +38,11 @@ page 62000 "NXT Sales Order Shipment"
                     ToolTip = 'Specifies the number of the customer.';
                     Editable = false;
                 }
+                field("NXT Sell-to Customer Name"; Rec."NXT Sell-to Customer Name")
+                {
+                    ApplicationArea = all;
+                    Editable = false;
+                }
                 field(Type; Rec.Type)
                 {
                     ApplicationArea = Basic, Suite;
@@ -61,6 +68,11 @@ page 62000 "NXT Sales Order Shipment"
                     ToolTip = 'Specifies information in addition to the description.';
                     Editable = false;
                 }
+                field("Price description"; Rec."Price description")
+                {
+                    ApplicationArea = All;
+                }
+
                 field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = Location;
@@ -278,21 +290,47 @@ page 62000 "NXT Sales Order Shipment"
     var
         AllocationAccountMgt: Codeunit "Allocation Account Mgt.";
         SalesLines: Record "Sales Line";
+        LCustomer: Record Customer;
     begin
         UseAllocationAccountNumber := AllocationAccountMgt.UseAllocationAccountNoField();
         DetachLinesVisible := Rec.GetFilter("Attached to Line No.") <> '';
 
         //Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0020
+        //Customize BW.WW LEK Wannarat 07-01-2025
         SalesLines.Copy(Rec);
         SalesLines.Reset();
         SalesLines.SetFilter("Document Type", '%1', SalesLines."Document Type"::Order);
         SalesLines.SetFilter("Outstanding Quantity", '<>%1', 0);
         SalesLines.SetFilter("Completely Shipped", '%1', false);
+        SalesLines.SetFilter("NXT Update Qty to Ship", '%1', false);
         if SalesLines.FindFirst() then begin
+            LCustomer.Reset();
+            LCustomer.SetFilter("No.", '%1', Rec."Sell-to Customer No.");
+            if LCustomer.FindFirst() then begin
+                SalesLines."NXT Sell-to Customer Name" := LCustomer.Name;
+            end;
             SalesLines.ModifyAll("Qty. to Ship", 0);
             SalesLines.ModifyAll("NXT Update Qty to Ship", false);
             SalesLines.ModifyAll("NXT User Update Qty. to Ship", '');
         end;
+
+        SalesLines.Copy(Rec);
+        SalesLines.Reset();
+        SalesLines.SetFilter("Document Type", '%1', SalesLines."Document Type"::Order);
+        SalesLines.SetFilter("Outstanding Quantity", '<>%1', 0);
+        SalesLines.SetFilter("Completely Shipped", '%1', false);
+        SalesLines.SetFilter("NXT Sell-to Customer Name", '%1', '');
+        if SalesLines.FindFirst() then begin
+            repeat
+                LCustomer.Reset();
+                LCustomer.SetFilter("No.", '%1', SalesLines."Sell-to Customer No.");
+                if LCustomer.FindFirst() then begin
+                    SalesLines."NXT Sell-to Customer Name" := LCustomer.Name;
+                    SalesLines.Modify;
+                end;
+            until SalesLines.Next = 0;
+        end;
+        //Customize BW.WW LEK Wannarat 07-01-2025
 
         //Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0020
     end;
@@ -305,6 +343,7 @@ page 62000 "NXT Sales Order Shipment"
         Reservation: Record "Reservation Entry";
         ReservationSum: Record "Reservation Entry";
     begin
+        //Customize BW.WW LEK Wannarat 19-12-2024 
         RecSalesLine.Reset();
         RecSalesLine.SetFilter("Document Type", '%1', RecSalesLine."Document Type"::Order);
         RecSalesLine.SetFilter("BWK Flag Update Handheld", '%1', true);
@@ -367,6 +406,7 @@ page 62000 "NXT Sales Order Shipment"
                 RecSalesLine.Modify;
             until RecSalesLine.Next = 0;
         end;
+        //Customize BW.WW LEK Wannarat 19-12-2024 
     end;
 
     var
