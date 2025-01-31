@@ -2,7 +2,13 @@ pageextension 60035 "NXT_Customer List" extends "Customer List"
 {
     layout
     {
-        // Add changes to page layout here
+        addafter("Name 2")
+        {
+            field("NXT_Search Name"; Rec."Search Name")
+            {
+                ApplicationArea = All;
+            }
+        }
     }
 
     actions
