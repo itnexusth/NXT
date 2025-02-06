@@ -5,8 +5,10 @@ page 62000 "NXT Sales Order Shipment"
     LinksAllowed = false;
     PageType = List;
     SourceTable = "Sales Line";
-    SourceTableView = sorting("No.") where("Completely Shipped" = filter(false), "Outstanding Quantity" = filter(<> 0), "Document Type" = filter(Order), "NXT Status" = const(Released),
-                                        "NXT Update Qty to Ship" = const(false));
+    // SourceTableView = sorting("No.") where("Completely Shipped" = filter(false), "Outstanding Quantity" = filter(<> 0), "Document Type" = filter(Order), "NXT Status" = const(Released),
+    //                                     "NXT Update Qty to Ship" = const(false));
+
+    SourceTableView = sorting("No.");
     UsageCategory = Lists;
     InsertAllowed = false;
     DeleteAllowed = false;
@@ -39,6 +41,11 @@ page 62000 "NXT Sales Order Shipment"
                     Editable = false;
                 }
                 field("NXT Sell-to Customer Name"; Rec."NXT Sell-to Customer Name")
+                {
+                    ApplicationArea = all;
+                    Editable = false;
+                }
+                field("NXT_Ship to Name"; Rec."NXT_Ship to Name")
                 {
                     ApplicationArea = all;
                     Editable = false;
@@ -279,6 +286,12 @@ page 62000 "NXT Sales Order Shipment"
     trigger OnAfterGetRecord()
     begin
         Rec.ShowShortcutDimCode(ShortcutDimCode);
+
+        Rec.SetFilter("Completely Shipped", '%1', false);
+        Rec.SetFilter("Outstanding Quantity", '<>%1', 0);
+        Rec.SetFilter("Document Type", '%1', Rec."Document Type"::Order);
+        Rec.SetFilter("NXT Status", '%1', Rec."NXT Status"::Released);
+        Rec.SetFilter("NXT Update Qty to Ship", '%1', false);
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)

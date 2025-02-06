@@ -61,6 +61,16 @@ tableextension 60006 "NXT Sales Line" extends "Sales Line"
             Caption = 'Remark';
         }
         //Customize BW.WW LEK Wannarat 07-01-2025 ASB2501-0052
+
+        //Customize By Mongkol.T WCB2502-0038
+        field(60008; "NXT_Ship to Name"; Text[250])
+        {
+            Caption = 'Ship-to Name';
+            FieldClass = FlowField;
+            CalcFormula = lookup("Sales Header"."Ship-to Name" where("Document Type" = field("Document Type"),
+                                                            "No." = field("Document No.")));
+        }
+        //Customize By Mongkol.T WCB2502-0038
     }
 
     var
