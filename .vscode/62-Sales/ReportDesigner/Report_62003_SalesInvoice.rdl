@@ -1,5 +1,16 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:am="http://schemas.microsoft.com/sqlserver/reporting/authoringmetadata">
+  <am:AuthoringMetadata>
+    <am:CreatedBy>
+      <am:Name>MSRB</am:Name>
+      <am:Version>15.0.20283.0</am:Version>
+    </am:CreatedBy>
+    <am:UpdatedBy>
+      <am:Name>MSRB</am:Name>
+      <am:Version>15.0.20283.0</am:Version>
+    </am:UpdatedBy>
+    <am:LastModifiedTimestamp>2025-02-04T13:08:40.0376730Z</am:LastModifiedTimestamp>
+  </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -19,22 +30,22 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>2.2cm</Width>
+                  <Width>1.68539cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>8cm</Width>
+                  <Width>8.63333cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2cm</Width>
+                  <Width>2.19934cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>3cm</Width>
+                  <Width>2.99655cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.6cm</Width>
+                  <Width>1.73333cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>3.2cm</Width>
+                  <Width>3.48333cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -49,15 +60,20 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
+                                  <Value xml:space="preserve">   </Value>
+                                  <Style>
+                                    <FontFamily>Tahoma</FontFamily>
+                                  </Style>
+                                </TextRun>
+                                <TextRun>
                                   <Value>=Code.BlankRowNo(Fields!RowNo.Value,Fields!SalesLine_No_.Value)</Value>
                                   <Style>
-                                    <FontFamily>Angsana New</FontFamily>
-                                    <FontSize>14pt</FontSize>
+                                    <FontFamily>Tahoma</FontFamily>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
                               <Style>
-                                <TextAlign>Center</TextAlign>
+                                <TextAlign>Left</TextAlign>
                               </Style>
                             </Paragraph>
                           </Paragraphs>
@@ -81,8 +97,7 @@
                                 <TextRun>
                                   <Value>=Fields!SalesLine_Description.Value</Value>
                                   <Style>
-                                    <FontFamily>Angsana New</FontFamily>
-                                    <FontSize>14pt</FontSize>
+                                    <FontFamily>Tahoma</FontFamily>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -111,24 +126,21 @@
                                 <TextRun>
                                   <Value>=Fields!SalesLine_Quantity.Value</Value>
                                   <Style>
-                                    <FontFamily>Angsana New</FontFamily>
-                                    <FontSize>14pt</FontSize>
+                                    <FontFamily>Tahoma</FontFamily>
                                     <Format>#,0.00;(#,0.00);''</Format>
                                   </Style>
                                 </TextRun>
                                 <TextRun>
                                   <Value xml:space="preserve">  </Value>
                                   <Style>
-                                    <FontFamily>Angsana New</FontFamily>
-                                    <FontSize>14pt</FontSize>
+                                    <FontFamily>Tahoma</FontFamily>
                                     <Format>#,0.00;(#,0.00);''</Format>
                                   </Style>
                                 </TextRun>
                                 <TextRun>
                                   <Value>=Fields!SalesLine_Unit_of_Measure_Code.Value</Value>
                                   <Style>
-                                    <FontFamily>Angsana New</FontFamily>
-                                    <FontSize>14pt</FontSize>
+                                    <FontFamily>Tahoma</FontFamily>
                                     <Format>#,0.00;(#,0.00);''</Format>
                                   </Style>
                                 </TextRun>
@@ -158,8 +170,7 @@
                                 <TextRun>
                                   <Value>=Fields!SalesLine_Unit_Price.Value</Value>
                                   <Style>
-                                    <FontFamily>Angsana New</FontFamily>
-                                    <FontSize>14pt</FontSize>
+                                    <FontFamily>Tahoma</FontFamily>
                                     <Format>#,0.00;(#,0.00);''</Format>
                                   </Style>
                                 </TextRun>
@@ -189,8 +200,7 @@
                                 <TextRun>
                                   <Value>=Fields!SalesLine_Line_Discount_Amount.Value</Value>
                                   <Style>
-                                    <FontFamily>Angsana New</FontFamily>
-                                    <FontSize>14pt</FontSize>
+                                    <FontFamily>Tahoma</FontFamily>
                                     <Format>#,0.00;(#,0.00);''</Format>
                                   </Style>
                                 </TextRun>
@@ -223,8 +233,7 @@
                                 <TextRun>
                                   <Value>=Fields!SalesLine_Line_Amount.Value</Value>
                                   <Style>
-                                    <FontFamily>Angsana New</FontFamily>
-                                    <FontSize>14pt</FontSize>
+                                    <FontFamily>Tahoma</FontFamily>
                                     <Format>#,0.00;(#,0.00);''</Format>
                                   </Style>
                                 </TextRun>
@@ -269,9 +278,9 @@
                 </TablixMember>
               </TablixMembers>
             </TablixRowHierarchy>
-            <Left>0.2cm</Left>
+            <Left>0cm</Left>
             <Height>0.5cm</Height>
-            <Width>20cm</Width>
+            <Width>20.73127cm</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -282,10 +291,10 @@
         <Height>0.5cm</Height>
         <Style />
       </Body>
-      <Width>20.85875cm</Width>
+      <Width>20.96411cm</Width>
       <Page>
         <PageHeader>
-          <Height>10.3cm</Height>
+          <Height>11.08792cm</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -298,8 +307,7 @@
                     <TextRun>
                       <Value>=Fields!SalesHeader_No_.Value</Value>
                       <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>16pt</FontSize>
+                        <FontFamily>Tahoma</FontFamily>
                         <FontWeight>Bold</FontWeight>
                       </Style>
                     </TextRun>
@@ -310,15 +318,15 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>1.2cm</Top>
-              <Left>17.4cm</Left>
+              <Top>1.35102cm</Top>
+              <Left>17.63649cm</Left>
               <Height>0.6cm</Height>
-              <Width>3cm</Width>
+              <Width>3.26887cm</Width>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <VerticalAlign>Middle</VerticalAlign>
+                <VerticalAlign>Top</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
                 <PaddingTop>2pt</PaddingTop>
@@ -334,15 +342,13 @@
                     <TextRun>
                       <Value>PAGE </Value>
                       <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Tahoma</FontFamily>
                       </Style>
                     </TextRun>
                     <TextRun>
                       <Value>=Globals!PageNumber &amp; "/" &amp; Globals!TotalPages</Value>
                       <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Tahoma</FontFamily>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -350,16 +356,15 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>2.02944cm</Top>
-              <Left>17.7175cm</Left>
+              <Top>2.70909cm</Top>
+              <Left>17.79953cm</Left>
               <Height>0.6cm</Height>
-              <Width>2.5555cm</Width>
+              <Width>2.66133cm</Width>
               <ZIndex>1</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <VerticalAlign>Middle</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
                 <PaddingTop>2pt</PaddingTop>
@@ -375,8 +380,7 @@
                     <TextRun>
                       <Value>=Fields!DocInfo_9.Value</Value>
                       <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Tahoma</FontFamily>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -384,10 +388,10 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>2.66cm</Top>
-              <Left>4.35cm</Left>
+              <Top>3.34437cm</Top>
+              <Left>3.66792cm</Left>
               <Height>0.6cm</Height>
-              <Width>7.5cm</Width>
+              <Width>7.75cm</Width>
               <ZIndex>2</ZIndex>
               <Style>
                 <Border>
@@ -400,7 +404,6 @@
               </Style>
             </Textbox>
             <Textbox Name="Textbox4">
-              <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
                 <Paragraph>
@@ -408,8 +411,7 @@
                     <TextRun>
                       <Value>=Fields!DocInfo_1.Value</Value>
                       <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Tahoma</FontFamily>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -417,84 +419,11 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>3.26cm</Top>
-              <Left>4.35cm</Left>
-              <Height>0.6cm</Height>
-              <Width>7.5cm</Width>
+              <Top>4.08642cm</Top>
+              <Left>3.66792cm</Left>
+              <Height>0.91657cm</Height>
+              <Width>7.75cm</Width>
               <ZIndex>3</ZIndex>
-              <Style>
-                <Border>
-                  <Style>None</Style>
-                </Border>
-                <PaddingLeft>2pt</PaddingLeft>
-                <PaddingRight>2pt</PaddingRight>
-                <PaddingTop>2pt</PaddingTop>
-                <PaddingBottom>2pt</PaddingBottom>
-              </Style>
-            </Textbox>
-            <Textbox Name="Textbox5">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Fields!DocInfo_2.Value</Value>
-                      <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>14pt</FontSize>
-                      </Style>
-                    </TextRun>
-                    <TextRun>
-                      <Value>=Fields!DocInfo_3.Value</Value>
-                      <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>14pt</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>3.86cm</Top>
-              <Left>4.35cm</Left>
-              <Height>1.2cm</Height>
-              <Width>7.5cm</Width>
-              <ZIndex>4</ZIndex>
-              <Style>
-                <Border>
-                  <Style>None</Style>
-                </Border>
-                <PaddingLeft>2pt</PaddingLeft>
-                <PaddingRight>2pt</PaddingRight>
-                <PaddingTop>2pt</PaddingTop>
-                <PaddingBottom>2pt</PaddingBottom>
-              </Style>
-            </Textbox>
-            <Textbox Name="Textbox7">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Fields!DocInfo_10.Value</Value>
-                      <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>14pt</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>5.06cm</Top>
-              <Left>4.35cm</Left>
-              <Height>0.7cm</Height>
-              <Width>7.5cm</Width>
-              <ZIndex>5</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -515,8 +444,7 @@
                     <TextRun>
                       <Value>=Fields!SalesHeader_DocumentDate.Value</Value>
                       <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Tahoma</FontFamily>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -524,16 +452,15 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>2.7cm</Top>
-              <Left>15.64233cm</Left>
+              <Top>3.42374cm</Top>
+              <Left>15.99662cm</Left>
               <Height>0.6cm</Height>
-              <Width>4.6cm</Width>
-              <ZIndex>6</ZIndex>
+              <Width>4.85cm</Width>
+              <ZIndex>4</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <VerticalAlign>Middle</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
                 <PaddingTop>2pt</PaddingTop>
@@ -549,8 +476,7 @@
                     <TextRun>
                       <Value>=Fields!ShipInfo_Text_1.Value</Value>
                       <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Tahoma</FontFamily>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -558,16 +484,15 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>3.4cm</Top>
-              <Left>15.64233cm</Left>
+              <Top>4.2266cm</Top>
+              <Left>15.99662cm</Left>
               <Height>1.5cm</Height>
-              <Width>4.6cm</Width>
-              <ZIndex>7</ZIndex>
+              <Width>4.85cm</Width>
+              <ZIndex>5</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <VerticalAlign>Top</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
                 <PaddingTop>2pt</PaddingTop>
@@ -583,8 +508,7 @@
                     <TextRun>
                       <Value>=Fields!SalesHeader_CommentText_1.Value</Value>
                       <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Tahoma</FontFamily>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -592,16 +516,15 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>4.9cm</Top>
-              <Left>15.64233cm</Left>
+              <Top>5.8536cm</Top>
+              <Left>15.99662cm</Left>
               <Height>1.09525cm</Height>
-              <Width>4.6cm</Width>
-              <ZIndex>8</ZIndex>
+              <Width>4.85cm</Width>
+              <ZIndex>6</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <VerticalAlign>Top</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
                 <PaddingTop>2pt</PaddingTop>
@@ -617,8 +540,7 @@
                     <TextRun>
                       <Value>=Fields!SalesHeader_ExternalDocumentNo.Value</Value>
                       <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Tahoma</FontFamily>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -628,16 +550,16 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>7.35cm</Top>
-              <Left>0.3cm</Left>
+              <Top>8.68804cm</Top>
+              <Left>0.05292cm</Left>
               <Height>0.9cm</Height>
-              <Width>4cm</Width>
-              <ZIndex>9</ZIndex>
+              <Width>3.16229cm</Width>
+              <ZIndex>7</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <VerticalAlign>Top</VerticalAlign>
+                <VerticalAlign>Bottom</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
                 <PaddingTop>2pt</PaddingTop>
@@ -653,8 +575,7 @@
                     <TextRun>
                       <Value>=Fields!RecPaymentMethod_Description.Value</Value>
                       <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Tahoma</FontFamily>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -664,16 +585,16 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>7.35cm</Top>
-              <Left>4.3cm</Left>
+              <Top>8.68804cm</Top>
+              <Left>4.03542cm</Left>
               <Height>0.9cm</Height>
               <Width>4cm</Width>
-              <ZIndex>10</ZIndex>
+              <ZIndex>8</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <VerticalAlign>Top</VerticalAlign>
+                <VerticalAlign>Bottom</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
                 <PaddingTop>2pt</PaddingTop>
@@ -689,8 +610,7 @@
                     <TextRun>
                       <Value>=IIf( Fields!ShowDecription.Value =  TRUE, Fields!BWK_Description_EN.Value, Fields!SalesHeader_PaymentTerms.Value)</Value>
                       <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Tahoma</FontFamily>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -700,16 +620,16 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>7.35cm</Top>
-              <Left>8.3cm</Left>
+              <Top>8.68804cm</Top>
+              <Left>8.17653cm</Left>
               <Height>0.9cm</Height>
-              <Width>4cm</Width>
-              <ZIndex>11</ZIndex>
+              <Width>3.84125cm</Width>
+              <ZIndex>9</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <VerticalAlign>Top</VerticalAlign>
+                <VerticalAlign>Bottom</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
                 <PaddingTop>2pt</PaddingTop>
@@ -725,8 +645,7 @@
                     <TextRun>
                       <Value>=Fields!SalesHeader_Due_Date.Value</Value>
                       <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Tahoma</FontFamily>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -736,16 +655,16 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>7.35cm</Top>
-              <Left>12.3cm</Left>
+              <Top>8.68804cm</Top>
+              <Left>12.67042cm</Left>
               <Height>0.9cm</Height>
-              <Width>4cm</Width>
-              <ZIndex>12</ZIndex>
+              <Width>3.60313cm</Width>
+              <ZIndex>10</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <VerticalAlign>Top</VerticalAlign>
+                <VerticalAlign>Bottom</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
                 <PaddingTop>2pt</PaddingTop>
@@ -761,8 +680,7 @@
                     <TextRun>
                       <Value>=Fields!SalesHeader_SalesPersonName.Value</Value>
                       <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Tahoma</FontFamily>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -772,22 +690,105 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>7.35cm</Top>
-              <Left>16.3cm</Left>
+              <Top>8.68804cm</Top>
+              <Left>16.7842cm</Left>
               <Height>0.9cm</Height>
               <Width>4cm</Width>
-              <ZIndex>13</ZIndex>
+              <ZIndex>11</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <VerticalAlign>Top</VerticalAlign>
+                <VerticalAlign>Bottom</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
                 <PaddingTop>2pt</PaddingTop>
                 <PaddingBottom>2pt</PaddingBottom>
               </Style>
             </Textbox>
+            <Textbox Name="Textbox7">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Fields!DocInfo_10.Value</Value>
+                      <Style>
+                        <FontFamily>Tahoma</FontFamily>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <rd:DefaultName>Textbox1</rd:DefaultName>
+              <Top>6.51276cm</Top>
+              <Left>3.66792cm</Left>
+              <Height>0.6cm</Height>
+              <Width>7.75cm</Width>
+              <ZIndex>12</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
+            <Rectangle Name="Rectangle5">
+              <ReportItems>
+                <Textbox Name="Textbox5">
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Fields!DocInfo_2.Value</Value>
+                          <Style>
+                            <FontFamily>Tahoma</FontFamily>
+                          </Style>
+                        </TextRun>
+                        <TextRun>
+                          <Value>=Fields!DocInfo_3.Value</Value>
+                          <Style>
+                            <FontFamily>Tahoma</FontFamily>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <rd:DefaultName>Textbox1</rd:DefaultName>
+                  <Top>0cm</Top>
+                  <Left>0cm</Left>
+                  <Height>1.40394cm</Height>
+                  <Width>7.75cm</Width>
+                  <Style>
+                    <Border>
+                      <Style>None</Style>
+                    </Border>
+                    <PaddingLeft>2pt</PaddingLeft>
+                    <PaddingRight>2pt</PaddingRight>
+                    <PaddingTop>2pt</PaddingTop>
+                    <PaddingBottom>2pt</PaddingBottom>
+                  </Style>
+                </Textbox>
+              </ReportItems>
+              <KeepTogether>true</KeepTogether>
+              <Top>5.03827cm</Top>
+              <Left>3.66792cm</Left>
+              <Height>1.40394cm</Height>
+              <Width>7.90214cm</Width>
+              <ZIndex>13</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+              </Style>
+            </Rectangle>
           </ReportItems>
           <Style>
             <Border>
@@ -796,7 +797,8 @@
           </Style>
         </PageHeader>
         <PageFooter>
-          <Height>9.9cm</Height>
+          <Height>10.33291cm</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
             <Textbox Name="Textbox16">
@@ -808,8 +810,7 @@
                     <TextRun>
                       <Value>=IIF( Globals!PageNumber = Globals!TotalPages , Fields!SalesStat_1.Value , "" )</Value>
                       <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Tahoma</FontFamily>
                         <Format>n2</Format>
                       </Style>
                     </TextRun>
@@ -820,14 +821,15 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Left>16.9cm</Left>
-              <Height>0.5cm</Height>
-              <Width>3.3cm</Width>
+              <Top>0.01437in</Top>
+              <Left>17.45128cm</Left>
+              <Height>0.6cm</Height>
+              <Width>3.28cm</Width>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <VerticalAlign>Top</VerticalAlign>
+                <VerticalAlign>Middle</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
                 <PaddingTop>2pt</PaddingTop>
@@ -843,8 +845,7 @@
                     <TextRun>
                       <Value>=IIF( Globals!PageNumber = Globals!TotalPages , Fields!SalesStat_2.Value , "" )</Value>
                       <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Tahoma</FontFamily>
                         <Format>#,0.00;(#,0.00)</Format>
                       </Style>
                     </TextRun>
@@ -855,16 +856,16 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>0.5cm</Top>
-              <Left>16.9cm</Left>
-              <Height>0.5cm</Height>
-              <Width>3.3cm</Width>
+              <Top>0.6365cm</Top>
+              <Left>17.45128cm</Left>
+              <Height>0.6cm</Height>
+              <Width>3.28cm</Width>
               <ZIndex>1</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <VerticalAlign>Top</VerticalAlign>
+                <VerticalAlign>Middle</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
               </Style>
@@ -878,8 +879,7 @@
                     <TextRun>
                       <Value>=IIF( Globals!PageNumber = Globals!TotalPages , Fields!SalesStat_4.Value , "" )</Value>
                       <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Tahoma</FontFamily>
                         <Format>#,0.00;(#,0.00)</Format>
                       </Style>
                     </TextRun>
@@ -890,16 +890,16 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>0.9cm</Top>
-              <Left>16.9cm</Left>
-              <Height>0.5cm</Height>
-              <Width>3.3cm</Width>
+              <Top>1.30706cm</Top>
+              <Left>17.45128cm</Left>
+              <Height>0.6cm</Height>
+              <Width>3.28cm</Width>
               <ZIndex>2</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <VerticalAlign>Top</VerticalAlign>
+                <VerticalAlign>Middle</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
                 <PaddingTop>2pt</PaddingTop>
@@ -915,8 +915,8 @@
                     <TextRun>
                       <Value>=IIF( Globals!PageNumber = Globals!TotalPages , Fields!SalesStat_5.Value, "")</Value>
                       <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>16pt</FontSize>
+                        <FontFamily>Tahoma</FontFamily>
+                        <FontSize>11pt</FontSize>
                         <FontWeight>Bold</FontWeight>
                         <Format>#,0.00;(#,0.00)</Format>
                       </Style>
@@ -928,16 +928,16 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>1.38cm</Top>
-              <Left>16.9cm</Left>
+              <Top>1.97761cm</Top>
+              <Left>17.45128cm</Left>
               <Height>0.6cm</Height>
-              <Width>3.3cm</Width>
+              <Width>3.28cm</Width>
               <ZIndex>3</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <VerticalAlign>Top</VerticalAlign>
+                <VerticalAlign>Middle</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
               </Style>
@@ -951,8 +951,7 @@
                     <TextRun>
                       <Value>=IIF( Globals!PageNumber = Globals!TotalPages , Fields!AmountText.Value , "" )</Value>
                       <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Tahoma</FontFamily>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -962,16 +961,16 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>1.38cm</Top>
-              <Left>0.2cm</Left>
+              <Top>1.97761cm</Top>
+              <Left>0.3cm</Left>
               <Height>0.6cm</Height>
-              <Width>12.55983cm</Width>
+              <Width>12cm</Width>
               <ZIndex>4</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <VerticalAlign>Top</VerticalAlign>
+                <VerticalAlign>Middle</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
               </Style>
@@ -985,8 +984,7 @@
                     <TextRun>
                       <Value>=IIF( Globals!PageNumber = Globals!TotalPages ,Fields!VatText.Value , "")</Value>
                       <Style>
-                        <FontFamily>Angsana New</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Tahoma</FontFamily>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -996,16 +994,16 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>0.9cm</Top>
+              <Top>1.30706cm</Top>
               <Left>15.1cm</Left>
-              <Height>0.5cm</Height>
-              <Width>1.165cm</Width>
+              <Height>0.6cm</Height>
+              <Width>1.8cm</Width>
               <ZIndex>5</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <VerticalAlign>Top</VerticalAlign>
+                <VerticalAlign>Middle</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
                 <PaddingTop>2pt</PaddingTop>
@@ -1019,8 +1017,8 @@
             </Border>
           </Style>
         </PageFooter>
-        <PageHeight>27.94cm</PageHeight>
-        <PageWidth>21.59cm</PageWidth>
+        <PageHeight>29.7cm</PageHeight>
+        <PageWidth>21cm</PageWidth>
         <LeftMargin>0cm</LeftMargin>
         <RightMargin>0cm</RightMargin>
         <TopMargin>0cm</TopMargin>
