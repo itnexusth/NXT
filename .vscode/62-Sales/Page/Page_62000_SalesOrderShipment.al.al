@@ -286,12 +286,6 @@ page 62000 "NXT Sales Order Shipment"
     trigger OnAfterGetRecord()
     begin
         Rec.ShowShortcutDimCode(ShortcutDimCode);
-
-        Rec.SetFilter("Completely Shipped", '%1', false);
-        Rec.SetFilter("Outstanding Quantity", '<>%1', 0);
-        Rec.SetFilter("Document Type", '%1', Rec."Document Type"::Order);
-        Rec.SetFilter("NXT Status", '%1', Rec."NXT Status"::Released);
-        Rec.SetFilter("NXT Update Qty to Ship", '%1', false);
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
@@ -346,6 +340,14 @@ page 62000 "NXT Sales Order Shipment"
         //Customize BW.WW LEK Wannarat 07-01-2025
 
         //Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0020
+
+        //Customize By Mongkol.T WCB2502-0038 -------------------------------------
+        Rec.SetFilter("Completely Shipped", '%1', false);
+        Rec.SetFilter("Outstanding Quantity", '<>%1', 0);
+        Rec.SetFilter("Document Type", '%1', Rec."Document Type"::Order);
+        Rec.SetFilter("NXT Status", '%1', Rec."NXT Status"::Released);
+        Rec.SetFilter("NXT Update Qty to Ship", '%1', false);
+        //Customize By Mongkol.T WCB2502-0038 -------------------------------------
     end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
