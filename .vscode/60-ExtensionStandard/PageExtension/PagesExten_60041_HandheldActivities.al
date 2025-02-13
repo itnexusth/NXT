@@ -9,6 +9,11 @@ pageextension 60041 "NXT_Handheld Activities" extends "BWK Handheld Activities"
                 ApplicationArea = Suite;
                 DrillDownPageId = "NXT - HH Dissect Order List";
             }
+            field("HH Assembly Order"; Rec."HH Assembly Order")
+            {
+                ApplicationArea = Suite;
+                DrillDownPageID = "NXT - HH Assembly Order List";
+            }
         }
     }
 
