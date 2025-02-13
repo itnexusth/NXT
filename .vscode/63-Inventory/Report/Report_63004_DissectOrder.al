@@ -31,6 +31,8 @@ report 63004 "NXT Dissect Order"
             column(SplitDate_2; SplitDate[2]) { }
             column(SplitDate_3; SplitDate[3]) { }
             column(Sale_Order_No_; "Sale Order No.") { }
+            column(ShowQR; ShowQR) { }
+            column(QRCode; QRCode) { }
 
             dataitem(LineOutPut; "Item Journal Line")
             {
@@ -70,11 +72,33 @@ report 63004 "NXT Dissect Order"
                     NewDate := DT2Date(SystemCreatedAt);
                     FunctionCenterII."BWK SplitDatePrintDocument"(NewDate, SplitDate);
                 end;
+
+                if ShowQR then
+                    QRCode := CUFunction.CreateBarcodeNew("No.");
             end;
 
         }
     }
 
+    requestpage
+    {
+        layout
+        {
+            area(Content)
+            {
+                field(ShowQR; ShowQR)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Show QR Code';
+                }
+            }
+        }
+    }
+
+    trigger OnInitReport()
+    begin
+        ShowQR := true;
+    end;
 
     var
         CompanyInfor: Record "Company Information";
@@ -83,5 +107,9 @@ report 63004 "NXT Dissect Order"
         ComInfo_Text: Array[10] of Text[250];
         SplitDate: array[3] of Text[5];
         NewDate: Date;
+        ShowQR: Boolean;
+        CUFunction: Codeunit "BWK Function Center";
+        QRCode: Text;
+
 }
 //Customize BW.WW LEK Wannarat 21-10-2024 
