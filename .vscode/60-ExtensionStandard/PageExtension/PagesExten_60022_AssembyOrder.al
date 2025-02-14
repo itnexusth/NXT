@@ -458,7 +458,7 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                                         Reservation.SetFilter("Source Subtype", '%1', 1);
                                         Reservation.SetFilter("Source ID", '%1', AssemOrderLine."Document No.");
                                         Reservation.SetFilter("Source Ref. No.", '%1', AssemOrderLine."Line No.");
-                                        if Reservation.FindFirst() then begin
+                                        if not Reservation.FindFirst() then begin
                                             Reservation.CalcSums(Quantity);
                                             if abs(AssemOrderLine.Quantity) <> abs(Reservation.Quantity) then
                                                 Error('Can not Re Cal. because Item %1 Line No. %2 Item Tracking Line is incomplete!!', AssemOrderLine."No.", AssemOrderLine."Line No.");
