@@ -5,6 +5,15 @@ pageextension 60025 "NXT Assembly Order Subform" extends "Assembly Order Subform
         // Add changes to page layout here
         addafter(Quantity)
         {
+            field("NXT Production Type"; Rec."NXT Production Type")
+            {
+                ApplicationArea = All;
+                // Visible = false;
+                trigger OnValidate()
+                begin
+                    CurrPage.Update();
+                end;
+            }
             //Customize BW.WW LEK Wannarat 19-12-2024 
             field("NXT Material Weight(Kg)"; Rec."NXT Material Weight(Kg)")
             {
@@ -70,6 +79,7 @@ pageextension 60025 "NXT Assembly Order Subform" extends "Assembly Order Subform
             }
             field("NXT Tumb. Cutting Yield(%)"; Rec."NXT Tumb. Cutting Yield(%)")
             {
+                // Visible = Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling;
                 Visible = ShowTumbling;
                 ApplicationArea = All;
                 ShowMandatory = Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling;
@@ -109,7 +119,10 @@ pageextension 60025 "NXT Assembly Order Subform" extends "Assembly Order Subform
                 Editable = false;
             }
             //Customize BW.WW LEK Wannarat 18-12-2024 ASB2412-0001  
+
+
         }
+
     }
 
     actions
@@ -161,20 +174,6 @@ pageextension 60025 "NXT Assembly Order Subform" extends "Assembly Order Subform
         end;
     end;
 
-    trigger OnInsertRecord(BelowxRec: Boolean): Boolean
-    var
-        AssemblyHeader: Record "Assembly Header";
-    begin
-        // AssemblyHeader.Reset();
-        // AssemblyHeader.SetFilter("Document Type", '%1', Rec."Document Type");
-        // AssemblyHeader.SetFilter("No.", '%1', Rec."Document No.");
-        // if AssemblyHeader.FindFirst() then begin
-        //     Rec."NXT Production Type" := AssemblyHeader."NXT Production Type";
-            // Rec.Modify();
-            CurrPage.Update();
-        // end;
-    end;
-
     trigger OnModifyRecord(): Boolean
     var
         AssemOrderLine: Record "Assembly Line";
@@ -188,26 +187,13 @@ pageextension 60025 "NXT Assembly Order Subform" extends "Assembly Order Subform
                 AssemOrderHeader."NXT Re Cal. QTY Assemblys" := false;
             AssemOrderHeader.Modify;
         end;
+    end;
 
-        // if Rec."NXT Production Type" = Rec."NXT Production Type"::"Pork Cha-Shu" then begin
-        //     ShowPork := true;
-        //     ShowSoupMode := false;
-        //     ShowTumbling := false;
-        // end else
-        //     if Rec."NXT Production Type" = Rec."NXT Production Type"::"Sauce and Soup" then begin
-        //         ShowPork := false;
-        //         ShowSoupMode := true;
-        //         ShowTumbling := false;
-        //     end else
-        //         if Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling then begin
-        //             ShowPork := false;
-        //             ShowSoupMode := false;
-        //             ShowTumbling := true;
-        //         end else begin
-        //             ShowPork := false;
-        //             ShowSoupMode := false;
-        //             ShowTumbling := false;
-        //         end;
+    trigger OnInsertRecord(BelowxRec: Boolean): Boolean
+    var
+        myInt: Integer;
+    begin
+        CurrPage.Update(false);
     end;
 
     var

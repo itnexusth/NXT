@@ -120,7 +120,7 @@ tableextension 60018 "NXT Assembly Line" extends "Assembly Line"
             Editable = false;
         }
         //Customize BW.WW LEK Wannarat 18-12-2024 ASB2412-0001
-         //Customize BW.WW LEK Wannarat 19-12-2024 
+        //Customize BW.WW LEK Wannarat 19-12-2024 
         field(60009; "NXT Production Type"; Option)
         {
             OptionMembers = " ",Assembly,"Pork Cha-Shu","Sauce and Soup",Tumbling;
@@ -165,7 +165,7 @@ tableextension 60018 "NXT Assembly Line" extends "Assembly Line"
             DataClassification = ToBeClassified;
             Editable = false;
         }
-         //Customize BW.WW LEK Wannarat 19-12-2024 
+        //Customize BW.WW LEK Wannarat 19-12-2024 
     }
 
     keys
@@ -184,8 +184,10 @@ tableextension 60018 "NXT Assembly Line" extends "Assembly Line"
         AssemblyHeader.Reset();
         AssemblyHeader.SetFilter("Document Type", '%1', Rec."Document Type");
         AssemblyHeader.SetFilter("No.", '%1', Rec."Document No.");
-        if AssemblyHeader.FindFirst() then
-            Rec."NXT Production Type" := AssemblyHeader."NXT Production Type";
+        if AssemblyHeader.FindFirst() then begin
+            Rec.Validate("NXT Production Type", AssemblyHeader."NXT Production Type");
+            Rec.Modify();
+        end;
     end;
 
     trigger OnBeforeModify()
@@ -201,4 +203,8 @@ tableextension 60018 "NXT Assembly Line" extends "Assembly Line"
     end;
 
     var
+        StytesPork: text[100];
+        StytesTumbling: text[100];
+        StytesSoup: text[100];
+        ShowAssembly, ShowSoupMode, ShowTumbling, ShowPork : Boolean;
 }

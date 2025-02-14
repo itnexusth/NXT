@@ -41,9 +41,11 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                 Litem.SetFilter("No.", '%1', Rec."Item No.");
                 if Litem.FindFirst() then begin
                     if Litem."NXT Assembly Order Type" = Litem."NXT Assembly Order Type"::" " then begin
-                        Rec."NXT Production Type" := Rec."NXT Production Type"::Assembly;
+                        Rec.Validate("NXT Production Type", Rec."NXT Production Type"::Assembly);
+                        Rec.Modify();
                     end else begin
-                        Rec."NXT Production Type" := Litem."NXT Assembly Order Type";
+                        Rec.Validate("NXT Production Type", Litem."NXT Assembly Order Type");
+                        Rec.Modify();
                     end;
                 end;
                 Rec.Modify();
@@ -74,6 +76,8 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
             field("NXT Production Type"; Rec."NXT Production Type")
             {
                 ApplicationArea = All;
+                Editable = false;
+                Enabled = false;
 
                 trigger OnValidate()
                 var
@@ -85,7 +89,11 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                         AssemblyLine.SetFilter("Document Type", '%1', Rec."Document Type");
                         AssemblyLine.SetFilter("Document No.", '%1', Rec."No.");
                         if AssemblyLine.FindFirst() then begin
-                            AssemblyLine.ModifyAll("NXT Production Type", Rec."NXT Production Type", true);
+                            repeat
+                                AssemblyLine.Validate("NXT Production Type", Rec."NXT Production Type");
+                                AssemblyLine.Modify();
+                            until AssemblyLine.Next = 0;
+                            // AssemblyLine.ModifyAll("NXT Production Type", Rec."NXT Production Type", true);
                         end;
                         CurrPage.Update(true);
                         CurrPage.SaveRecord();
