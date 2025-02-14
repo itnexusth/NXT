@@ -177,7 +177,7 @@ tableextension 60018 "NXT Assembly Line" extends "Assembly Line"
     {
         // Add changes to field groups here
     }
-    trigger OnBeforeInsert()
+    trigger OnAfterInsert()
     var
         AssemblyHeader: Record "Assembly Header";
     begin

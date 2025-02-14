@@ -1,9 +1,9 @@
-report 63014 "NXT Print Sticker Item Ledger"
+report 63015 "NXT Print Sticker Item Ledger"
 {
     DefaultLayout = RDLC;
     ApplicationArea = Manufacturing;
     Caption = 'NXT Print Sticker';
-    RDLCLayout = '.\.vscode\63-Inventory\ReportDesigner\Report_63014_PrintStickerImageItemLed.rdl';
+    RDLCLayout = '.\.vscode\63-Inventory\ReportDesigner\Report_63015_PrintStickerImageItemLed.rdl';
     UsageCategory = ReportsAndAnalysis;
 
     dataset

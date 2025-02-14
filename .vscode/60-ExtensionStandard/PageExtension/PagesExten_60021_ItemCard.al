@@ -18,6 +18,14 @@ pageextension 60021 "NXT Item Card" extends "Item Card"
                 ApplicationArea = All;
             }
         }
+
+        addafter("Prevent Nagative Inventory")
+        {
+            field("NXT Assembly Order Type"; Rec."NXT Assembly Order Type")
+            {
+                ApplicationArea = All;
+            }
+        }
     }
 
     actions
