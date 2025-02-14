@@ -12,11 +12,48 @@ pageextension 60028 "NXT Item Ledger Entries" extends "Item Ledger Entries"
             }
             //Customize BW.WW LEK Wannarat 19-12-2024 ASB2412-0015
         }
+        addafter("Unit of Measure Code")
+        {
+            field("NXT Base Unit of Measure"; Rec."NXT Base Unit of Measure")
+            {
+                ApplicationArea = All;
+            }
+        }
     }
 
     actions
     {
-        // Add changes to page actions here
+        addafter("BWK Print Sticker")
+        {
+            action("NXT Print Sticker")
+            {
+                ApplicationArea = Basic, Suite;
+                Caption = 'NXT Print Sticker';
+                Image = PrintReport;
+
+                trigger OnAction()
+                var
+                    ItemLedger: Record "Item Ledger Entry";
+                begin
+                    ItemLedger.SetCurrentKey("Order Type", "Order No.", "Order Line No.");
+                    CurrPage.SetSelectionFilter(ItemLedger);
+
+                    if ItemLedger.FindFirst() then
+                        REPORT.RunModal(REPORT::"NXT Print Sticker Item Ledger", true, true, ItemLedger);
+                end;
+            }
+        }
+
+        addafter("BWK Print Sticker_Promoted")
+        {
+            actionref("NXT Print Sticker_Promoted"; "NXT Print Sticker")
+            { }
+        }
+
+        modify("BWK Print Sticker")
+        {
+            Visible = false;
+        }
     }
 
     var
