@@ -49,6 +49,9 @@ tableextension 60019 "NXT Assembly Header" extends "Assembly Header"
             var
                 AssemOrderLine: Record "Assembly Line";
             begin
+                Rec."NXT Pork Weight Before Packing(Pack)" := ConvertUoMWithValidation(Rec."NXT Pork Weight Before Packing(Kg)", 'KG', Rec."Unit of Measure Code", Rec."Item No.");
+                Rec.Modify(true);
+
                 if Rec."NXT Pork Weight Before Packing(Kg)" <> 0 then begin
                     if Rec."NXT Production Type" = Rec."NXT Production Type"::"Pork Cha-Shu" then begin
                         AssemOrderLine.Reset();
@@ -134,6 +137,11 @@ tableextension 60019 "NXT Assembly Header" extends "Assembly Header"
             var
                 AssemOrderLine: Record "Assembly Line";
             begin
+                if Rec."NXT Production Type" = Rec."NXT Production Type"::"Sauce and Soup" then begin
+                    Rec."NXT Soup Total Weight Before Packing(Pack)" := ConvertUoMWithValidation(Rec."NXT Soup Total Weight Before Packing(Kg)", 'KG', Rec."Unit of Measure Code", Rec."Item No.");
+                    Rec.Modify(true);
+                end;
+
                 if Rec."NXT Soup Total Weight Before Packing(Kg)" <> 0 then begin
                     if Rec."NXT Production Type" = Rec."NXT Production Type"::"Sauce and Soup" then begin
                         AssemOrderLine.Reset();
@@ -180,11 +188,15 @@ tableextension 60019 "NXT Assembly Header" extends "Assembly Header"
         field(60017; "NXT Soup Finish Goods After Packing(Pack)"; Decimal)
         {
             DataClassification = ToBeClassified;
+            Caption = 'NXT Soup Finish Goods After Packing';
             trigger OnValidate()
             var
                 AssemOrderLine: Record "Assembly Line";
                 AssemOrderHeader: Record "Assembly Header";
             begin
+                Rec."NXT Soup Finish Goods After Packing(Kg)" := ConvertUoMWithValidation(Rec."NXT Soup Finish Goods After Packing(Pack)", Rec."Unit of Measure Code", 'KG', Rec."Item No.");
+                Rec.Modify(true);
+
                 if Rec."NXT Soup Finish Goods After Packing(Pack)" <> 0 then begin
                     if Rec."NXT Production Type" = Rec."NXT Production Type"::"Sauce and Soup" then begin
                         if Rec."NXT Soup Finish Goods After Packing(Pack)" <> 0 then
@@ -281,11 +293,21 @@ tableextension 60019 "NXT Assembly Header" extends "Assembly Header"
         {
             DataClassification = ToBeClassified;
             Editable = false;
+            Caption = 'NXT Pork Weight Before Packing';
         }
         field(60035; "NXT Pork Finish Goods After Packing(Pack)"; Decimal)
         {
             DataClassification = ToBeClassified;
             Editable = true;
+            Caption = 'NXT Pork Finish Goods After Packing';
+
+            trigger OnValidate()
+            var
+                myInt: Integer;
+            begin
+                Rec."NXT Pork Finish Goods After Packing(Kg)" := ConvertUoMWithValidation(Rec."NXT Pork Finish Goods After Packing(Pack)", Rec."Unit of Measure Code", 'KG', Rec."Item No.");
+                Rec.Modify(true);
+            end;
         }
         field(60036; "NXT Pork Finish Goods After Packing(Kg)"; Decimal)
         {
@@ -306,11 +328,20 @@ tableextension 60019 "NXT Assembly Header" extends "Assembly Header"
         {
             DataClassification = ToBeClassified;
             Editable = true;
+
+            trigger OnValidate()
+            var
+                myInt: Integer;
+            begin
+                Rec."NXT Tumb. Total Weight Before Packing(Pack)" := ConvertUoMWithValidation(Rec."NXT Tumb. Total Weight Before Packing(Kg)", 'KG', Rec."Unit of Measure Code", Rec."Item No.");
+                Rec.Modify(true);
+            end;
         }
         field(60040; "NXT Tumb. Total Weight Before Packing(Pack)"; Decimal)
         {
             DataClassification = ToBeClassified;
             Editable = false;
+            Caption = 'NXT Tumb. Total Weight Before Packing';
         }
         field(60041; "NXT Tumb. Cost Before Packing"; Decimal)
         {
@@ -321,6 +352,14 @@ tableextension 60019 "NXT Assembly Header" extends "Assembly Header"
         {
             DataClassification = ToBeClassified;
             Editable = true;
+            Caption = 'NXT Tumb. Finish Goods After Packing';
+            trigger OnValidate()
+            var
+                myInt: Integer;
+            begin
+                Rec."NXT Tumb. Finish Goods After Packing(Kg)" := ConvertUoMWithValidation(Rec."NXT Tumb. Finish Goods After Packing(Pack)", Rec."Unit of Measure Code", 'KG', Rec."Item No.");
+                Rec.Modify(true);
+            end;
         }
         field(60043; "NXT Tumb. Finish Goods After Packing(Kg)"; Decimal)
         {
@@ -341,6 +380,7 @@ tableextension 60019 "NXT Assembly Header" extends "Assembly Header"
         {
             DataClassification = ToBeClassified;
             Editable = false;
+            Caption = 'NXT Soup Total Weight Before Packing';
         }
         field(60047; "NXT Soup Finish Goods After Packing(Kg)"; Decimal)
         {
@@ -361,4 +401,29 @@ tableextension 60019 "NXT Assembly Header" extends "Assembly Header"
 
     var
         myInt: Integer;
+
+    procedure ConvertUoMWithValidation(Quantity: Decimal; FromUoM: Code[10]; ToUoM: Code[10]; ItemNo: Code[20]): Decimal
+    var
+        ItemUoMFrom: Record "Item Unit of Measure";
+        ItemUoMTo: Record "Item Unit of Measure";
+        FactorFrom: Decimal;
+        FactorTo: Decimal;
+    begin
+        if not ItemUoMFrom.Get(ItemNo, FromUoM) then
+            Error('Unit of Measure %1 not found for item %2', FromUoM, ItemNo);
+
+        if not ItemUoMTo.Get(ItemNo, ToUoM) then
+            Error('Unit of Measure %1 not found for item %2', ToUoM, ItemNo);
+
+        FactorFrom := ItemUoMFrom."Qty. per Unit of Measure";
+        FactorTo := ItemUoMTo."Qty. per Unit of Measure";
+
+        if FactorFrom = 0 then
+            Error('Invalid conversion factor for %1', FromUoM);
+
+        if FactorTo = 0 then
+            Error('Invalid conversion factor for %1', ToUoM);
+
+        exit(Quantity * (FactorFrom / FactorTo));
+    end;
 }
