@@ -41,9 +41,11 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                 Litem.SetFilter("No.", '%1', Rec."Item No.");
                 if Litem.FindFirst() then begin
                     if Litem."NXT Assembly Order Type" = Litem."NXT Assembly Order Type"::" " then begin
-                        Rec."NXT Production Type" := Rec."NXT Production Type"::Assembly;
+                        Rec.Validate("NXT Production Type", Rec."NXT Production Type"::Assembly);
+                        Rec.Modify();
                     end else begin
-                        Rec."NXT Production Type" := Litem."NXT Assembly Order Type";
+                        Rec.Validate("NXT Production Type", Litem."NXT Assembly Order Type");
+                        Rec.Modify();
                     end;
                 end;
                 Rec.Modify();

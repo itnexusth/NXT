@@ -185,8 +185,8 @@ tableextension 60018 "NXT Assembly Line" extends "Assembly Line"
         AssemblyHeader.SetFilter("Document Type", '%1', Rec."Document Type");
         AssemblyHeader.SetFilter("No.", '%1', Rec."Document No.");
         if AssemblyHeader.FindFirst() then begin
-            Rec."NXT Production Type" := AssemblyHeader."NXT Production Type";
-            Rec.Modify(true);
+            Rec.Validate("NXT Production Type", AssemblyHeader."NXT Production Type");
+            Rec.Modify();
         end;
     end;
 
@@ -203,4 +203,8 @@ tableextension 60018 "NXT Assembly Line" extends "Assembly Line"
     end;
 
     var
+        StytesPork: text[100];
+        StytesTumbling: text[100];
+        StytesSoup: text[100];
+        ShowAssembly, ShowSoupMode, ShowTumbling, ShowPork : Boolean;
 }
