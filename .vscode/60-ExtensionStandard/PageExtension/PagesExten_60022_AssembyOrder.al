@@ -74,6 +74,8 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
             field("NXT Production Type"; Rec."NXT Production Type")
             {
                 ApplicationArea = All;
+                Editable = false;
+                Enabled = false;
 
                 trigger OnValidate()
                 var
@@ -85,7 +87,11 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                         AssemblyLine.SetFilter("Document Type", '%1', Rec."Document Type");
                         AssemblyLine.SetFilter("Document No.", '%1', Rec."No.");
                         if AssemblyLine.FindFirst() then begin
-                            AssemblyLine.ModifyAll("NXT Production Type", Rec."NXT Production Type", true);
+                            repeat
+                                AssemblyLine.Validate("NXT Production Type", Rec."NXT Production Type");
+                                AssemblyLine.Modify();
+                            until AssemblyLine.Next = 0;
+                            // AssemblyLine.ModifyAll("NXT Production Type", Rec."NXT Production Type", true);
                         end;
                         CurrPage.Update(true);
                         CurrPage.SaveRecord();
