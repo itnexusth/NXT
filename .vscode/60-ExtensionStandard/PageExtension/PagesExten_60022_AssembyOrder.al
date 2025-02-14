@@ -5,53 +5,67 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
 
         modify("Item No.")
         {
-            trigger OnBeforeValidate()
+            trigger OnAfterValidate()
             var
                 Selected: Integer;
                 Litem: Record Item;
             begin
-                //Customize BW.WW LEK Wannarat 19-12-2024 
-                if Rec."NXT Production Type" = Rec."NXT Production Type"::" " then begin
-                    Selected := Dialog.StrMenu('Assembly,Pork Cha-Shu,Sauce and Soup,Tumbling', 1, 'Please Specify Production Type');
+                // //Customize BW.WW LEK Wannarat 19-12-2024 
+                // if Rec."NXT Production Type" = Rec."NXT Production Type"::" " then begin
+                //     Selected := Dialog.StrMenu('Assembly,Pork Cha-Shu,Sauce and Soup,Tumbling', 1, 'Please Specify Production Type');
 
-                    case Selected of
-                        1:
-                            begin
-                                Rec."NXT Production Type" := Rec."NXT Production Type"::Assembly;
-                            end;
-                        2:
-                            begin
-                                Rec."NXT Production Type" := Rec."NXT Production Type"::"Pork Cha-Shu";
-                            end;
-                        3:
-                            begin
-                                Rec."NXT Production Type" := Rec."NXT Production Type"::"Sauce and Soup";
-                            end;
-                        4:
-                            begin
-                                Rec."NXT Production Type" := Rec."NXT Production Type"::Tumbling;
-                            end;
-                        else begin
-                            Rec."NXT Production Type" := Rec."NXT Production Type"::Assembly;
-                        end;
-                    end;
+                //     case Selected of
+                //         1:
+                //             begin
+                //                 Rec."NXT Production Type" := Rec."NXT Production Type"::Assembly;
+                //             end;
+                //         2:
+                //             begin
+                //                 Rec."NXT Production Type" := Rec."NXT Production Type"::"Pork Cha-Shu";
+                //             end;
+                //         3:
+                //             begin
+                //                 Rec."NXT Production Type" := Rec."NXT Production Type"::"Sauce and Soup";
+                //             end;
+                //         4:
+                //             begin
+                //                 Rec."NXT Production Type" := Rec."NXT Production Type"::Tumbling;
+                //             end;
+                //         else begin
+                //             Rec."NXT Production Type" := Rec."NXT Production Type"::Assembly;
+                //         end;
+                //     end;   //Comment By PT -- 13022025 -- ASB2502-0172 
 
-                    if Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling then begin
-                        if Litem.Get(Rec."Item No.") then begin
-                            Rec."NXT Tumb. Packing Yield(%)" := Litem."NXT Yield % Item Card";
-                            if Rec."NXT Tumb. Packing Yield(%)" <> 0 then
-                                Rec."NXT Tumb. Cost After Yield per Pack" := Rec."NXT Tumb. Cost per Pack" / Rec."NXT Tumb. Packing Yield(%)";
-                        end;
-                    end;
-                    if Rec."NXT Production Type" = Rec."NXT Production Type"::"Pork Cha-Shu" then begin
-                        if Rec."NXT Pork Material Total Weight" <> 0 then
-                            Rec.Validate("NXT Pork Material Cost/kg", Rec."NXT Pork Material Cost Total Amt." / Rec."NXT Pork Material Total Weight");
-                        if Rec."NXT Pork Material Total Weight" <> 0 then
-                            Rec.Validate("NXT Pork Yield Before Packing(%)", Rec."NXT Pork Weight Before Packing(Kg)" / Rec."NXT Pork Material Total Weight");
-                        if Rec."NXT Pork Weight Before Packing(Kg)" <> 0 then
-                            Rec.Validate("NXT Pork Cost Before Packing", Rec."NXT Pork Material Cost Total Amt." / Rec."NXT Pork Weight Before Packing(Kg)");
+                //PT --13022025 -- ASB2502-0172
+                Litem.Reset();
+                Litem.SetFilter("No.", '%1', Rec."Item No.");
+                if Litem.FindFirst() then begin
+                    if Litem."NXT Assembly Order Type" = Litem."NXT Assembly Order Type"::" " then begin
+                        Rec."NXT Production Type" := Rec."NXT Production Type"::Assembly;
+                    end else begin
+                        Rec."NXT Production Type" := Litem."NXT Assembly Order Type";
                     end;
                 end;
+                Rec.Modify();
+                //PT --13022025 -- ASB2502-0172
+
+                if Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling then begin
+                    if Litem.Get(Rec."Item No.") then begin
+                        Rec."NXT Tumb. Packing Yield(%)" := Litem."NXT Yield % Item Card";
+                        if Rec."NXT Tumb. Packing Yield(%)" <> 0 then
+                            Rec."NXT Tumb. Cost After Yield per Pack" := Rec."NXT Tumb. Cost per Pack" / Rec."NXT Tumb. Packing Yield(%)";
+                    end;
+                end;
+                if Rec."NXT Production Type" = Rec."NXT Production Type"::"Pork Cha-Shu" then begin
+                    if Rec."NXT Pork Material Total Weight" <> 0 then
+                        Rec.Validate("NXT Pork Material Cost/kg", Rec."NXT Pork Material Cost Total Amt." / Rec."NXT Pork Material Total Weight");
+                    if Rec."NXT Pork Material Total Weight" <> 0 then
+                        Rec.Validate("NXT Pork Yield Before Packing(%)", Rec."NXT Pork Weight Before Packing(Kg)" / Rec."NXT Pork Material Total Weight");
+                    if Rec."NXT Pork Weight Before Packing(Kg)" <> 0 then
+                        Rec.Validate("NXT Pork Cost Before Packing", Rec."NXT Pork Material Cost Total Amt." / Rec."NXT Pork Weight Before Packing(Kg)");
+                end;
+
+                // end;
                 //Customize BW.WW LEK Wannarat 19-12-2024 
             end;
         }
@@ -378,6 +392,7 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
     }
     actions
     {
+
         modify("Re&lease")
         {
             trigger OnBeforeAction()
@@ -1249,7 +1264,9 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                     //Customize BW.WW LEK Wannarat 19-12-2024 
                 end;
             }
+
         }
+
 
         addafter(Category_Category6)
         {
@@ -1266,6 +1283,38 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
             {
             }
         }
+        //Customize BW.PT 13-02-2025 ASB2502-0173
+        modify(AssemblyOrder)
+        {
+            Visible = false;
+        }
+        addafter(Print)
+        {
+            action("NXT AssemblyOrder")
+            {
+                Caption = 'NXT Assembly Order';
+                Image = Print;
+                ApplicationArea = All;
+
+                trigger OnAction()
+                var
+                    AssemblyHeader: Record "Assembly Header";
+                begin
+                    AssemblyHeader.Reset();
+                    AssemblyHeader.SetRange("Document Type", Rec."Document Type");
+                    AssemblyHeader.SetRange("No.", Rec."No.");
+                    // if AssemblyHeader.FindFirst() then
+                    REPORT.RUN(Report::"NXT Assembly Order", TRUE, TRUE, AssemblyHeader);
+                end;
+            }
+        }
+        addlast(Category_Report)
+        {
+            actionref("NXT AssemblyOrders"; "NXT AssemblyOrder")
+            {
+            }
+        }
+        //Customize BW.PT 13-02-2025 ASB2502-0173
     }
 
     trigger OnAfterGetRecord()

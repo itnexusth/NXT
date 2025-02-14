@@ -15,6 +15,11 @@ tableextension 60017 "NXT Item" extends Item
         {
             DataClassification = ToBeClassified;
         }
+        field(60003; "NXT Assembly Order Type"; Option)
+        {
+            OptionMembers = " ",Assembly,"Pork Cha-Shu","Sauce and Soup",Tumbling;
+            OptionCaption = ' ,Assembly,Pork Cha-Shu,Sauce and Soup,Tumbling';
+        }
     }
 
     keys
