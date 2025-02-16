@@ -8,7 +8,7 @@ pageextension 60025 "NXT Assembly Order Subform" extends "Assembly Order Subform
             field("NXT Production Type"; Rec."NXT Production Type")
             {
                 ApplicationArea = All;
-                // Visible = false;
+                Visible = false;
                 trigger OnValidate()
                 begin
                     CurrPage.Update();
@@ -17,7 +17,6 @@ pageextension 60025 "NXT Assembly Order Subform" extends "Assembly Order Subform
             //Customize BW.WW LEK Wannarat 19-12-2024 
             field("NXT Material Weight(Kg)"; Rec."NXT Material Weight(Kg)")
             {
-                Visible = ShowAssembly = false;
                 ApplicationArea = All;
                 ShowMandatory = Rec."NXT Production Type" = Rec."NXT Production Type"::"Sauce and Soup";
                 Editable = Rec.Type = Rec.Type::Item;
@@ -25,17 +24,12 @@ pageextension 60025 "NXT Assembly Order Subform" extends "Assembly Order Subform
             }
             field("NXT Material Cost"; Rec."NXT Material Cost")
             {
-                Visible = ShowAssembly = false;
                 ApplicationArea = All;
                 ShowMandatory = Rec."NXT Production Type" = Rec."NXT Production Type"::"Sauce and Soup";
                 Editable = false;
                 Style = Unfavorable;
             }
             //Customize BW.WW LEK Wannarat 19-12-2024 
-        }
-        addafter("Cost Amount")
-        {
-
             // Customize BW.WW LEK Wannarat 18-12-2024 ASB2411-0512
             field("NXT Tumb. Triming Wt."; Rec."NXT Tumb. Triming Wt.")
             {
@@ -87,6 +81,7 @@ pageextension 60025 "NXT Assembly Order Subform" extends "Assembly Order Subform
                 StyleExpr = StytesTumbling;
             }
             //Customize BW.WW LEK Wannarat 18-12-2024 ASB2411-0512
+
             //Customize BW.WW LEK Wannarat 18-12-2024 ASB2412-0001  
             field("NXT Pork Weight After Cut/Trim"; Rec."NXT Pork Weight After Cut/Trim")
             {
@@ -120,9 +115,7 @@ pageextension 60025 "NXT Assembly Order Subform" extends "Assembly Order Subform
             }
             //Customize BW.WW LEK Wannarat 18-12-2024 ASB2412-0001  
 
-
         }
-
     }
 
     actions

@@ -48,12 +48,6 @@ page 65001 "NXT - HH Dissect Order Card"
                         CurrPage.Update();
                     end;
                 }
-                field("BWK Quantity"; Rec."BWK Quantity")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Quantity';
-                    Editable = false;
-                }
                 field("BWK Unit Cost"; Rec."BWK Unit Cost")
                 {
                     ApplicationArea = All;

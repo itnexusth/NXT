@@ -197,13 +197,12 @@ tableextension 60019 "NXT Assembly Header" extends "Assembly Header"
                 Rec."NXT Soup Finish Goods After Packing(Kg)" := ConvertUoMWithValidation(Rec."NXT Soup Finish Goods After Packing(Pack)", Rec."Unit of Measure Code", 'KG', Rec."Item No.");
                 Rec.Modify(true);
 
-                if Rec."NXT Soup Finish Goods After Packing(Pack)" <> 0 then begin
-                    if Rec."NXT Production Type" = Rec."NXT Production Type"::"Sauce and Soup" then begin
-                        if Rec."NXT Soup Finish Goods After Packing(Pack)" <> 0 then
-                            Rec.Validate("NXT Soup Average Weight par Pack", Rec."NXT Soup Total Weight Before Packing(Kg)" / Rec."NXT Soup Finish Goods After Packing(Pack)");
-                        if Rec."NXT Soup Finish Goods After Packing(Pack)" <> 0 then
-                            Rec.Validate("NXT Soup Cost After Packing", Rec."NXT Total Material Cost" / Rec."NXT Soup Finish Goods After Packing(Pack)");
+                if Rec."NXT Production Type" = Rec."NXT Production Type"::"Sauce and Soup" then begin
+                    if Rec."NXT Soup Finish Goods After Packing(Pack)" <> 0 then begin
+                        Rec.Validate("NXT Soup Average Weight par Pack", Rec."NXT Soup Total Weight Before Packing(Kg)" / Rec."NXT Soup Finish Goods After Packing(Pack)");
+                        Rec.Validate("NXT Soup Cost After Packing", Rec."NXT Total Material Cost" / Rec."NXT Soup Finish Goods After Packing(Pack)");
                     end;
+                    Rec.Validate(Quantity, Rec."NXT Soup Finish Goods After Packing(Pack)");
                 end;
             end;
         }
@@ -306,6 +305,7 @@ tableextension 60019 "NXT Assembly Header" extends "Assembly Header"
                 myInt: Integer;
             begin
                 Rec."NXT Pork Finish Goods After Packing(Kg)" := ConvertUoMWithValidation(Rec."NXT Pork Finish Goods After Packing(Pack)", Rec."Unit of Measure Code", 'KG', Rec."Item No.");
+                Rec.Validate(Quantity, Rec."NXT Pork Finish Goods After Packing(Pack)");
                 Rec.Modify(true);
             end;
         }
@@ -358,6 +358,7 @@ tableextension 60019 "NXT Assembly Header" extends "Assembly Header"
                 myInt: Integer;
             begin
                 Rec."NXT Tumb. Finish Goods After Packing(Kg)" := ConvertUoMWithValidation(Rec."NXT Tumb. Finish Goods After Packing(Pack)", Rec."Unit of Measure Code", 'KG', Rec."Item No.");
+                Rec.Validate(Quantity, Rec."NXT Tumb. Finish Goods After Packing(Pack)");
                 Rec.Modify(true);
             end;
         }

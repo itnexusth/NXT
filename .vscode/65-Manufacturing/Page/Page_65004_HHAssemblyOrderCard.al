@@ -48,12 +48,7 @@ page 65004 "NXT - HH Assembly Order Card"
                         CurrPage.Update();
                     end;
                 }
-                field("BWK Quantity"; Rec."BWK Quantity")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Quantity';
-                    Editable = false;
-                }
+          
                 field("BWK Unit Cost"; Rec."BWK Unit Cost")
                 {
                     ApplicationArea = All;
@@ -170,6 +165,7 @@ page 65004 "NXT - HH Assembly Order Card"
         LinesNo: Integer;
         TransactionLineLot: Record "BWK HH Transaction Line Lot";
         Items: Record Item;
+        ItemTrackingCode: Record "Item Tracking Code";
     begin
         AssemblyHeader.Reset();
         AssemblyHeader.SetFilter("Document Type", '%1', AssemblyHeader."Document Type"::Order);
@@ -206,6 +202,16 @@ page 65004 "NXT - HH Assembly Order Card"
                 TransLines.Validate("BWK Unit Cost", AssemblyHeader."Unit Cost");
                 TransLines.Insert();
             end;
+
+            Items.Reset();
+            if Items.Get(AssemblyHeader."Item No.") then begin
+                if Items."Item Tracking Code" <> '' then begin
+                    ItemTrackingCode.Reset();
+                    ItemTrackingCode.Get(Items."Item Tracking Code");
+                    TransLines.Validate("BWK Item Tracking Code", Items."Item Tracking Code");
+                    TransLines.Modify();
+                end;
+            end;
         end;
     end;
 
@@ -240,13 +246,13 @@ page 65004 "NXT - HH Assembly Order Card"
             TransLines.SetFilter("BWK Document Type", '%1', TransferHeader."BWK Document Type");
             TransLines.SetFilter("BWK Document No.", '%1', TransferHeader."BWK No.");
             if TransLines.FindFirst() then begin
-                AssemblyHeader.Reset();
-                AssemblyHeader.SetRange("Document Type", AssemblyHeader."Document Type"::Order);
-                AssemblyHeader.SetRange("No.", Rec."BWK Order No.");
-                if AssemblyHeader.FindSet() then begin
-                    AssemblyHeader.Validate(Status, AssemblyHeader.Status::Open);
-                    AssemblyHeader.Modify(true);
-                end;
+                // AssemblyHeader.Reset();
+                // AssemblyHeader.SetRange("Document Type", AssemblyHeader."Document Type"::Order);
+                // AssemblyHeader.SetRange("No.", Rec."BWK Order No.");
+                // if AssemblyHeader.FindSet() then begin
+                //     AssemblyHeader.Validate(Status, AssemblyHeader.Status::Open);
+                //     AssemblyHeader.Modify(true);
+                // end;
 
                 repeat
                     UpdateAssemblyOrderHeader(TransLines);
@@ -268,13 +274,13 @@ page 65004 "NXT - HH Assembly Order Card"
                     PostedTransLines.Modify(true);
                 until TransLines.Next = 0;
 
-                AssemblyHeader.Reset();
-                AssemblyHeader.SetRange("Document Type", AssemblyHeader."Document Type"::Order);
-                AssemblyHeader.SetRange("No.", Rec."BWK Order No.");
-                if AssemblyHeader.FindSet() then begin
-                    AssemblyHeader.Validate(Status, AssemblyHeader.Status::Released);
-                    AssemblyHeader.Modify(true);
-                end;
+                // AssemblyHeader.Reset();
+                // AssemblyHeader.SetRange("Document Type", AssemblyHeader."Document Type"::Order);
+                // AssemblyHeader.SetRange("No.", Rec."BWK Order No.");
+                // if AssemblyHeader.FindSet() then begin
+                //     AssemblyHeader.Validate(Status, AssemblyHeader.Status::Released);
+                //     AssemblyHeader.Modify(true);
+                // end;
             end;
             TransferHeader.Delete(true);
         end;
@@ -744,7 +750,7 @@ page 65004 "NXT - HH Assembly Order Card"
             lrecTransLineLot.SetRange("BWK Document Type", lrecTransLines."BWK Document Type");
             lrecTransLineLot.SetRange("BWK Document No.", lrecTransLines."BWK Document No.");
             lrecTransLineLot.SetRange("BWK Line No.", lrecTransLines."BWK Line No.");
-            lrecTransLineLot.SetRange("BWK Item No.", lrecTransLines."BWK Item No.");
+            // lrecTransLineLot.SetRange("BWK Item No.", lrecTransLines."BWK Item No.");
             if lrecTransLineLot.FindSet() then begin
                 EntryNo := 1;
 
@@ -774,16 +780,18 @@ page 65004 "NXT - HH Assembly Order Card"
 
                                 lrecResevationEnt.Init();
                                 lrecResevationEnt.Validate("Entry No.", EntryNo + 1);
-                                lrecResevationEnt.Validate("Source ID", Rec."BWK Order No.");
-                                lrecResevationEnt.Validate("Reservation Status", lrecResevationEnt."Reservation Status"::Prospect);
-                                lrecResevationEnt.Validate("Item No.", lrecTransLines."BWK Item No.");
+                                lrecResevationEnt.Validate("Source ID", AssemblyHeader."No.");
+                                lrecResevationEnt.Validate("Item No.", AssemblyHeader."Item No.");
                                 lrecResevationEnt.Validate("Location Code", lrecTransLines."BWK Location Code");
                                 lrecResevationEnt.Validate("Source Type", 900);
                                 lrecResevationEnt.Validate("Source Subtype", 1);
                                 lrecResevationEnt.Validate("Lot No.", lrecTransLineLot."BWK Lot No.");
                                 lrecResevationEnt.Validate("Quantity (Base)", lrecTransLineLot."BWK Quantity");
                                 lrecResevationEnt.Validate("Expiration Date", lrecTransLineLot."BWK Expire Date");
-                                lrecResevationEnt.Insert();
+                                lrecResevationEnt.Validate("Reservation Status", lrecResevationEnt."Reservation Status"::Prospect);
+                                lrecResevationEnt.Validate("Creation Date", Today);
+                                lrecResevationEnt.Validate(Positive, true);
+                                lrecResevationEnt.Insert(true);
 
                             until lrecTransLineLot.Next = 0;
                         end;

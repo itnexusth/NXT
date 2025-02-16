@@ -421,10 +421,10 @@ page 65005 "NXT HH Assembly Order Subform"
         //##----------------------------------------------------------
 
         CASE Rec."BWK Document Type" OF
-            Rec."BWK Document Type"::"Split Lot": // เพิ่มเงื่อนไข 
+            Rec."BWK Document Type"::"Assembly Order": // เพิ่มเงื่อนไข 
                 begin
                     if p_itemTrackingOnly then begin
-                        if (Rec."BWK Document Type" = Rec."BWK Document Type"::"Split Lot") then begin
+                        if (Rec."BWK Document Type" = Rec."BWK Document Type"::"Assembly Order") then begin
                             if not TransactionHeader.Get(Rec."BWK Document Type", Rec."BWK Document No.") then
                                 TransactionHeader.Init();
 
@@ -483,9 +483,9 @@ page 65005 "NXT HH Assembly Order Subform"
     begin
 
         CASE Rec."BWK Document Type" OF
-            Rec."BWK Document Type"::"Split Lot": // เพิ่มเงื่อนไข 
+            Rec."BWK Document Type"::"Assembly Order": // เพิ่มเงื่อนไข 
                 begin
-                    if (Rec."BWK Document Type" = Rec."BWK Document Type"::"Split Lot") then begin
+                    if (Rec."BWK Document Type" = Rec."BWK Document Type"::"Assembly Order") then begin
 
                         TransactionLineLot.Reset();
                         TransactionLineLot.SetFilter("BWK Document Type", '%1', ItemTracking."BWK Document Type");
