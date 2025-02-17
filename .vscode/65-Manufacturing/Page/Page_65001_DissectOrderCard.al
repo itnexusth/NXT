@@ -48,12 +48,6 @@ page 65001 "NXT - HH Dissect Order Card"
                         CurrPage.Update();
                     end;
                 }
-                field("BWK Quantity"; Rec."BWK Quantity")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Quantity';
-                    Editable = false;
-                }
                 field("BWK Unit Cost"; Rec."BWK Unit Cost")
                 {
                     ApplicationArea = All;
@@ -269,6 +263,12 @@ page 65001 "NXT - HH Dissect Order Card"
                     TransLines.Validate("BWK Location Code", DissectLines."Location Code");
                     TransLines.Validate("BWK Bin Code", DissectLines."Bin Code");
                     TransLines.Validate("BWK Unit Cost", DissectLines."Unit Cost");
+
+                    if not Items.Get(DissectLines."Item No.") then
+                        Items.Init();
+
+                    TransLines.Validate("BWK Item Tracking Code", Items."Item Tracking Code");
+
                     TransLines.Insert();
                 end;
             until DissectLines.Next = 0;
@@ -301,6 +301,12 @@ page 65001 "NXT - HH Dissect Order Card"
                     TransLines.Validate("BWK Location Code", DissectLines."Location Code");
                     TransLines.Validate("BWK Bin Code", DissectLines."Bin Code");
                     TransLines.Validate("BWK Unit Cost", DissectLines."Unit Cost");
+
+                    if not Items.Get(DissectLines."Item No.") then
+                        Items.Init();
+
+                    TransLines.Validate("BWK Item Tracking Code", Items."Item Tracking Code");
+
                     TransLines.Insert();
                 end;
             until DissectLines.Next = 0;
