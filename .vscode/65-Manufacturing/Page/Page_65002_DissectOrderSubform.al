@@ -127,6 +127,7 @@ page 65002 "NXT HH Dissect Order Subform"
                         TransactionLineLot.Editable(false)
                     else
                         TransactionLineLot.Editable(true);
+
                     TransactionLineLot.SetDocument(Rec."BWK Document Type", Rec."BWK Document No.", Rec."BWK Line No.", Rec."BWK Qty. Confirm", Rec."BWK Item Tracking Code", Rec."BWK Item No.", Rec."BWK Location Code");
                     TransactionLineLot.RunModal();
                 end;
