@@ -63,13 +63,13 @@ page 65005 "NXT HH Assembly Order Subform"
                             UpdateItemLot(TrackingLines, 0D, Rec."BWK Quantity");
                         end;
 
-                        TransHeader.Reset();
-                        TransHeader.SetFilter("BWK Document Type", '%1', Rec."BWK Document Type");
-                        TransHeader.SetFilter("BWK No.", '%1', Rec."BWK Document No.");
-                        if TransHeader.FindFirst() then begin
-                            Rec."BWK Unit Cost" := TransHeader."BWK Unit Cost";
-                            Rec.Modify();
-                        end;
+                        // TransHeader.Reset();
+                        // TransHeader.SetFilter("BWK Document Type", '%1', Rec."BWK Document Type");
+                        // TransHeader.SetFilter("BWK No.", '%1', Rec."BWK Document No.");
+                        // if TransHeader.FindFirst() then begin
+                        //     Rec."BWK Unit Cost" := TransHeader."BWK Unit Cost";
+                        //     Rec.Modify();
+                        // end;
                     end;
                 }
                 field("BWK Lot No."; Rec."BWK Lot No.")

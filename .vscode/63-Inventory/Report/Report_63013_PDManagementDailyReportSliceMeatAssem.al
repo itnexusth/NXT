@@ -5,7 +5,7 @@ report 63013 "NXT PD Management-Assembly"
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = All;
     DefaultLayout = RDLC;
-    RDLCLayout = '.\.vscode\63-Inventory\ReportDesigner\Report_63013_AssemblyPDMantDailyReportSliceMeat.rdl';
+    RDLCLayout = '.\.vscode\63-Inventory\ReportDesigner\Report_63013_AssemblyPDManDailyReportSliceMeat.rdl';
 
     dataset
     {

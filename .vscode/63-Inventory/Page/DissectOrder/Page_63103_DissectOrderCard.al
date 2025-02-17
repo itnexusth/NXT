@@ -463,7 +463,7 @@ page 63103 "NXT Dissect Order Card"
 
                         Clear(lDecUnitCost);
                         if lDecSumAllocateQty <> 0 then begin
-                            lDecUnitCost := round(lDecSumAllocateCost / lDecSumAllocateQty, 0.01);
+                            lDecUnitCost := round(lDecSumAllocateCost / lDecSumAllocateQty, 0.0001);
                         end;
 
 
@@ -485,7 +485,7 @@ page 63103 "NXT Dissect Order Card"
                         //
                         Rec.CalcFields("Sum Output Amt.", "Sum Cons. Amt.");
                         if Rec."Sum Output Amt." > Rec."Sum Cons. Amt." then begin
-                            SumAmount := Round((Rec."Sum Output Amt." - Rec."Sum Cons. Amt."), 0.01);
+                            SumAmount := Round((Rec."Sum Output Amt." - Rec."Sum Cons. Amt."), 0.001);
                             lRecItemJournalLine.Reset();
                             lRecItemJournalLine.SetFilter("Journal Template Name", '%1', Rec."Item Template Name");
                             lRecItemJournalLine.SetFilter("Journal Batch Name", '%1', Rec."Item Batch Name");
@@ -499,6 +499,7 @@ page 63103 "NXT Dissect Order Card"
                                     SumAmount := Round(lRecItemJournalLine."Unit Cost" - SumAmount, 0.01);
                                     lRecItemJournalLine.Modify(true);
                                 until SumAmount <= 0;
+                                // until lRecItemJournalLine.Next = 0;
                             end;
                         end else if Rec."Sum Output Amt." < Rec."Sum Cons. Amt." then begin//Customize BW.WW LEK Wannarat 19-12-2024 
                             SumAmount := Round((Rec."Sum Cons. Amt." - Rec."Sum Output Amt."), 0.01);
@@ -516,7 +517,7 @@ page 63103 "NXT Dissect Order Card"
                             end; //Customize BW.WW LEK Wannarat 19-12-2024 
                         end;
                         //
-                        Rec."Sum Cost per Unit" := round(Rec."Sum Cons. Amt." / Rec."Sum Output Qty.", 0.01);
+                        Rec."Sum Cost per Unit" := round(Rec."Sum Cons. Amt." / Rec."Sum Output Qty.", 0.0001);
                         Rec."Cal. Yield % & Cost" := true;
                         Rec.Modify(true);
 
