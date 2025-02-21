@@ -1267,6 +1267,9 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                                             AssemLineSumAll.Validate("Quantity to Consume", AssemLineSumAll."NXT Material Weight(Kg)");
                                         end;
                                         AssemLineSumAll.Validate("NXT Material Cost", AssemLineSumAll."NXT Material Weight(Kg)" * AssemLineSumAll."Unit Cost");
+                                        if (AssemLineSumAll."NXT Material Weight(Kg)" <> 0) then begin
+                                            AssemLineSumAll.Validate("NXT Cutting Yield(%)", Round((AssemLineSumAll."NXT Cutting Wt.(KG)" / AssemLineSumAll."NXT Material Weight(Kg)") * 100, 0.001));
+                                        end;
                                         AssemLineSumAll.Modify;
                                     until AssemLineSumAll.Next = 0;
                                 end;
