@@ -113,7 +113,22 @@ pageextension 60025 "NXT Assembly Order Subform" extends "Assembly Order Subform
                 ApplicationArea = All;
                 Editable = false;
             }
-            //Customize BW.WW LEK Wannarat 18-12-2024 ASB2412-0001  
+            //Customize BW.WW LEK Wannarat 18-12-2024 ASB2412-0001
+
+            //Customize BW Mongkol.T 20-02-2025 ASB2502-0243
+            field("NXT Cutting Wt.(KG)"; Rec."NXT Cutting Wt.(KG)")
+            {
+                Visible = ShowAssembly;
+                ApplicationArea = All;
+                StyleExpr = StytesAssembly;
+            }
+            field("NXT Cutting Yield(%)"; Rec."NXT Cutting Yield(%)")
+            {
+                Visible = ShowAssembly;
+                ApplicationArea = All;
+                StyleExpr = StytesAssembly;
+            }
+            //Customize BW Mongkol.T 20-02-2025 ASB2502-0243
 
         }
     }
@@ -124,34 +139,39 @@ pageextension 60025 "NXT Assembly Order Subform" extends "Assembly Order Subform
     }
 
     trigger OnAfterGetRecord()
-    var
-        AssemblyHeader: Record "Assembly Header";
     begin
-        if Rec."NXT Production Type" = Rec."NXT Production Type"::"Pork Cha-Shu" then
-            StytesPork := 'Unfavorable';
-        if Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling then
-            StytesTumbling := 'Unfavorable';
-        if ((Rec."NXT Production Type" = Rec."NXT Production Type"::"Sauce and Soup") and (Rec.Type = Rec.Type::Item)) then
-            StytesSoup := 'Unfavorable';
+        Clear(StytesPork);
+        Clear(StytesAssembly);
+        Clear(StytesTumbling);
+        Clear(StytesSoup);
 
+        // if Rec."NXT Production Type" = Rec."NXT Production Type"::"Pork Cha-Shu" then
+        //     StytesPork := 'Unfavorable';
+        // if Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling then
+        //     StytesTumbling := 'Unfavorable';
+        // if ((Rec."NXT Production Type" = Rec."NXT Production Type"::"Sauce and Soup") and (Rec.Type = Rec.Type::Item)) then
+        //     StytesSoup := 'Unfavorable';
 
         case Rec."NXT Production Type" of
-            Rec."NXT Production Type"::Assembly:
-                begin
-                    ShowAssembly := true;
-                    ShowPork := false;
-                    ShowSoupMode := false;
-                    ShowTumbling := false;
-                end;
             Rec."NXT Production Type"::"Pork Cha-Shu":
                 begin
+                    StytesPork := 'Unfavorable';
                     ShowAssembly := false;
                     ShowPork := true;
                     ShowSoupMode := false;
                     ShowTumbling := false;
                 end;
+            Rec."NXT Production Type"::Assembly:
+                begin
+                    StytesAssembly := 'Unfavorable';
+                    ShowAssembly := true;
+                    ShowPork := false;
+                    ShowSoupMode := false;
+                    ShowTumbling := false;
+                end;
             Rec."NXT Production Type"::"Sauce and Soup":
                 begin
+                    StytesSoup := 'Unfavorable';
                     ShowAssembly := false;
                     ShowPork := false;
                     ShowSoupMode := true;
@@ -159,6 +179,7 @@ pageextension 60025 "NXT Assembly Order Subform" extends "Assembly Order Subform
                 end;
             Rec."NXT Production Type"::Tumbling:
                 begin
+                    StytesTumbling := 'Unfavorable';
                     ShowAssembly := false;
                     ShowPork := false;
                     ShowSoupMode := false;
@@ -193,5 +214,6 @@ pageextension 60025 "NXT Assembly Order Subform" extends "Assembly Order Subform
         StytesPork: text[100];
         StytesTumbling: text[100];
         StytesSoup: text[100];
+        StytesAssembly: text[100];
         ShowAssembly, ShowSoupMode, ShowTumbling, ShowPork : Boolean;
 }

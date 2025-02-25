@@ -107,6 +107,24 @@ pageextension 60031 "NXT Posted Assembly Order Sub." extends "Posted Assembly Or
                 Editable = false;
             }
             //Customize BW.WW LEK Wannarat 18-12-2024 ASB2412-0001   
+
+
+            //Customize BW Mongkol.T 20-02-2025 ASB2502-0243
+            field("NXT Cutting Wt.(KG)"; Rec."NXT Cutting Wt.(KG)")
+            {
+                Visible = ShowAssembly;
+                ApplicationArea = All;
+                StyleExpr = StytesAssembly;
+                Editable = false;
+            }
+            field("NXT Cutting Yield(%)"; Rec."NXT Cutting Yield(%)")
+            {
+                Visible = ShowAssembly;
+                ApplicationArea = All;
+                StyleExpr = StytesAssembly;
+                Editable = false;
+            }
+            //Customize BW Mongkol.T 20-02-2025 ASB2502-0243
         }
     }
 
@@ -119,12 +137,52 @@ pageextension 60031 "NXT Posted Assembly Order Sub." extends "Posted Assembly Or
     var
         myInt: Integer;
     begin
-        if Rec."NXT Production Type" = Rec."NXT Production Type"::"Pork Cha-Shu" then
-            StytesPork := 'Unfavorable';
-        if Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling then
-            StytesTumbling := 'Unfavorable';
-        if ((Rec."NXT Production Type" = Rec."NXT Production Type"::"Sauce and Soup") and (Rec.Type = Rec.Type::Item)) then
-            StytesSoup := 'Unfavorable';
+        // if Rec."NXT Production Type" = Rec."NXT Production Type"::"Pork Cha-Shu" then
+        //     StytesPork := 'Unfavorable';
+        // if Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling then
+        //     StytesTumbling := 'Unfavorable';
+        // if ((Rec."NXT Production Type" = Rec."NXT Production Type"::"Sauce and Soup") and (Rec.Type = Rec.Type::Item)) then
+        //     StytesSoup := 'Unfavorable';
+
+        Clear(StytesPork);
+        Clear(StytesAssembly);
+        Clear(StytesTumbling);
+        Clear(StytesSoup);
+
+        case Rec."NXT Production Type" of
+            Rec."NXT Production Type"::"Pork Cha-Shu":
+                begin
+                    StytesPork := 'Unfavorable';
+                    ShowAssembly := false;
+                    ShowPork := true;
+                    ShowSoupMode := false;
+                    ShowTumbling := false;
+                end;
+            Rec."NXT Production Type"::Assembly:
+                begin
+                    StytesAssembly := 'Unfavorable';
+                    ShowAssembly := true;
+                    ShowPork := false;
+                    ShowSoupMode := false;
+                    ShowTumbling := false;
+                end;
+            Rec."NXT Production Type"::"Sauce and Soup":
+                begin
+                    StytesSoup := 'Unfavorable';
+                    ShowAssembly := false;
+                    ShowPork := false;
+                    ShowSoupMode := true;
+                    ShowTumbling := false;
+                end;
+            Rec."NXT Production Type"::Tumbling:
+                begin
+                    StytesTumbling := 'Unfavorable';
+                    ShowAssembly := false;
+                    ShowPork := false;
+                    ShowSoupMode := false;
+                    ShowTumbling := true;
+                end;
+        end;
     end;
 
     var
@@ -132,5 +190,6 @@ pageextension 60031 "NXT Posted Assembly Order Sub." extends "Posted Assembly Or
         StytesPork: text[100];
         StytesTumbling: text[100];
         StytesSoup: text[100];
-        ShowPorkMode, ShowSoupMode, ShowTumblingMode : Boolean;
+        StytesAssembly: text[100];
+        ShowAssembly, ShowSoupMode, ShowTumbling, ShowPork : Boolean;
 }

@@ -48,7 +48,7 @@ page 65004 "NXT - HH Assembly Order Card"
                         CurrPage.Update();
                     end;
                 }
-          
+
                 field("BWK Unit Cost"; Rec."BWK Unit Cost")
                 {
                     ApplicationArea = All;
@@ -809,8 +809,10 @@ page 65004 "NXT - HH Assembly Order Card"
         EntryNo: Integer;
         Quantity: Decimal;
     begin
-        AssemblyLines.Validate("NXT Material Weight(Kg)", lrecTransLines."BWK Quantity");
-        AssemblyLines.Modify(true);
+        if lrecTransLines."BWK Quantity" > 0 then begin
+            AssemblyLines.Validate("NXT Material Weight(Kg)", lrecTransLines."BWK Quantity");
+            AssemblyLines.Modify(true);
+        end;
 
         lrecTransLineLot.Reset();
         lrecTransLineLot.SetRange("BWK Document Type", lrecTransLines."BWK Document Type");

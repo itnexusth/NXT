@@ -151,6 +151,20 @@ tableextension 60022 "NXT Posted Assembly Line" extends "Posted Assembly Line"
             DataClassification = ToBeClassified;
             Editable = false;
         }
+
+        //Customize BW Mongkol.T 20-02-2025 ASB2502-0243
+        field(62013; "NXT Cutting Wt.(KG)"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            DecimalPlaces = 0 : 3;
+        }
+        field(62014; "NXT Cutting Yield(%)"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            DecimalPlaces = 0 : 3;
+            Editable = false;
+        }
+        //Customize BW Mongkol.T 20-02-2025 ASB2502-0243
     }
 
     keys

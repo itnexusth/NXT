@@ -166,6 +166,28 @@ tableextension 60018 "NXT Assembly Line" extends "Assembly Line"
             Editable = false;
         }
         //Customize BW.WW LEK Wannarat 19-12-2024 
+
+        //Customize BW Mongkol.T 20-02-2025 ASB2502-0243
+        field(62013; "NXT Cutting Wt.(KG)"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            DecimalPlaces = 0 : 3;
+            trigger OnValidate()
+            var
+            begin
+                if (Rec."NXT Material Weight(Kg)" <> 0) then begin
+                    if Rec."NXT Production Type" = Rec."NXT Production Type"::Assembly then
+                        Rec.Validate("NXT Cutting Yield(%)", Round((Rec."NXT Cutting Wt.(KG)" / Rec."NXT Material Weight(Kg)") * 100, 0.001));
+                end;
+            end;
+        }
+        field(62014; "NXT Cutting Yield(%)"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            DecimalPlaces = 0 : 3;
+            Editable = false;
+        }
+        //Customize BW Mongkol.T 20-02-2025 ASB2502-0243
     }
 
     keys
