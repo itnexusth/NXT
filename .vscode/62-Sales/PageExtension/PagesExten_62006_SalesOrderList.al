@@ -9,6 +9,13 @@ pageextension 62006 "NXT_Sales Order List" extends "Sales Order List"
                 ApplicationArea = All;
             }
         }
+        addafter(Amount) //PT -- 25022025 -- WCB2502-0282
+        {
+            field("NXT Amount Including VAT"; Rec."Amount Including VAT")
+            {
+                ApplicationArea = All;
+            }
+        }
     }
 
     actions
