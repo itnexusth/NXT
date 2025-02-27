@@ -9,6 +9,13 @@ pageextension 62008 "NXT_Sales Invoice List" extends "Sales Invoice List"
                 ApplicationArea = All;
             }
         }
+        addafter(Amount) //PT -- 25022025 -- WCB2502-0282
+        {
+            field("NXT Amount Including VAT"; Rec."Amount Including VAT")
+            {
+                ApplicationArea = All;
+            }
+        }
     }
 
     actions
