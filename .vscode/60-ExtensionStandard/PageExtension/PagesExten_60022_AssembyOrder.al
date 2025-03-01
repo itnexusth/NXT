@@ -251,7 +251,8 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                     {
                         ApplicationArea = All;
                         StyleExpr = StytesSoup;
-                        ShowMandatory = true;
+                        // ShowMandatory = true;
+                        Editable = false;
                     }
                     field("NXT Soup Finish Goods After Packing(Pack)"; Rec."NXT Soup Finish Goods After Packing(Pack)")
                     {
@@ -1279,7 +1280,7 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
 
                                 Rec.TestField("NXT Soup Weight After Boiling(Kg)");
                                 Rec.TestField("NXT Soup Total Weight Before Packing(Kg)");
-                                Rec.TestField("NXT Soup Amount Per Pack(Kg)");
+                                // Rec.TestField("NXT Soup Amount Per Pack(Kg)");
                                 Rec.TestField("NXT Soup Finish Goods After Packing(Pack)");
 
 
@@ -1313,6 +1314,11 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                                     if unitofmeasure."NXT Convert KG" then begin
                                         QtyFG := AssemOrderHeader."NXT Soup Finish Goods After Packing(Kg)";
                                     end;
+
+                                    if AssemOrderHeader."NXT Soup Finish Goods After Packing(Pack)" <> 0 then
+                                        AssemOrderHeader."NXT Soup Amount Per Pack(Kg)" := Round(AssemOrderHeader."NXT Soup Finish Goods After Packing(Kg)" / AssemOrderHeader."NXT Soup Finish Goods After Packing(Pack)", 0.01);
+
+
                                     AssemOrderHeader.Modify;
                                 end;
 
