@@ -195,6 +195,10 @@ tableextension 60019 "NXT Assembly Header" extends "Assembly Header"
                 AssemOrderHeader: Record "Assembly Header";
             begin
                 Rec."NXT Soup Finish Goods After Packing(Kg)" := ConvertUoMWithValidation(Rec."NXT Soup Finish Goods After Packing(Pack)", Rec."Unit of Measure Code", 'KG', Rec."Item No.");
+
+                if Rec."NXT Soup Finish Goods After Packing(Pack)" <> 0 then
+                    Rec."NXT Soup Amount Per Pack(Kg)" := Round(Rec."NXT Soup Finish Goods After Packing(Kg)" / Rec."NXT Soup Finish Goods After Packing(Pack)", 0.01);
+
                 Rec.Modify(true);
 
                 if Rec."NXT Production Type" = Rec."NXT Production Type"::"Sauce and Soup" then begin
@@ -206,6 +210,7 @@ tableextension 60019 "NXT Assembly Header" extends "Assembly Header"
                 end;
             end;
         }
+
         field(60018; "NXT Soup Average Weight par Pack"; Decimal)
         {
             DataClassification = ToBeClassified;
