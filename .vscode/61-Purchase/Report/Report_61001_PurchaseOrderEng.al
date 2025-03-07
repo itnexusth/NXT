@@ -39,7 +39,7 @@ report 61001 "NXT PurchaseOrder Eng"
                 column(VendText_9; VendText[9]) { }
                 column(VendText_10; VendText[10]) { }
                 //column(CreateDocBy; FunctionCenterII."BWK GetNameUSERID"("BWK Create By")) { }//Comment 20240322 by NM for ASB2403-0336
-                column(CreateDocBy; FunctionCenterII."BWK GetFullNameUSERID"("BWK Create By")) { }//Insert 20240322 by NM for ASB2403-0336
+                column(CreateDocBy; PurchaserName) { }//Insert 20240322 by NM for ASB2403-0336
                 column(SplitDate_1; SplitDate[1]) { }
                 column(SplitDate_2; SplitDate[2]) { }
                 column(SplitDate_3; SplitDate[3]) { }
@@ -170,7 +170,8 @@ report 61001 "NXT PurchaseOrder Eng"
                     // else
                     AmtText := FunctionCenter."BWK NumberEngToTextCutBathWhenZero"(TotalAmt[5], "Currency Code");
 
-                    NewDate := DT2Date("BWK Create DateTime");
+                    // NewDate := DT2Date("BWK Create DateTime");
+                    NewDate := PurchaseHeader."Document Date";
                     SplitDate[1] := Format(NewDate, 0, '<Day,2>');
                     SplitDate[2] := Format(NewDate, 0, '<Month,2>');
                     SplitDate[3] := Format(NewDate, 0, '<Year4>');
@@ -213,6 +214,13 @@ report 61001 "NXT PurchaseOrder Eng"
                         end;
                     end;
                     //--END--------------------
+
+                    //PT -- 03072025 -- WCB2501-0599
+                    PurchaserCode.Reset();
+                    PurchaserCode.SetFilter(Code, '%1', PurchaseHeader."Purchaser Code");
+                    if PurchaserCode.FindFirst() then
+                        PurchaserName := PurchaserCode.Name;
+                    //PT -- 03072025 -- WCB2501-0599
 
                     //Customize BW.WW LEK Wannarat 07-01-2025 ASB2412-0021
                     shippingAddress.Reset();
@@ -328,4 +336,7 @@ report 61001 "NXT PurchaseOrder Eng"
         shiptextAddress2: Text[50];
         shiptextname: Text[50];
         shippingAddress: Record "NXT Shipping to Address";
+
+        PurchaserName: Text[250]; //PT -- 03072025 -- WCB2501-0599
+        PurchaserCode: Record "Salesperson/Purchaser";
 }
