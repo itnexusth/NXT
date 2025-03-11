@@ -4,10 +4,10 @@ pageextension 60042 "NXT_Sales&ReceivablesSetup" extends "Sales & Receivables Se
     {
         addafter("BWK Sales RT Mandatory")
         {
-            // field("BWK_OverShipment Qty"; Rec."BWK_OverShipment Qty")
-            // {
-            //     ApplicationArea = All;
-            // }
+            field("BWK_OverShipment Qty"; Rec."BWK_OverShipment Qty")
+            {
+                ApplicationArea = All;
+            }
         }
     }
 
