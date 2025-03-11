@@ -8,141 +8,138 @@ report 62010 "NXT Cust-Sales & Profit Report"
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = All;
     DefaultLayout = RDLC;
+
     dataset
     {
-        dataitem(Integer; Integer)
+        dataitem(Value_Entry; "Value Entry")
         {
-            DataItemTableView = sorting(Number) WHERE(Number = FILTER(1));
-
+            DataItemTableView = where("Item Ledger Entry Type" = filter('Sale'), "Expected Cost" = filter(false), "Source Type" = filter('Customer'));
             column(ComInfo_Text_1; ComInfo_Text[1]) { }
             column(ShowReportFilter; ShowReportFilter) { }
             column(USERID; _USERID) { }
 
-            dataitem(SalesInvoiceLineReport; "Sales Invoice Line")
-            {
-                UseTemporary = true;
-                column(CustomerNo; "Document No.") { }
-                column(Line_No_; "Line No.") { }
-                column(MonthName; "Description 2") { }
-                column(Customer_Name; Description) { }
-                column(SalesAmount; "Line Amount") { }
-                column(ActualAmount; Amount) { }
-            }
+
+            column(Source_No_; "Source No.") { }
+            column(Cust_Name; Cust.Name) { }
+            column(SalesAmount; "Sales Amount (Actual)") { }
+            column(ActualAmount; ActualAmount) { }
+            column(Month1; Month_Actual[1]) { }
+            column(Month2; Month_Actual[2]) { }
+            column(Month3; Month_Actual[3]) { }
+            column(Month4; Month_Actual[4]) { }
+            column(Month5; Month_Actual[5]) { }
+            column(Month6; Month_Actual[6]) { }
+            column(Month7; Month_Actual[7]) { }
+            column(Month8; Month_Actual[8]) { }
+            column(Month9; Month_Actual[9]) { }
+            column(Month10; Month_Actual[10]) { }
+            column(Month11; Month_Actual[11]) { }
+            column(Month12; Month_Actual[12]) { }
+            column(Month1_Sales; Month_Sales[1]) { }
+            column(Month2_Sale; Month_Sales[2]) { }
+            column(Month3_Sale; Month_Sales[3]) { }
+            column(Month4_Sale; Month_Sales[4]) { }
+            column(Month5_Sale; Month_Sales[5]) { }
+            column(Month6_Sale; Month_Sales[6]) { }
+            column(Month7_Sale; Month_Sales[7]) { }
+            column(Month8_Sale; Month_Sales[8]) { }
+            column(Month9_Sale; Month_Sales[9]) { }
+            column(Month10_Sale; Month_Sales[10]) { }
+            column(Month11_Sale; Month_Sales[11]) { }
+            column(Month12_Sale; Month_Sales[12]) { }
 
             trigger OnAfterGetRecord()
             var
                 i: Integer;
-                DateFilter: Date;
-                LCustomer: Record Customer;
             begin
                 FunctionCenter."BWK CompanyInformation"(ComInfo_Text, false);
+                if not Cust.Get("Source No.") then
+                    Cust.Init();
 
-                Clear(FilterCustomer);
-                Clear(SalesInvoiceLine);
-                Clear(CustLedgerEntry);
-                Line := 0;
-                FilterCustomer.Open();
-                WHILE FilterCustomer.READ DO BEGIN
-                    LCustomer.Reset();
-                    LCustomer.Get(FilterCustomer.Sell_to_Customer_No_);
-                    for i := MonthStart to MonthEnd do begin
-                        DateFilter := DMY2Date(1, i, YearFilter);
-                        Clear(SalesInvoiceLine);
-                        SalesInvoiceLine.SetFilter(CustomerNo_Filter, '%1', FilterCustomer.Sell_to_Customer_No_);
-                        SalesInvoiceLine.SetFilter(Posting_Date_Filter, '%1..%2', DateFilter, CalcDate('CM', DateFilter));
-                        SalesInvoiceLine.Open();
-                        WHILE SalesInvoiceLine.READ DO BEGIN
-                            CustomerNo := SalesInvoiceLine.Sell_to_Customer_No_;
-                            SalesAmount := SalesInvoiceLine.Amount;
+                Clear(Month_Actual);
+                Clear(Month_Sales);
+                for i := 1 to 12 do begin
+                    StartDate := DMY2Date(1, i, YearFilter);
+                    EndDate := CalcDate('1M-1D', StartDate);
+                    ValueEnt.Reset();
+                    ValueEnt.SetRange("Source Type", ValueEnt."Source Type"::Customer);
+                    ValueEnt.SetRange("Source No.", Value_Entry."Source No.");
+                    ValueEnt.SetRange("Posting Date", StartDate, EndDate);
+                    ValueEnt.SetRange("Item Ledger Entry Type", ValueEnt."Item Ledger Entry Type"::Sale);
+                    ValueEnt.SetRange("Expected Cost", false);
+                    if ValueEnt.FindFirst() then begin
+                        ValueEnt.CalcSums("Sales Amount (Actual)", "Cost Amount (Actual)");
+                        Month := Date2DMY(ValueEnt."Posting Date", 2);
+                        case Month of
+                            1:
+                                begin
+                                    Month_Actual[1] := ValueEnt."Sales Amount (Actual)" + ValueEnt."Cost Amount (Actual)";
+                                    Month_Sales[1] := ValueEnt."Sales Amount (Actual)";
+                                end;
+                            2:
+                                begin
+                                    Month_Actual[2] := ValueEnt."Sales Amount (Actual)" + ValueEnt."Cost Amount (Actual)";
+                                    Month_Sales[2] := ValueEnt."Sales Amount (Actual)";
+                                end;
+                            3:
+                                begin
+                                    Month_Actual[3] := ValueEnt."Sales Amount (Actual)" + ValueEnt."Cost Amount (Actual)";
+                                    Month_Sales[3] := ValueEnt."Sales Amount (Actual)";
+                                end;
+                            4:
+                                begin
+                                    Month_Actual[4] := ValueEnt."Sales Amount (Actual)" + ValueEnt."Cost Amount (Actual)";
+                                    Month_Sales[4] := ValueEnt."Sales Amount (Actual)";
 
-                            Clear(CustLedgerEntry);
-                            CustLedgerEntry.SetFilter(Customer_No_Filter, '%1', FilterCustomer.Sell_to_Customer_No_);
-                            CustLedgerEntry.SetFilter(Posting_Date_Filter, '%1..%2', DateFilter, CalcDate('CM', DateFilter));
-                            CustLedgerEntry.Open();
-                            WHILE CustLedgerEntry.READ DO BEGIN
-                                ActualAmount := CustLedgerEntry.Original_Amount;
-                            end;
-                            Month := i;
-                            case
-                                Month of
-                                1:
-                                    begin
-                                        MonthName := 'JAN';
-                                    end;
-                                2:
-                                    begin
-                                        MonthName := 'Feb';
+                                end;
+                            5:
+                                begin
+                                    Month_Actual[5] := ValueEnt."Sales Amount (Actual)" + ValueEnt."Cost Amount (Actual)";
+                                    Month_Sales[5] := ValueEnt."Sales Amount (Actual)";
 
-                                    end;
-                                3:
-                                    begin
-                                        MonthName := 'Mar';
-
-                                    end;
-                                4:
-                                    begin
-                                        MonthName := 'Apr';
-
-                                    end;
-                                5:
-                                    begin
-                                        MonthName := 'May';
-
-                                    end;
-                                6:
-                                    begin
-                                        MonthName := 'Jun';
-
-                                    end;
-                                7:
-                                    begin
-                                        MonthName := 'Jul';
-
-                                    end;
-                                8:
-                                    begin
-                                        MonthName := 'Aug';
-
-                                    end;
-                                9:
-                                    begin
-                                        MonthName := 'Sep';
-
-                                    end;
-                                10:
-                                    begin
-                                        MonthName := 'Oct';
-
-                                    end;
-                                11:
-                                    begin
-                                        MonthName := 'Nov';
-
-                                    end;
-                                12:
-                                    begin
-                                        MonthName := 'Dec';
-
-                                    end;
-                            end;
-
-                            Line += 1;
-                            SalesInvoiceLineReport.Init();
-                            SalesInvoiceLineReport."Document No." := CustomerNo;
-                            SalesInvoiceLineReport."Line No." := Month;
-                            SalesInvoiceLineReport.Type := SalesInvoiceLineReport.Type::" ";
-                            SalesInvoiceLineReport.Description := LCustomer.Name;
-                            SalesInvoiceLineReport."Description 2" := MonthName;
-                            SalesInvoiceLineReport."Line Amount" := SalesAmount;
-                            SalesInvoiceLineReport.Amount := ActualAmount;
-                            SalesInvoiceLineReport.Insert(true);
+                                end;
+                            6:
+                                begin
+                                    Month_Actual[6] := ValueEnt."Sales Amount (Actual)" + ValueEnt."Cost Amount (Actual)";
+                                    Month_Sales[6] := ValueEnt."Sales Amount (Actual)";
+                                end;
+                            7:
+                                begin
+                                    Month_Actual[7] := ValueEnt."Sales Amount (Actual)" + ValueEnt."Cost Amount (Actual)";
+                                    Month_Sales[7] := ValueEnt."Sales Amount (Actual)";
+                                end;
+                            8:
+                                begin
+                                    Month_Actual[8] := ValueEnt."Sales Amount (Actual)" + ValueEnt."Cost Amount (Actual)";
+                                    Month_Sales[8] := ValueEnt."Sales Amount (Actual)";
+                                end;
+                            9:
+                                begin
+                                    Month_Actual[9] := ValueEnt."Sales Amount (Actual)" + ValueEnt."Cost Amount (Actual)";
+                                    Month_Sales[8] := ValueEnt."Sales Amount (Actual)";
+                                end;
+                            10:
+                                begin
+                                    Month_Actual[10] := ValueEnt."Sales Amount (Actual)" + ValueEnt."Cost Amount (Actual)";
+                                    Month_Sales[10] := ValueEnt."Sales Amount (Actual)";
+                                end;
+                            11:
+                                begin
+                                    Month_Actual[11] := ValueEnt."Sales Amount (Actual)" + ValueEnt."Cost Amount (Actual)";
+                                    Month_Sales[11] := ValueEnt."Sales Amount (Actual)";
+                                end;
+                            12:
+                                begin
+                                    Month_Actual[12] := ValueEnt."Sales Amount (Actual)" + ValueEnt."Cost Amount (Actual)";
+                                    Month_Sales[12] := ValueEnt."Sales Amount (Actual)";
+                                end;
                         end;
                     end;
-                END;
+                end;
             end;
+
+
         }
-
-
     }
 
     requestpage
@@ -156,37 +153,25 @@ report 62010 "NXT Cust-Sales & Profit Report"
                     ApplicationArea = All;
                     Caption = 'Year Filter';
                 }
-                field(MonthStart; MonthStart)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Month Start';
-                }
-                field(MonthEnd; MonthEnd)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Month End';
-                }
             }
         }
 
         trigger OnOpenPage()
         begin
             YearFilter := Date2DMY(Today, 3);
-            MonthStart := 1;
-            MonthEnd := 12;
         end;
     }
 
     trigger OnPreReport()
     var
-        myInt: Integer;
+        i: Integer;
+        DateFilter: Date;
+        Litem: Record Item;
     begin
-        ShowReportFilter := Format(MonthStart) + '/' + Format(YearFilter) + '...' + Format(MonthEnd) + '/' + Format(YearFilter);
+        ShowReportFilter := Format(YearFilter);
 
         _USERID := UserId;
         _USERID := FunctionCenterII."BWK GetName"(_USERID);
-        SalesInvoiceLineReport.DeleteAll(true);
-
     end;
 
     var
@@ -195,16 +180,24 @@ report 62010 "NXT Cust-Sales & Profit Report"
         ComInfo_Text: Array[10] of Text[250];
         _USERID: Text[50];
         ShowReportFilter: Text[200];
-        CustomerNo: Code[20];
+        ItemNo: Code[20];
         Month: Integer;
         MonthName: Text;
         SalesAmount: Decimal;
         ActualAmount: Decimal;
-        FilterCustomer: Query "NXT Customer Sales Report";
-        SalesInvoiceLine: Query "NXT Customer Sales Report";
-        CustLedgerEntry: Query "NXT Cust Ledger Entry";
+        FilterItem: Query "NXT Item Sales Report";
+        SalesInvoiceLine: Query "NXT Item Sales Report";
+        ItemLedgerEntry: Query "NXT Item Ledger Entry";
         YearFilter, MonthStart, MonthEnd : Integer;
         Line: Integer;
+        ValueEnt: Record "Value Entry";
+        Items: Record Item;
+        StartDate, EndDate : Date;
+        EntryNo: Integer;
+        Month_Sales: array[12] of Decimal;
+        Month_Actual: array[12] of Decimal;
+        Cust: Record Customer;
+
 
 }
 //Customize BW.WW LEK Wannarat 21-10-2024 ASB2410-0297

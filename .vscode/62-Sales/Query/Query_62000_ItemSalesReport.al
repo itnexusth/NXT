@@ -4,18 +4,16 @@ query 62000 "NXT Item Sales Report"
 
     elements
     {
-        dataitem(Sales_Invoice_Line; "Sales Invoice Line")
+        dataitem(Value_Entry; "Value Entry")
         {
-            DataItemTableFilter = Type = filter(item);
-            column(No_; "No.") { }
-            column(Line_Amount; "Line Amount") { Method = Sum; }
+            DataItemTableFilter = "Item Ledger Entry Type" = filter('Sale'), "Expected Cost" = filter(false);
+            column(Item_No_; "Item No.") { }
+            column(Sales_Amount__Actual_; "Sales Amount (Actual)") { Method = Sum; }
+            column(Cost_Amount__Actual_; "Cost Amount (Actual)") { Method = Sum; }
             filter(Posting_Date_Filter; "Posting Date") { }
-            filter(ItemNo_Filter; "No.") { }
+            filter(ItemNo_Filter; "Item No.") { }
         }
     }
-
-    var
-        myInt: Integer;
 
     trigger OnBeforeOpen()
     begin
