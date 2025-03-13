@@ -19,7 +19,7 @@ report 61001 "NXT PurchaseOrder Eng"
                 column(Shortcut_Dimension_1_Code; "Shortcut Dimension 1 Code") { }
                 column(companyInfor_Picture; companyInfor.Picture) { }
                 column(PostingDate; format("Posting Date", 0, '<Day,2>/<Month,2>/<Year4>')) { }
-                column(OrderDate; format("Order Date", 0, '<Day,2>/<Month,2>/<Year4>')) { }
+                column(OrderDate; format("Document Date", 0, '<Day,2>/<Month,2>/<Year4>')) { }
                 column(DocumentNo; "No.") { }
                 column(ExchangeRate; ExchangeRate) { }
                 column(ComText_1; ComText[1]) { }

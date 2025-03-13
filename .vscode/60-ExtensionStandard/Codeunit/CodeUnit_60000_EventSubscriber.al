@@ -151,4 +151,21 @@ codeunit 60001 "NXT EventSubscriber"
         end;
     end;
     //Customize BW.WW LEK Wannarat 19-12-2024 
+
+    // Customize Mongkol.T for Hide dialog ---------------------
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post", 'OnBeforeCode', '', false, false)]
+    local procedure OnBeforeCode(var ItemJournalLine: Record "Item Journal Line"; var HideDialog: Boolean; var SuppressCommit: Boolean; var IsHandled: Boolean)
+    begin
+        if (ItemJournalLine."Journal Template Name" = 'REVALUATIO') and (ItemJournalLine."Journal Batch Name" = 'AUTO') then
+            HideDialog := true;
+    end;
+
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Batch", 'OnBeforeOpenProgressDialog', '', false, false)]
+    local procedure OnBeforeOpenProgressDialog(var ItemJnlLine: Record "Item Journal Line"; var Window: Dialog; var WindowIsOpen: Boolean; var IsHandled: Boolean)
+    begin
+        if (ItemJnlLine."Journal Template Name" = 'REVALUATIO') and (ItemJnlLine."Journal Batch Name" = 'AUTO') then
+            IsHandled := true;
+    end;
+    // Customize Mongkol.T for Hide dialog ---------------------
 }

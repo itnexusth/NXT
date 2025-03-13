@@ -19,6 +19,13 @@ pageextension 60028 "NXT Item Ledger Entries" extends "Item Ledger Entries"
                 ApplicationArea = All;
             }
         }
+        addafter("Cost Amount (Actual) (ACY)")
+        {
+            field("BWK Gen. Bus. Posting Group"; Rec."BWK Gen. Bus. Posting Group")
+            {
+                ApplicationArea = All;
+            }
+        }
     }
 
     actions
