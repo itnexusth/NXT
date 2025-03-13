@@ -62,6 +62,18 @@ pageextension 60012 "NXT Purchase Order" extends "Purchase Order"
             }
             //Customize BW.WW LEK Wannarat ASB2412-0021 07-01-2025
         }
+
+        //Customize By Mongkol.T WCB2503-0160
+        modify("BWK Purchase Order")
+        {
+            Visible = false;
+        }
+        modify("BWK Purchase Order Eng")
+        {
+            Visible = false;
+        }
+        //Customize By Mongkol.T WCB2503-0160
+
     }
 
     var
