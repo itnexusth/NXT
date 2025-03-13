@@ -6,7 +6,7 @@ page 65003 "NXT - HH Assembly Order List"
     SourceTable = "BWK HH Transaction Header";
     Caption = 'Hanheld - Assembly Order (Bigwork)';
     SourceTableView = where("BWK Document Type" = filter("Assembly Order"));
-    DeleteAllowed = false;
+    DeleteAllowed = true;
     InsertAllowed = false;
     CardPageId = "NXT - HH Assembly Order Card";
 
