@@ -284,8 +284,23 @@ page 62000 "NXT Sales Order Shipment"
     }
 
     trigger OnAfterGetRecord()
+    var
+        LCustomer: Record Customer;
     begin
         Rec.ShowShortcutDimCode(ShortcutDimCode);
+
+        //Customize Mongkol.T for ASB2503-0162 ----------------------------
+        if Rec."NXT Sell-to Customer Name" = '' then begin
+            if not LCustomer.Get(Rec."Sell-to Customer No.") then
+                LCustomer.Init();
+            Rec."NXT Sell-to Customer Name" := LCustomer.Name;
+        end;
+        Rec.Validate("Qty. to Ship", 0);
+        Rec.Validate("NXT Update Qty to Ship", false);
+        Rec.Validate("NXT User Update Qty. to Ship", '');
+        Rec.Modify();
+        //Customize Mongkol.T for ASB2503-0162 ----------------------------
+
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
@@ -303,50 +318,35 @@ page 62000 "NXT Sales Order Shipment"
         DetachLinesVisible := Rec.GetFilter("Attached to Line No.") <> '';
 
         //Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0020
-        //Customize BW.WW LEK Wannarat 07-01-2025
-        SalesLines.Copy(Rec);
-        SalesLines.Reset();
-        SalesLines.SetFilter("Document Type", '%1', SalesLines."Document Type"::Order);
-        SalesLines.SetFilter("Outstanding Quantity", '<>%1', 0);
-        SalesLines.SetFilter("Completely Shipped", '%1', false);
-        SalesLines.SetFilter("NXT Update Qty to Ship", '%1', false);
-        if SalesLines.FindFirst() then begin
-            LCustomer.Reset();
-            LCustomer.SetFilter("No.", '%1', Rec."Sell-to Customer No.");
-            if LCustomer.FindFirst() then begin
-                SalesLines."NXT Sell-to Customer Name" := LCustomer.Name;
-            end;
-            SalesLines.ModifyAll("Qty. to Ship", 0);
-            SalesLines.ModifyAll("NXT Update Qty to Ship", false);
-            SalesLines.ModifyAll("NXT User Update Qty. to Ship", '');
-        end;
+        // SalesLines.Copy(Rec);
+        // SalesLines.Reset();
+        // SalesLines.SetRange("Document Type", SalesLines."Document Type"::Order);
+        // SalesLines.SetFilter("Outstanding Quantity", '<>%1', 0);
+        // SalesLines.SetRange("Completely Shipped", false);
+        // if SalesLines.FindFirst() then begin
+        //     repeat
+        //         if SalesLines."NXT Sell-to Customer Name" = '' then begin
+        //             if not LCustomer.Get(Rec."Sell-to Customer No.") then
+        //                 LCustomer.Init();
+        //             SalesLines."NXT Sell-to Customer Name" := LCustomer.Name;
+        //         end;
+        //         SalesLines.Validate("Qty. to Ship", 0);
+        //         SalesLines.Validate("NXT Update Qty to Ship", false);
+        //         SalesLines.Validate("NXT User Update Qty. to Ship", '');
+        //     // SalesLines.Modify();
 
-        SalesLines.Copy(Rec);
-        SalesLines.Reset();
-        SalesLines.SetFilter("Document Type", '%1', SalesLines."Document Type"::Order);
-        SalesLines.SetFilter("Outstanding Quantity", '<>%1', 0);
-        SalesLines.SetFilter("Completely Shipped", '%1', false);
-        SalesLines.SetFilter("NXT Sell-to Customer Name", '%1', '');
-        if SalesLines.FindFirst() then begin
-            repeat
-                LCustomer.Reset();
-                LCustomer.SetFilter("No.", '%1', SalesLines."Sell-to Customer No.");
-                if LCustomer.FindFirst() then begin
-                    SalesLines."NXT Sell-to Customer Name" := LCustomer.Name;
-                    SalesLines.Modify;
-                end;
-            until SalesLines.Next = 0;
-        end;
+        //     until SalesLines.Next = 0;
+        // end;
         //Customize BW.WW LEK Wannarat 07-01-2025
 
         //Customize BW.WW LEK Wannarat 02-12-2024 ASB2412-0020
 
         //Customize By Mongkol.T WCB2502-0038 -------------------------------------
-        Rec.SetFilter("Completely Shipped", '%1', false);
+        Rec.SetRange("Completely Shipped", false);
         Rec.SetFilter("Outstanding Quantity", '<>%1', 0);
-        Rec.SetFilter("Document Type", '%1', Rec."Document Type"::Order);
-        Rec.SetFilter("NXT Status", '%1', Rec."NXT Status"::Released);
-        Rec.SetFilter("NXT Update Qty to Ship", '%1', false);
+        Rec.SetRange("Document Type", Rec."Document Type"::Order);
+        Rec.SetRange("NXT Status", Rec."NXT Status"::Released);
+        Rec.SetRange("NXT Update Qty to Ship", false);
         //Customize By Mongkol.T WCB2502-0038 -------------------------------------
     end;
 
