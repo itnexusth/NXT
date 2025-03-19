@@ -4,13 +4,14 @@ query 62001 "NXT Customer Sales Report"
 
     elements
     {
-        dataitem(Sales_Invoice_Header; "Sales Invoice Header")
+        dataitem(Value_Entry; "Value Entry")
         {
-            DataItemTableFilter = "Sell-to Customer No." = filter(<> '');
-            column(Sell_to_Customer_No_; "Sell-to Customer No.") { }
-            column(Amount; Amount) { Method = Sum; }
+            DataItemTableFilter = "Item Ledger Entry Type" = filter('Sale'), "Expected Cost" = filter(false), "Source Type" = filter('Customer');
+            column(Source_No_; "Source No.") { }
+            column(Sales_Amount__Actual_; "Sales Amount (Actual)") { Method = Sum; }
+            column(Cost_Amount__Actual_; "Cost Amount (Actual)") { Method = Sum; }
             filter(Posting_Date_Filter; "Posting Date") { }
-            filter(CustomerNo_Filter; "Sell-to Customer No.") { }
+            filter(SourceNo_Filter; "Source No.") { }
         }
     }
 
