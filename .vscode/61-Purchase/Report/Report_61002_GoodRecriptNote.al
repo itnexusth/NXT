@@ -147,7 +147,7 @@ report 61002 "NXT Good Receipt Note"
                 FunctionCenterII."BWK PurchasePostedVendorInformation"(0, "No.", VendText, 0);
                 FunctionCenter."BWK ConvExchRate"("Currency Code", "Currency Factor", ExchangeRate);
                 FunctionCenterII."BWK GetPurchaseComment"(PurchaseType::Receipt, "No.", 0, CommentText);
-                NewDate := "Purch. Rcpt. Header"."Posting Date";
+                NewDate := DT2Date("BWK Create DateTime");
                 SplitDate[1] := Format(NewDate, 0, '<Day,2>');
                 SplitDate[2] := Format(NewDate, 0, '<Month,2>');
                 SplitDate[3] := Format(NewDate, 0, '<Year4>');

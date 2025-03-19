@@ -10,13 +10,6 @@ pageextension 60015 "NXT Sales Billing List" extends "BWK Sales Billing List"
                 ApplicationArea = All;
             }
         }
-        addafter("BWK Bill/Pay-to Post Code")//PT -- 17032025 -- WCB2503-0220
-        {
-            field("BWK Remark"; Rec."BWK Remark")
-            {
-                ApplicationArea = All;
-            }
-        }
     }
 
     actions

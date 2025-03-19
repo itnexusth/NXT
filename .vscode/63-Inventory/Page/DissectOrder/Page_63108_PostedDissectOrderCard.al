@@ -143,15 +143,19 @@ page 63108 "NXT Posted Dissect Order Card"
                     ApplicationArea = All;
                     Importance = Promoted;
                 }
-                field("Sum Posted Cons. Amt."; Rec."Sum Posted Cons. Amt.")
-                {
-                    ApplicationArea = All;
-                    Importance = Promoted;
-                }
+                //    field("Sum Posted Cons. Amt."; Rec."Sum Posted Cons. Amt.")
+                //     {
+                //         ApplicationArea = All;
+                //         Importance = Promoted;
+                //     } 
                 field("Sum Posted Diff. Amt."; Rec."Sum Posted Diff. Amt.")
                 {
                     ApplicationArea = All;
                     Importance = Promoted;
+                }
+                field("NXT Sum Cost Amount Act"; Rec."NXT Sum Cost Amount Act")
+                {
+                    ApplicationArea = All;
                 }
                 field("Sum Posted Output Qty."; Rec."Sum Posted Output Qty.")
                 {
@@ -195,7 +199,6 @@ page 63108 "NXT Posted Dissect Order Card"
             {
                 Caption = 'F&unctions';
                 Image = "Action";
-
             }
         }
         area(Reporting)
@@ -222,8 +225,4 @@ page 63108 "NXT Posted Dissect Order Card"
             //Customize BW.WW LEK Wannarat 21-10-2024 
         }
     }
-
-
-    var
-    // gRecInventorySetup: Record "Inventory Setup";
 }

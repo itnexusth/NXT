@@ -6,7 +6,7 @@ page 65000 "NXT - HH Dissect Order List"
     SourceTable = "BWK HH Transaction Header";
     Caption = 'Hanheld - Dissect Order (Bigwork)';
     SourceTableView = where("BWK Document Type" = filter("Dissect Order"));
-    DeleteAllowed = false;
+    DeleteAllowed = true;
     InsertAllowed = false;
     CardPageId = "NXT - HH Dissect Order Card";
 

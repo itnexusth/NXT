@@ -338,6 +338,21 @@ table 63100 "NXT Dissect Order Header"
             FieldClass = FlowField;
         }
 
+        //Customize By Mongkol.T for fASB2503-0074
+        field(63102; "NXT Sum Cost Amount Act"; Decimal)
+        {
+            Caption = 'Sum Cost Amount Act';
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+            DataClassification = ToBeClassified;
+        }
+        field(63101; "NXT Count Revaluation"; Integer)
+        {
+            DataClassification = ToBeClassified;
+            Editable = false;
+        }
+        //Customize By Mongkol.T for ASB2503-0074
+
     }
 
     keys
