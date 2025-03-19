@@ -32,6 +32,7 @@ report 63012 "NXT PD Management-Dissect"
                 column(Unit_Cost_QutputLine; GDecUnitCost_Out) { }
                 column(Amount_QutputLine; "Cost Amount (Actual)") { }
                 column(Spec; Spec) { }
+                column(Quantity_Pack; Quantity_Pack) { }
 
                 dataitem(LineConsumption; "Item Ledger Entry")
                 {
@@ -74,6 +75,7 @@ report 63012 "NXT PD Management-Dissect"
                 trigger OnAfterGetRecord()
                 var
                     LItem: Record Item;
+                    lrecItemUoM: Record "Item Unit of Measure";
                 begin
                     LineOutPut.CalcFields("Cost Amount (Actual)");
 
@@ -95,10 +97,12 @@ report 63012 "NXT PD Management-Dissect"
                         CostforTongueBodyperUnit := GDecUnitCost_Out;//15
                     end;
 
+                    Clear(Quantity_Pack);
                     Litem.Reset();
                     Litem.SetFilter("No.", '%1', LineOutPut."Item No.");
                     if Litem.FindFirst() then begin
                         Spec := Litem."NXT Spec";
+                        Quantity_Pack := "Convert UoM Kg to PK"(Abs(LineOutPut.Quantity), 'KG', 'PK', LineOutPut."Item No.");
                     end;
                 end;
             }
@@ -152,5 +156,34 @@ report 63012 "NXT PD Management-Dissect"
         CostAfterProcessing: Decimal;
         CostXProductWeight: Decimal;
         YieldItem: Decimal;
+        Quantity_Pack: Decimal;
+
+    //Customize Mongkol.T ASB2503-0161 ---------------------------
+    procedure "Convert UoM Kg to PK"(Quantity: Decimal; FromUoM: Code[10]; ToUoM: Code[10]; ItemNo: Code[20]): Decimal
+    var
+        ItemUoMFrom: Record "Item Unit of Measure";
+        ItemUoMTo: Record "Item Unit of Measure";
+        FactorFrom: Decimal;
+        FactorTo: Decimal;
+    begin
+        if not ItemUoMFrom.Get(ItemNo, FromUoM) then
+            exit(0);
+
+        if not ItemUoMTo.Get(ItemNo, ToUoM) then
+            exit(0);
+
+        FactorFrom := ItemUoMFrom."Qty. per Unit of Measure";
+        FactorTo := ItemUoMTo."Qty. per Unit of Measure";
+
+        if FactorFrom = 0 then
+            exit(0);
+
+        if FactorTo = 0 then
+            exit(0);
+
+        exit(Quantity * (FactorFrom / FactorTo));
+    end;
+    //Customize Mongkol.T ASB2503-0161 ---------------------------
+
 }
 //Customize BW.WW LEK Wannarat 21-10-2024 
