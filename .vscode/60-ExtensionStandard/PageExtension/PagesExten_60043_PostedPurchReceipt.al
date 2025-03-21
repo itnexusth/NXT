@@ -16,7 +16,7 @@ pageextension 60043 "NXT Posted Purchase Receipt" extends "Posted Purchase Recei
                 Caption = 'Purchase Receipt - NXT';
                 Image = Report;
                 Promoted = true;
-                PromotedCategory = Category5;
+                PromotedCategory = Category10;
                 ApplicationArea = All;
                 trigger OnAction()
                 var
