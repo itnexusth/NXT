@@ -42,6 +42,7 @@ report 62010 "NXT Cust-Sales & Profit Report"
                 Clear(SalesInvoiceLine);
                 Clear(CustLedgerEntry);
                 Line := 0;
+                FilterCustomer.SetFilter(SourceNo_Filter, CustomerFilter);
                 FilterCustomer.Open();
                 WHILE FilterCustomer.READ DO BEGIN
                     LCustomer.Reset();
@@ -163,6 +164,12 @@ report 62010 "NXT Cust-Sales & Profit Report"
                     ApplicationArea = All;
                     Caption = 'Month End';
                 }
+                field(CustomerFilter; CustomerFilter)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Customer Filter';
+                    TableRelation = Customer."No.";
+                }
             }
         }
 
@@ -202,6 +209,7 @@ report 62010 "NXT Cust-Sales & Profit Report"
         CustLedgerEntry: Query "NXT Cust Ledger Entry";
         YearFilter, MonthStart, MonthEnd : Integer;
         Line: Integer;
+        CustomerFilter: Text;
 
 }
 //Customize BW.WW LEK Wannarat 21-10-2024 ASB2410-0297
