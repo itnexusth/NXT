@@ -43,6 +43,7 @@ report 62009 "NXT Item-Sales & Profit Report"
                 Clear(SalesInvoiceLine);
                 Clear(ItemLedgerEntry);
                 Line := 0;
+                FilterItem.SetFilter(ItemNo_Filter, ItemFilter);
                 FilterItem.Open();
                 WHILE FilterItem.READ DO BEGIN
                     Litem.Reset();
@@ -163,6 +164,12 @@ report 62009 "NXT Item-Sales & Profit Report"
                     ApplicationArea = All;
                     Caption = 'Month End';
                 }
+                field(ItemFilter; ItemFilter)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Item No.';
+                    TableRelation = Item."No.";
+                }
             }
         }
 
@@ -201,6 +208,7 @@ report 62009 "NXT Item-Sales & Profit Report"
         ItemLedgerEntry: Query "NXT Item Ledger Entry";
         YearFilter, MonthStart, MonthEnd : Integer;
         Line: Integer;
+        ItemFilter: Text;
 
 }
 //Customize BW.WW LEK Wannarat 21-10-2024 ASB2410-0297

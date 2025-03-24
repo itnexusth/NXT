@@ -9,7 +9,7 @@
       <am:Name>MSRB</am:Name>
       <am:Version>15.0.20283.0</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2025-03-21T08:08:16.4558859Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2025-03-24T03:26:49.0274783Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -984,7 +984,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=(ReportItems!TotalSales.value / ReportItems!TotalAll.value) *100</Value>
+                                  <Value>=Code.CalTotal(ReportItems!TotalAll.value,ReportItems!TotalSales.value)</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1473,6 +1473,16 @@ Public Function BlankNegAndZero(ByVal Value As Decimal)
         Return ""
     end if
     Return Value
+End Function
+
+Public Function CalTotal(ByVal Value1 As Decimal, ByVal Value2 As Decimal)As Double
+    Dim Total As Decimal
+    Dim Factor As Double = Math.Pow(10, 2)
+    if Value2 = 0 then
+        Return 0
+    end if
+    Total = (Value1/Value2)*100
+    Return Math.Truncate(Total * Factor)/Factor
 End Function
 </Code>
   <Language>=User!Language</Language>
