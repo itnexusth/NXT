@@ -7,7 +7,6 @@ pageextension 60031 "NXT Posted Assembly Order Sub." extends "Posted Assembly Or
         {
             field("NXT Material Weight(Kg)"; Rec."NXT Material Weight(Kg)")
             {
-                Visible = ShowSoupMode;
                 ApplicationArea = All;
                 ShowMandatory = Rec."NXT Production Type" = Rec."NXT Production Type"::"Sauce and Soup";
                 Editable = false;
@@ -15,7 +14,6 @@ pageextension 60031 "NXT Posted Assembly Order Sub." extends "Posted Assembly Or
             }
             field("NXT Material Cost"; Rec."NXT Material Cost")
             {
-                Visible = ShowSoupMode;
                 ApplicationArea = All;
                 ShowMandatory = Rec."NXT Production Type" = Rec."NXT Production Type"::"Sauce and Soup";
                 Editable = false;
