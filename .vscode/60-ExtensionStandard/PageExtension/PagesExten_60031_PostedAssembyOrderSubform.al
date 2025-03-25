@@ -7,7 +7,6 @@ pageextension 60031 "NXT Posted Assembly Order Sub." extends "Posted Assembly Or
         {
             field("NXT Material Weight(Kg)"; Rec."NXT Material Weight(Kg)")
             {
-                // Visible = ShowSoupMode;
                 ApplicationArea = All;
                 ShowMandatory = Rec."NXT Production Type" = Rec."NXT Production Type"::"Sauce and Soup";
                 Editable = false;
@@ -15,21 +14,18 @@ pageextension 60031 "NXT Posted Assembly Order Sub." extends "Posted Assembly Or
             }
             field("NXT Material Cost"; Rec."NXT Material Cost")
             {
-                // Visible = ShowSoupMode;
                 ApplicationArea = All;
                 ShowMandatory = Rec."NXT Production Type" = Rec."NXT Production Type"::"Sauce and Soup";
                 Editable = false;
                 Style = Unfavorable;
             }
-
-
         }
         addafter("Cost Amount")
         {
             // Customize BW.WW LEK Wannarat 18-12-2024 ASB2411-0512
             field("NXT Tumb. Triming Wt."; Rec."NXT Tumb. Triming Wt.")
             {
-                // Visible = ShowTumbling;
+                Visible = ShowTumbling;
                 ApplicationArea = All;
                 ShowMandatory = Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling;
                 Editable = false;
@@ -37,7 +33,7 @@ pageextension 60031 "NXT Posted Assembly Order Sub." extends "Posted Assembly Or
             }
             field("NXT Tumb. Triming Yield(%)"; Rec."NXT Tumb. Triming Yield(%)")
             {
-                // Visible = ShowTumbling;
+                Visible = ShowTumbling;
                 ApplicationArea = All;
                 ShowMandatory = Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling;
                 Editable = false;
@@ -45,7 +41,7 @@ pageextension 60031 "NXT Posted Assembly Order Sub." extends "Posted Assembly Or
             }
             field("NXT Tumb. Tumbling Wt."; Rec."NXT Tumb. Tumbling Wt.")
             {
-                // Visible = ShowTumbling;
+                Visible = ShowTumbling;
                 ApplicationArea = All;
                 ShowMandatory = Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling;
                 Editable = false;
@@ -53,7 +49,7 @@ pageextension 60031 "NXT Posted Assembly Order Sub." extends "Posted Assembly Or
             }
             field("NXT Tumb. Tumbling Yield(%)"; Rec."NXT Tumb. Tumbling Yield(%)")
             {
-                // Visible = ShowTumbling;
+                Visible = ShowTumbling;
                 ApplicationArea = All;
                 ShowMandatory = Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling;
                 Editable = false;
@@ -61,7 +57,7 @@ pageextension 60031 "NXT Posted Assembly Order Sub." extends "Posted Assembly Or
             }
             field("NXT Tumb. Cutting Wt."; Rec."NXT Tumb. Cutting Wt.")
             {
-                // Visible = ShowTumbling;
+                Visible = ShowTumbling;
                 ApplicationArea = All;
                 ShowMandatory = Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling;
                 Editable = false;
@@ -69,17 +65,15 @@ pageextension 60031 "NXT Posted Assembly Order Sub." extends "Posted Assembly Or
             }
             field("NXT Tumb. Cutting Yield(%)"; Rec."NXT Tumb. Cutting Yield(%)")
             {
-                // Visible = ShowTumbling;
+                Visible = ShowTumbling;
                 ApplicationArea = All;
                 ShowMandatory = Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling;
                 Editable = false;
                 StyleExpr = StytesTumbling;
             }
-            //Customize BW.WW LEK Wannarat 18-12-2024 ASB2411-0512
-            //Customize BW.WW LEK Wannarat 18-12-2024 ASB2412-0001  
             field("NXT Pork Weight After Cut/Trim"; Rec."NXT Pork Weight After Cut/Trim")
             {
-                // Visible = ShowPork;
+                Visible = ShowPork;
                 ApplicationArea = all;
                 ShowMandatory = Rec."NXT Production Type" = Rec."NXT Production Type"::"Pork Cha-Shu";
                 Editable = false;
@@ -87,7 +81,7 @@ pageextension 60031 "NXT Posted Assembly Order Sub." extends "Posted Assembly Or
             }
             field("NXT Pork Cutting Yield(%)"; Rec."NXT Pork Cutting Yield(%)")
             {
-                // Visible = ShowPork;
+                Visible = ShowPork;
                 ApplicationArea = All;
                 ShowMandatory = Rec."NXT Production Type" = Rec."NXT Production Type"::"Pork Cha-Shu";
                 Editable = false;
@@ -95,7 +89,7 @@ pageextension 60031 "NXT Posted Assembly Order Sub." extends "Posted Assembly Or
             }
             field("NXT Pork Cost/Kg After Cutting"; Rec."NXT Pork Cost/Kg After Cutting")
             {
-                // Visible = ShowPork;
+                Visible = ShowPork;
                 ApplicationArea = All;
                 ShowMandatory = Rec."NXT Production Type" = Rec."NXT Production Type"::"Pork Cha-Shu";
                 Editable = false;
@@ -103,6 +97,7 @@ pageextension 60031 "NXT Posted Assembly Order Sub." extends "Posted Assembly Or
             }
             field("NXT Pork RM Meat"; Rec."NXT Pork RM Meat")
             {
+                Visible = ShowPork;
                 ApplicationArea = All;
                 Editable = false;
             }
@@ -137,13 +132,6 @@ pageextension 60031 "NXT Posted Assembly Order Sub." extends "Posted Assembly Or
     var
         myInt: Integer;
     begin
-        // if Rec."NXT Production Type" = Rec."NXT Production Type"::"Pork Cha-Shu" then
-        //     StytesPork := 'Unfavorable';
-        // if Rec."NXT Production Type" = Rec."NXT Production Type"::Tumbling then
-        //     StytesTumbling := 'Unfavorable';
-        // if ((Rec."NXT Production Type" = Rec."NXT Production Type"::"Sauce and Soup") and (Rec.Type = Rec.Type::Item)) then
-        //     StytesSoup := 'Unfavorable';
-
         Clear(StytesPork);
         Clear(StytesAssembly);
         Clear(StytesTumbling);

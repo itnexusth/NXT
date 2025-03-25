@@ -125,7 +125,7 @@ pageextension 60030 "NXT Posted Assembly Order" extends "Posted Assembly Order"
                         ApplicationArea = all;
                     }
                 }
-                group("After")
+                group("Before")
                 {
                     field("NXT Pork Material Cost Total Amt."; Rec."NXT Pork Material Cost Total Amt.")
                     {
@@ -145,11 +145,37 @@ pageextension 60030 "NXT Posted Assembly Order" extends "Posted Assembly Order"
                         ShowMandatory = true;
                         StyleExpr = StytesPork;
                     }
+                    field("NXT Pork Weight Before Packing(Pack)"; Rec."NXT Pork Weight Before Packing(Pack)")
+                    {
+                        ApplicationArea = All;
+                    }
+
                     field("NXT Pork Yield Before Packing(%)"; Rec."NXT Pork Yield Before Packing(%)")
                     {
                         ApplicationArea = All;
                     }
                     field("NXT Pork Cost Before Packing"; Rec."NXT Pork Cost Before Packing")
+                    {
+                        ApplicationArea = All;
+                    }
+                }
+                group(After)
+                {
+                    field("NXT Pork Finish Goods After Packing(Pack)"; Rec."NXT Pork Finish Goods After Packing(Pack)")
+                    {
+                        ApplicationArea = All;
+                        ShowMandatory = true;
+                        StyleExpr = StytesPork;
+                    }
+                    field("NXT Pork Finish Goods After Packing(Kg)"; Rec."NXT Pork Finish Goods After Packing(Kg)")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("NXT Pork Finish Goods Yield After Packing(%)"; Rec."NXT Pork Finish Goods Yield After Packing(%)")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("NXT Pork Cost After Packing"; Rec."NXT Pork Cost After Packing")
                     {
                         ApplicationArea = All;
                     }
@@ -194,6 +220,7 @@ pageextension 60030 "NXT Posted Assembly Order" extends "Posted Assembly Order"
                         StyleExpr = StytesSoup;
                         ShowMandatory = true;
                     }
+
                     field("NXT Soup Yield After Boiling(%)"; Rec."NXT Soup Yield After Boiling(%)")
                     {
                         ApplicationArea = All;
@@ -211,6 +238,10 @@ pageextension 60030 "NXT Posted Assembly Order" extends "Posted Assembly Order"
                         StyleExpr = StytesSoup;
                         ShowMandatory = true;
                     }
+                    field("NXT Soup Total Weight Before Packing(Pack)"; Rec."NXT Soup Total Weight Before Packing(Pack)")
+                    {
+                        ApplicationArea = all;
+                    }
                     field("NXT Soup Yield Before Packing(%)"; Rec."NXT Soup Yield Before Packing(%)")
                     {
                         ApplicationArea = All;
@@ -226,13 +257,18 @@ pageextension 60030 "NXT Posted Assembly Order" extends "Posted Assembly Order"
                     {
                         ApplicationArea = All;
                         StyleExpr = StytesSoup;
-                        ShowMandatory = true;
+                        // ShowMandatory = true;
+                        Editable = false;
                     }
                     field("NXT Soup Finish Goods After Packing(Pack)"; Rec."NXT Soup Finish Goods After Packing(Pack)")
                     {
                         ApplicationArea = All;
                         StyleExpr = StytesSoup;
                         ShowMandatory = true;
+                    }
+                    field("NXT Soup Finish Goods After Packing(Kg)"; Rec."NXT Soup Finish Goods After Packing(Kg)")
+                    {
+                        ApplicationArea = All;
                     }
                     field("NXT Soup Average Weight par Pack"; Rec."NXT Soup Average Weight par Pack")
                     {
@@ -266,6 +302,46 @@ pageextension 60030 "NXT Posted Assembly Order" extends "Posted Assembly Order"
                         ApplicationArea = all;
                     }
                     field("NXT Tumb. Material Cost(B/kg)"; Rec."NXT Material Cost(B/kg)")
+                    {
+                        ApplicationArea = All;
+                    }
+                }
+                group("Tumb. Before")
+                {
+                    Caption = 'Before';
+                    field("NXT Tumb. Total Weight Before Packing(Kg)"; Rec."NXT Tumb. Total Weight Before Packing(Kg)")
+                    {
+                        ApplicationArea = All;
+                        StyleExpr = StytesTumbling;
+                        ShowMandatory = true;
+                    }
+                    field("NXT Tumb. Total Weight Before Packing(Pack)"; Rec."NXT Tumb. Total Weight Before Packing(Pack)")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("NXT Tumb. Cost Before Packing"; Rec."NXT Tumb. Cost Before Packing")
+                    {
+                        ApplicationArea = All;
+                    }
+                }
+                group("Tumb. After")
+                {
+                    Caption = 'After';
+                    field("NXT Tumb. Finish Goods After Packing(Pack)"; Rec."NXT Tumb. Finish Goods After Packing(Pack)")
+                    {
+                        ApplicationArea = All;
+                        StyleExpr = StytesTumbling;
+                        ShowMandatory = true;
+                    }
+                    field("NXT Tumb. Finish Goods After Packing(Kg)"; Rec."NXT Tumb. Finish Goods After Packing(Kg)")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("NXT Tumb. Finish Goods Yield After Packing(%)"; Rec."NXT Tumb. Finish Goods Yield After Packing(%)")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("NXT Tumb. Cost After Packing"; Rec."NXT Tumb. Cost After Packing")
                     {
                         ApplicationArea = All;
                     }

@@ -1283,7 +1283,6 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                                 // Rec.TestField("NXT Soup Amount Per Pack(Kg)");
                                 Rec.TestField("NXT Soup Finish Goods After Packing(Pack)");
 
-
                                 // Rec.Validate("NXT Total Material Weight(Kg)", 0);
                                 // Rec.Validate("NXT Total Material Cost", 0);
                                 // Rec.Validate("NXT Soup Average Weight par Pack", 0);
@@ -1475,7 +1474,9 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                                     if AssemLineCalRM.FindFirst() then begin
                                         AssemLineCalRM.CalcSums("Unit Cost");
                                         AssemOrderHeader.Validate("NXT Pork Total Packing(B/kg)", AssemLineCalRM."Unit Cost");
-                                    end;
+                                    end
+                                    else
+                                        AssemOrderHeader.Validate("NXT Pork Total Packing(B/kg)", 0);
 
 
                                     AssemOrderHeader.Validate("NXT Pork Material Cost Total Amt.", AssemOrderHeader."NXT Beef Total Material Cost" + AssemOrderHeader."NXT Total Material Cost");
@@ -1599,7 +1600,7 @@ pageextension 60022 "NXT Assembly Order" extends "Assembly Order"
                                         end;
                                     end;
                                     if AssemOrderHeader."NXT Tumb. Total Weight Before Packing(Kg)" <> 0 then
-                                        AssemOrderHeader.Validate("NXT Tumb. Cost Before Packing", (AssemOrderHeader."NXT Total Material Cost" / AssemOrderHeader."NXT Tumb. Total Weight Before Packing(Kg)") * 100);
+                                        AssemOrderHeader.Validate("NXT Tumb. Cost Before Packing", Round(AssemOrderHeader."NXT Total Material Cost" / AssemOrderHeader."NXT Tumb. Total Weight Before Packing(Kg)", 0.01));
                                     if AssemOrderHeader."NXT Tumb. Total Weight Before Packing(Pack)" <> 0 then
                                         AssemOrderHeader.Validate("NXT Tumb. Finish Goods Yield After Packing(%)", (AssemOrderHeader."NXT Tumb. Finish Goods After Packing(Pack)" / AssemOrderHeader."NXT Tumb. Total Weight Before Packing(Pack)") * 100);
                                     if AssemOrderHeader."NXT Tumb. Finish Goods After Packing(Kg)" <> 0 then
