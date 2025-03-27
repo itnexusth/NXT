@@ -94,16 +94,8 @@ xmlport 65000 "NXT Import Assembly Lot"
                         ResevationEnt.Validate("Item No.", AssemblyHeader."Item No.");
                         ResevationEnt.Validate("Lot No.", LotNo);
                         ResevationEnt.Validate("Location Code", AssemblyHeader."Location Code");
-
-                        if AssemblyHeader."Unit of Measure Code" = 'KG' then begin
-                            ResevationEnt.Validate("Quantity (Base)", QRQuantity);
-                            ResevationEnt.Validate("NXT Quantity KG", 0);
-                        end
-                        else begin
-                            ResevationEnt.Validate("Quantity (Base)", "Convert UoM"(1, AssemblyHeader."Unit of Measure Code", Items."Base Unit of Measure", AssemblyHeader."Item No."));
-                            ResevationEnt.Validate("NXT Quantity KG", QRQuantity);
-                        end;
-
+                        ResevationEnt.Validate("Quantity (Base)", "Convert UoM"(1, AssemblyHeader."Unit of Measure Code", Items."Base Unit of Measure", AssemblyHeader."Item No."));
+                        ResevationEnt.Validate("NXT Quantity KG", QRQuantity);
                         ResevationEnt.Validate("Expiration Date", ExpDate);
                         ResevationEnt.Validate(Positive, true);
                         ResevationEnt.Validate("Creation Date", Today);
