@@ -35,6 +35,7 @@ xmlport 65000 "NXT Import Assembly Lot"
                     Posting_Date: Date;
                     ExpDate: Date;
                     QRQuantity, QuantityKG, QuantityG : Decimal;
+                    Items: Record Item;
                 begin
                     if PostingDate = 'pack_date' then
                         exit;
@@ -71,6 +72,9 @@ xmlport 65000 "NXT Import Assembly Lot"
                         Evaluate(QuantityG, CopyStr(Quantity, 3, 3));
                         QRQuantity := Round(QuantityKG + (QuantityG / 1000), 0.00001, '=');
 
+                        if not Items.Get(AssemblyHeader."Item No.") then
+                            Items.Init();
+
                         ResevationEnt.Reset();
                         ResevationEnt.SetRange("Source ID", AssemblyHeader."No.");
                         ResevationEnt.SetRange("Item No.", AssemblyHeader."Item No.");
@@ -96,7 +100,7 @@ xmlport 65000 "NXT Import Assembly Lot"
                             ResevationEnt.Validate("NXT Quantity KG", 0);
                         end
                         else begin
-                            ResevationEnt.Validate("Quantity (Base)", 1);
+                            ResevationEnt.Validate("Quantity (Base)", "Convert UoM"(1, AssemblyHeader."Unit of Measure Code", Items."Base Unit of Measure", AssemblyHeader."Item No."));
                             ResevationEnt.Validate("NXT Quantity KG", QRQuantity);
                         end;
 
@@ -135,4 +139,29 @@ xmlport 65000 "NXT Import Assembly Lot"
         AssemblyHeader: Record "Assembly Header";
         EntryNo: Integer;
         Assembly_Previous: Text;
+
+    procedure "Convert UoM"(Quantity: Decimal; FromUoM: Code[10]; ToUoM: Code[10]; ItemNo: Code[20]): Decimal
+    var
+        ItemUoMFrom: Record "Item Unit of Measure";
+        ItemUoMTo: Record "Item Unit of Measure";
+        FactorFrom: Decimal;
+        FactorTo: Decimal;
+    begin
+        if not ItemUoMFrom.Get(ItemNo, FromUoM) then
+            exit(0);
+
+        if not ItemUoMTo.Get(ItemNo, ToUoM) then
+            exit(0);
+
+        FactorFrom := ItemUoMFrom."Qty. per Unit of Measure";
+        FactorTo := ItemUoMTo."Qty. per Unit of Measure";
+
+        if FactorFrom = 0 then
+            exit(0);
+
+        if FactorTo = 0 then
+            exit(0);
+
+        exit(Quantity * (FactorFrom / FactorTo));
+    end;
 }
