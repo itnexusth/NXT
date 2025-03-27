@@ -70,6 +70,16 @@ tableextension 60002 "NXT Item Journal Line" extends "Item Journal Line"
         }
         //Customize BW.WW LEK Wannarat 02-01-2025 ASB2411-0574
 
+        //Customize By Mongkol.T Case ASB2503-0226
+        field(60100; "NXT Quantity KG"; Decimal)
+        {
+            DataClassification = ToBeClassified;
+            Editable = false;
+            DecimalPlaces = 0 : 5;
+        }
+        //Customize By Mongkol.T Case ASB2503-0226
+
+
         //## Modify Standard Field
         modify("Item No.")
         {

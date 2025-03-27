@@ -14,7 +14,21 @@ pageextension 60024 "Assembly Orders" extends "Assembly Orders"
 
     actions
     {
-        // Add changes to page actions here
+        addafter("Assembly BOM")
+        {
+            action("NXT_Import Lot Orders")
+            {
+                Caption = 'Import LOT Assembly';
+                Image = Import;
+                ApplicationArea = All;
+                RunObject = xmlport "NXT Import Assembly Lot";
+            }
+        }
+
+        addlast(Category_Order)
+        {
+            actionref("NXT_Import Lot Orders_Promoted"; "NXT_Import Lot Orders") { }
+        }
     }
 
     var
