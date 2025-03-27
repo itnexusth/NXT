@@ -33,6 +33,28 @@ pageextension 60013 "NXT Sales Billing Card" extends "BWK Sales Billing Card"
                 end;
             }
         }
+        modify(BWKRemark)//PT -- 17032025 -- WCB2503-0220
+        {
+            trigger OnAfterValidate()
+            var
+                BillingReceiptHeader: Record "BWK Billing & Receipt Header";
+            begin
+                Clear(WorkDescription);
+                BillingReceiptHeader.Reset();
+                BillingReceiptHeader.SetFilter("BWK Document Type", '%1', BillingReceiptHeader."BWK Document Type"::"Sales Billing");
+                BillingReceiptHeader.SetFilter("BWK No.", '%1', Rec."BWK No.");
+                BillingReceiptHeader.SetFilter("BWK Status", '%1', Rec."BWK Status"::Open);
+                if BillingReceiptHeader.FindFirst() then begin
+                    BillingReceiptHeader.Calcfields("BWK Remark");
+                    If BillingReceiptHeader."BWK Remark".HasValue() then begin
+                        BillingReceiptHeader."BWK Remark".CreateInStream(MyInStream, TextEncoding::UTF8);
+                        MyInStream.Read(WorkDescription);
+                    end;
+                    Rec."NXT Remark" := WorkDescription;
+                    Rec.Modify();
+                end;
+            end;
+        }
     }
 
     actions
@@ -87,5 +109,6 @@ pageextension 60013 "NXT Sales Billing Card" extends "BWK Sales Billing Card"
     }
 
     var
-        myInt: Integer;
+        WorkDescription: Text;
+        MyInStream: InStream;
 }
