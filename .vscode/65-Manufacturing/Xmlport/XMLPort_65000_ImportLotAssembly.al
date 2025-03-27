@@ -60,6 +60,7 @@ xmlport 65000 "NXT Import Assembly Lot"
                         Evaluate(Date, CopyStr(Exp_date, 1, 2));
                         Evaluate(Month, CopyStr(Exp_date, 3, 2));
                         Evaluate(Year, CopyStr(Exp_date, 5, 2));
+
                         Year += 2000;
                         ExpDate := DMY2Date(Date, Month, Year);
 
