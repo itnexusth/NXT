@@ -90,6 +90,7 @@ tableextension 60021 "NXT Posted Assembly Header" extends "Posted Assembly Heade
         }
         field(60017; "NXT Soup Finish Goods After Packing(Pack)"; Decimal)
         {
+            Caption = 'NXT Soup Finish Goods After Packing';
             DataClassification = ToBeClassified;
         }
         field(60018; "NXT Soup Average Weight par Pack"; Decimal)
@@ -173,14 +174,16 @@ tableextension 60021 "NXT Posted Assembly Header" extends "Posted Assembly Heade
             DataClassification = ToBeClassified;
             Editable = false;
         }
-         //Customize BW.WW LEK Wannarat 19-12-2024 
+        //Customize BW.WW LEK Wannarat 19-12-2024 
         field(60034; "NXT Pork Weight Before Packing(Pack)"; Decimal)
         {
+            Caption = 'NXT Pork Weight Before Packing';
             DataClassification = ToBeClassified;
             Editable = false;
         }
         field(60035; "NXT Pork Finish Goods After Packing(Pack)"; Decimal)
         {
+            Caption = 'NXT Pork Finish Goods After Packing';
             DataClassification = ToBeClassified;
             Editable = true;
         }
@@ -206,6 +209,7 @@ tableextension 60021 "NXT Posted Assembly Header" extends "Posted Assembly Heade
         }
         field(60040; "NXT Tumb. Total Weight Before Packing(Pack)"; Decimal)
         {
+            Caption = 'NXT Tumb. Total Weight Before Packing';
             DataClassification = ToBeClassified;
             Editable = false;
         }
@@ -216,6 +220,7 @@ tableextension 60021 "NXT Posted Assembly Header" extends "Posted Assembly Heade
         }
         field(60042; "NXT Tumb. Finish Goods After Packing(Pack)"; Decimal)
         {
+            Caption = 'NXT Tumb. Finish Goods After Packing';
             DataClassification = ToBeClassified;
             Editable = true;
         }
@@ -236,6 +241,7 @@ tableextension 60021 "NXT Posted Assembly Header" extends "Posted Assembly Heade
         }
         field(60046; "NXT Soup Total Weight Before Packing(Pack)"; Decimal)
         {
+            Caption = 'NXT Soup Total Weight Before Packing';
             DataClassification = ToBeClassified;
             Editable = false;
         }
@@ -244,7 +250,7 @@ tableextension 60021 "NXT Posted Assembly Header" extends "Posted Assembly Heade
             DataClassification = ToBeClassified;
             Editable = false;
         }
-         //Customize BW.WW LEK Wannarat 19-12-2024 
+        //Customize BW.WW LEK Wannarat 19-12-2024 
     }
 
     keys

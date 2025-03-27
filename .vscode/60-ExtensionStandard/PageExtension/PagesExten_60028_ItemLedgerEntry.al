@@ -14,6 +14,10 @@ pageextension 60028 "NXT Item Ledger Entries" extends "Item Ledger Entries"
         }
         addafter("Unit of Measure Code")
         {
+            field("NXT Quantity KG"; Rec."NXT Quantity KG")
+            {
+                ApplicationArea = All;
+            }
             field("NXT Base Unit of Measure"; Rec."NXT Base Unit of Measure")
             {
                 ApplicationArea = All;
