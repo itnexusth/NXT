@@ -50,7 +50,7 @@ page 63100 "NXT Production Role Center"
                 {
                     ApplicationArea = All;
                     Image = TransferOrder;
-                    RunObject = page "Assembly Orders";
+                    RunObject = page "Transfer Orders";
                 }
                 //Customize BW.WW LEK Wannarat 13-12-2024 ASB2412-0189
             }
