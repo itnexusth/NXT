@@ -19,6 +19,7 @@ codeunit 60001 "NXT EventSubscriber"
     local procedure ItemJnlPostLineOnAfterInitItemLedgEntry(var NewItemLedgEntry: Record "Item Ledger Entry"; ItemJournalLine: Record "Item Journal Line")
     var
         lRecItem: Record Item;
+        ReservationEnt: Record "Reservation Entry";
     begin
         NewItemLedgEntry."NXT Document Line No." := ItemJournalLine."Line No.";
         NewItemLedgEntry."NXT Yield %" := ItemJournalLine."NXT Yield %";
@@ -31,6 +32,15 @@ codeunit 60001 "NXT EventSubscriber"
         end;
 
         NewItemLedgEntry."NXT Production" := ItemJournalLine."NXT Production";//Customize BW.WW LEK Wannarat 02-01-2025 ASB2411-0574
+
+        ReservationEnt.Reset();
+        ReservationEnt.SetRange("Item No.", ItemJournalLine."Item No.");
+        ReservationEnt.SetRange("Lot No.", ItemJournalLine."Lot No.");
+        ReservationEnt.SetRange("Location Code", ItemJournalLine."Location Code");
+        if ReservationEnt.FindFirst() then begin
+            NewItemLedgEntry."NXT Quantity KG" := ReservationEnt."NXT Quantity KG";
+        end;
+
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnAfterInsertItemLedgEntry', '', false, false)]
@@ -40,6 +50,7 @@ codeunit 60001 "NXT EventSubscriber"
         LRecReturnReceiptLine: Record "Return Receipt Line";
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
+        AssemblyHeader: Record "Assembly Header";
     begin
         //Customize BW.WW LEK Wannarat 19-12-2024 ASB2412-0015
         case ItemLedgerEntry."Document Type" of
