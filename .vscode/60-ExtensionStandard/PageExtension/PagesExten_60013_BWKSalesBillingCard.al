@@ -55,6 +55,25 @@ pageextension 60013 "NXT Sales Billing Card" extends "BWK Sales Billing Card"
                 end;
             end;
         }
+
+        modify("BWK Bill/Pay-to Cust/Vend No.")
+        {
+            trigger OnAfterValidate()
+            var
+                ShipAddress: Record "Ship-to Address";
+                Cust: Record Customer;
+            begin
+                if not Cust.Get(Rec."BWK Bill/Pay-to Cust/Vend No.") then
+                    Cust.Init();
+
+                ShipAddress.Reset();
+                ShipAddress.SetRange(Code, Cust."Ship-to Code");
+                if ShipAddress.FindFirst() then begin
+                    Rec.SetBWKRemark(ShipAddress.Name);
+                    CurrPage.Update();
+                end;
+            end;
+        }
     }
 
     actions
