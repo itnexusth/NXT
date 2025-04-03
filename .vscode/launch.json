@@ -29,20 +29,5 @@
             "enableSqlInformationDebugger": true,
             "schemaUpdateMode": "ForceSync"
         }
-        ,
-        {
-            "name": "NXT-UAT",
-            "request": "launch",
-            "type": "al",
-            "environmentType": "Sandbox",
-            "environmentName": "NXT-UAT",
-            "startupObjectId": 22,
-            "startupObjectType": "Page",
-            "breakOnError": "All",
-            "launchBrowser": true,
-            "enableLongRunningSqlStatements": true,
-            "enableSqlInformationDebugger": true,
-            "schemaUpdateMode": "ForceSync"
-        }
     ]
 }
