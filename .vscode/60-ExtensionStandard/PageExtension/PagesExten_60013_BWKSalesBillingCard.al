@@ -67,6 +67,7 @@ pageextension 60013 "NXT Sales Billing Card" extends "BWK Sales Billing Card"
                     Cust.Init();
 
                 ShipAddress.Reset();
+                ShipAddress.SetRange("Customer No.", Rec."BWK Bill/Pay-to Cust/Vend No.");
                 ShipAddress.SetRange(Code, Cust."Ship-to Code");
                 if ShipAddress.FindFirst() then begin
                     Rec.SetBWKRemark(ShipAddress.Name);

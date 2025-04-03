@@ -100,9 +100,9 @@ report 62013 "NXTSalesProfitCust&ItemByDay"
                             SalesInvoiceLineReport."Sell-to Customer No." := CustomerNo;
                             SalesInvoiceLineReport."Posting Date" := SalesInvoiceLine.Posting_Date;
                             SalesInvoiceLineReport."Line Amount" := SalesAmount;
-                            SalesInvoiceLineReport.Amount := ActualAmount;
+                            SalesInvoiceLineReport.Amount := ABS(ActualAmount);
                             SalesInvoiceLineReport.Description := SalesInvoiceLine.Salespers__Purch__Code;
-                            SalesInvoiceLineReport.Quantity := SalesInvoiceLine.Valued_Quantity;
+                            SalesInvoiceLineReport.Quantity := Abs(SalesInvoiceLine.Valued_Quantity);
                             SalesInvoiceLineReport.Insert(true);
                         end;
                     end;
@@ -128,12 +128,12 @@ report 62013 "NXTSalesProfitCust&ItemByDay"
                     ApplicationArea = All;
                     Caption = 'Date End';
                 }
-                field(ItemFilter; ItemFilter)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Item No.';
-                    TableRelation = Item."No.";
-                }
+                // field(ItemFilter; ItemFilter)
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Item No.';
+                //     TableRelation = Item."No.";
+                // }
             }
         }
     }
@@ -180,9 +180,6 @@ report 62013 "NXTSalesProfitCust&ItemByDay"
         Cust: Record Customer;
 
     procedure InsertSalesInvBeforePost()
-    var
-        SalesLineAmt: Decimal;
-        SalesUnitCost: Decimal;
     begin
         SalesHeader.Reset();
         SalesHeader.SetRange("Document Type", SalesHeader."Document Type"::Invoice);
@@ -209,7 +206,7 @@ report 62013 "NXTSalesProfitCust&ItemByDay"
                         SalesInvoiceLineReport.SetRange(Description, SalesHeader."Salesperson Code");
                         if SalesInvoiceLineReport.FindFirst() then begin
                             SalesInvoiceLineReport."Line Amount" += Salesline."Line Amount";
-                            SalesInvoiceLineReport.Amount += Salesline."Unit Cost";
+                            SalesInvoiceLineReport.Amount += Salesline.Quantity * Salesline."Unit Cost";
                             SalesInvoiceLineReport.Quantity += Salesline.Quantity;
                             SalesInvoiceLineReport.Modify();
                         end
@@ -222,7 +219,7 @@ report 62013 "NXTSalesProfitCust&ItemByDay"
                             SalesInvoiceLineReport."Sell-to Customer No." := Salesline."Sell-to Customer No.";
                             SalesInvoiceLineReport."Posting Date" := SalesHeader."Posting Date";
                             SalesInvoiceLineReport."Line Amount" += Salesline."Line Amount";
-                            SalesInvoiceLineReport.Amount += Salesline."Unit Cost";
+                            SalesInvoiceLineReport.Amount += Salesline.Quantity * Salesline."Unit Cost";
                             SalesInvoiceLineReport.Description := SalesHeader."Salesperson Code";
                             SalesInvoiceLineReport.Quantity += Salesline.Quantity;
                             SalesInvoiceLineReport.Insert(true);

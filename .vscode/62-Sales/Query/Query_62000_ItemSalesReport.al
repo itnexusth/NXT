@@ -16,6 +16,7 @@ query 62000 "NXT Item Sales Report"
             column(Posting_Date; "Posting Date") { }
             filter(Posting_Date_Filter; "Posting Date") { }
             filter(ItemNo_Filter; "Item No.") { }
+            filter(Source_No_Filter; "Source No.") { }
         }
     }
 
