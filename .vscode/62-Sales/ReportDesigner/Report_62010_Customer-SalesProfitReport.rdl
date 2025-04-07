@@ -9,7 +9,7 @@
       <am:Name>MSRB</am:Name>
       <am:Version>15.0.20283.0</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2025-03-24T03:26:49.0274783Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2025-04-07T04:05:34.0300597Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -453,7 +453,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!ActualAmount.Value</Value>
+                                  <Value>=Sum(Fields!ActualAmount.Value)</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -489,7 +489,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!SalesAmount.Value</Value>
+                                  <Value>=Sum(Fields!SalesAmount.Value)</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -525,7 +525,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!SalesAmount.Value + Fields!ActualAmount.Value</Value>
+                                  <Value>=Sum(Fields!ProfitAmt.Value)</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -686,7 +686,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!SalesAmount.Value) + Sum(Fields!ActualAmount.Value)</Value>
+                                  <Value>=SUM(Fields!SalesAmount.Value,"MonthName") - SUM(Fields!ActualAmount.Value,"MonthName")</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -838,7 +838,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!SalesAmount.Value)</Value>
+                                  <Value>=SUM(Fields!SalesAmount.Value,"MonthName")</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1060,6 +1060,11 @@
                       <GroupExpression>=Fields!CustomerNo.Value</GroupExpression>
                     </GroupExpressions>
                   </Group>
+                  <SortExpressions>
+                    <SortExpression>
+                      <Value>=Fields!CustomerNo.Value</Value>
+                    </SortExpression>
+                  </SortExpressions>
                   <TablixMembers>
                     <TablixMember />
                   </TablixMembers>
@@ -1524,6 +1529,12 @@ End Function
         </Field>
         <Field Name="ActualAmountFormat">
           <DataField>ActualAmountFormat</DataField>
+        </Field>
+        <Field Name="ProfitAmt">
+          <DataField>ProfitAmt</DataField>
+        </Field>
+        <Field Name="ProfitAmtFormat">
+          <DataField>ProfitAmtFormat</DataField>
         </Field>
       </Fields>
       <Query>

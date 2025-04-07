@@ -9,7 +9,7 @@
       <am:Name>MSRB</am:Name>
       <am:Version>15.0.20283.0</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2025-04-03T08:47:14.0745849Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2025-04-03T16:08:09.7910562Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -525,7 +525,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!SalesAmount.Value - Fields!ActualAmount.Value</Value>
+                                  <Value>=Fields!ProfitAmt.Value</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -686,7 +686,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(MAX(Fields!SalesAmount.Value,"MonthName")) - Sum(MAX(Fields!ActualAmount.Value,"MonthName"))</Value>
+                                  <Value>=SUM(IIF(CDbl(Fields!ProfitAmt.Value) &gt; 0, CDbl(Fields!ProfitAmt.Value), 0), "MonthName")</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -838,7 +838,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(MAX(Fields!SalesAmount.Value,"MonthName"))</Value>
+                                  <Value>=SUM(IIF(CDbl(Fields!ProfitAmt.Value) &gt; 0, CDbl(Fields!SalesAmount.Value), 0), "MonthName")</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1530,6 +1530,12 @@ End Function
         </Field>
         <Field Name="ActualAmountFormat">
           <DataField>ActualAmountFormat</DataField>
+        </Field>
+        <Field Name="ProfitAmt">
+          <DataField>ProfitAmt</DataField>
+        </Field>
+        <Field Name="ProfitAmtFormat">
+          <DataField>ProfitAmtFormat</DataField>
         </Field>
       </Fields>
       <Query>
