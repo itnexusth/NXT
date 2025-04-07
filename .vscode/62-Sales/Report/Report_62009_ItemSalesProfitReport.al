@@ -29,6 +29,15 @@ report 62009 "NXT Item-Sales & Profit Report"
                 column(Item_Des; Description) { }
                 column(SalesAmount; "Line Amount") { }
                 column(ActualAmount; Amount) { }
+                column(ProfitAmt; ProfitAmt) { }
+
+                trigger OnAfterGetRecord()
+                var
+                    myInt: Integer;
+                begin
+                    Clear(ProfitAmt);
+                    ProfitAmt := SalesInvoiceLineReport."Line Amount" - SalesInvoiceLineReport.Amount;
+                end;
             }
 
             trigger OnAfterGetRecord()
@@ -215,6 +224,7 @@ report 62009 "NXT Item-Sales & Profit Report"
         ItemFilter: Text;
         SalesHeader: Record "Sales Header";
         Salesline: Record "Sales Line";
+        ProfitAmt: Decimal;
 
     procedure InsertSalesInvBeforePost()
     var
