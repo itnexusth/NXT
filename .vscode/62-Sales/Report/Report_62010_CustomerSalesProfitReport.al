@@ -11,148 +11,31 @@ report 62010 "NXT Cust-Sales & Profit Report"
     DefaultLayout = RDLC;
     dataset
     {
-        dataitem(Integer; Integer)
+        dataitem(SalesInvoiceLineReport; "Sales Invoice Line")
         {
-            DataItemTableView = sorting(Number) WHERE(Number = FILTER(1));
+            UseTemporary = true;
+            column(CustomerNo; "Sell-to Customer No.") { }
+            column(Line_No_; "Line No.") { }
+            column(MonthName; "Description 2") { }
+            column(Customer_Name; Description) { }
+            column(SalesAmount; "Line Amount") { }
+            column(ActualAmount; Amount) { }
+            column(ProfitAmt; ProfitAmt) { }
 
             column(ComInfo_Text_1; ComInfo_Text[1]) { }
             column(ShowReportFilter; ShowReportFilter) { }
             column(USERID; _USERID) { }
 
-            dataitem(SalesInvoiceLineReport; "Sales Invoice Line")
-            {
-                UseTemporary = true;
-                column(CustomerNo; "Sell-to Customer No.") { }
-                column(Line_No_; "Line No.") { }
-                column(MonthName; "Description 2") { }
-                column(Customer_Name; Description) { }
-                column(SalesAmount; "Line Amount") { }
-                column(ActualAmount; Amount) { }
-                column(ProfitAmt; ProfitAmt) { }
-
-                trigger OnAfterGetRecord()
-                var
-                    myInt: Integer;
-                begin
-                    Clear(ProfitAmt);
-                    ProfitAmt := SalesInvoiceLineReport."Line Amount" - SalesInvoiceLineReport.Amount;
-                end;
-            }
-
             trigger OnAfterGetRecord()
             var
-                i: Integer;
-                DateFilter: Date;
-                LCustomer: Record Customer;
+                myInt: Integer;
             begin
                 FunctionCenter."BWK CompanyInformation"(ComInfo_Text, false);
 
-                Clear(FilterCustomer);
-                Clear(SalesInvoiceLine);
-                Clear(CustLedgerEntry);
-                Line := 0;
-                FilterCustomer.SetFilter(SourceNo_Filter, CustomerFilter);
-                FilterCustomer.Open();
-                WHILE FilterCustomer.READ DO BEGIN
-                    LCustomer.Reset();
-                    LCustomer.Get(FilterCustomer.Source_No_);
-                    for i := MonthStart to MonthEnd do begin
-                        DateFilter := DMY2Date(1, i, YearFilter);
-                        Clear(SalesInvoiceLine);
-                        SalesInvoiceLine.SetRange(SourceNo_Filter, FilterCustomer.Source_No_);
-                        SalesInvoiceLine.SetFilter(Posting_Date_Filter, '%1..%2', DateFilter, CalcDate('CM', DateFilter));
-                        SalesInvoiceLine.Open();
-                        WHILE SalesInvoiceLine.READ DO BEGIN
-                            Clear(SalesAmount);
-                            Clear(ActualAmount);
-                            CustomerNo := SalesInvoiceLine.Source_No_;
-                            SalesAmount := SalesInvoiceLine.Sales_Amount__Actual_;
-                            ActualAmount := SalesInvoiceLine.Cost_Amount__Actual_;
-
-                            Month := i;
-                            case
-                                Month of
-                                1:
-                                    begin
-                                        MonthName := 'JAN';
-                                    end;
-                                2:
-                                    begin
-                                        MonthName := 'Feb';
-
-                                    end;
-                                3:
-                                    begin
-                                        MonthName := 'Mar';
-
-                                    end;
-                                4:
-                                    begin
-                                        MonthName := 'Apr';
-
-                                    end;
-                                5:
-                                    begin
-                                        MonthName := 'May';
-
-                                    end;
-                                6:
-                                    begin
-                                        MonthName := 'Jun';
-
-                                    end;
-                                7:
-                                    begin
-                                        MonthName := 'Jul';
-
-                                    end;
-                                8:
-                                    begin
-                                        MonthName := 'Aug';
-
-                                    end;
-                                9:
-                                    begin
-                                        MonthName := 'Sep';
-
-                                    end;
-                                10:
-                                    begin
-                                        MonthName := 'Oct';
-
-                                    end;
-                                11:
-                                    begin
-                                        MonthName := 'Nov';
-
-                                    end;
-                                12:
-                                    begin
-                                        MonthName := 'Dec';
-
-                                    end;
-                            end;
-
-                            Line += 1;
-                            SalesInvoiceLineReport.Init();
-                            SalesInvoiceLineReport."Document No." := Format(Line);
-                            SalesInvoiceLineReport."Sell-to Customer No." := CustomerNo;
-                            SalesInvoiceLineReport."Line No." := Line;
-                            SalesInvoiceLineReport.Type := SalesInvoiceLineReport.Type::" ";
-                            SalesInvoiceLineReport."Posting Date" := SalesInvoiceLine.Posting_Date;
-                            SalesInvoiceLineReport.Description := LCustomer.Name;
-                            SalesInvoiceLineReport."Description 2" := MonthName;
-                            SalesInvoiceLineReport."Line Amount" := SalesAmount;
-                            SalesInvoiceLineReport.Amount := Abs(ActualAmount);
-                            SalesInvoiceLineReport.Insert(true);
-                        end;
-                    end;
-                END;
-                InsertSalesInvBeforePost();
+                Clear(ProfitAmt);
+                ProfitAmt := SalesInvoiceLineReport."Line Amount" - SalesInvoiceLineReport.Amount;
             end;
         }
-
-
     }
 
     requestpage
@@ -195,7 +78,9 @@ report 62010 "NXT Cust-Sales & Profit Report"
 
     trigger OnPreReport()
     var
-        myInt: Integer;
+        i: Integer;
+        DateFilter: Date;
+        LCustomer: Record Customer;
     begin
         ShowReportFilter := Format(MonthStart) + '/' + Format(YearFilter) + '...' + Format(MonthEnd) + '/' + Format(YearFilter);
 
@@ -203,6 +88,105 @@ report 62010 "NXT Cust-Sales & Profit Report"
         _USERID := FunctionCenterII."BWK GetName"(_USERID);
         SalesInvoiceLineReport.DeleteAll(true);
 
+        for i := MonthStart to MonthEnd do begin
+            DateFilter := DMY2Date(1, i, YearFilter);
+            ValueEntry.Reset();
+            if CustomerFilter <> '' then
+                ValueEntry.SetRange("Source No.", CustomerFilter);
+            ValueEntry.SetRange("Item Ledger Entry Type", ValueEntry."Item Ledger Entry Type"::Sale);
+            ValueEntry.SetRange("Source Type", ValueEntry."Source Type"::Customer);
+            ValueEntry.SetRange("Expected Cost", false);
+            ValueEntry.SetFilter("Posting Date", '%1..%2', DateFilter, CalcDate('CM', DateFilter));
+            if ValueEntry.FindFirst() then begin
+                repeat
+                    Clear(SalesAmount);
+                    Clear(ActualAmount);
+                    // ValueEntry.CalcSums("Sales Amount (Actual)", "Cost Amount (Actual)");
+                    if not LCustomer.Get(ValueEntry."Source No.") then
+                        LCustomer.Init();
+                    Month := i;
+                    case
+                        Month of
+                        1:
+                            begin
+                                MonthName := 'JAN';
+                            end;
+                        2:
+                            begin
+                                MonthName := 'Feb';
+
+                            end;
+                        3:
+                            begin
+                                MonthName := 'Mar';
+
+                            end;
+                        4:
+                            begin
+                                MonthName := 'Apr';
+
+                            end;
+                        5:
+                            begin
+                                MonthName := 'May';
+
+                            end;
+                        6:
+                            begin
+                                MonthName := 'Jun';
+
+                            end;
+                        7:
+                            begin
+                                MonthName := 'Jul';
+
+                            end;
+                        8:
+                            begin
+                                MonthName := 'Aug';
+
+                            end;
+                        9:
+                            begin
+                                MonthName := 'Sep';
+
+                            end;
+                        10:
+                            begin
+                                MonthName := 'Oct';
+
+                            end;
+                        11:
+                            begin
+                                MonthName := 'Nov';
+
+                            end;
+                        12:
+                            begin
+                                MonthName := 'Dec';
+
+                            end;
+                    end;
+
+                    SalesAmount := ValueEntry."Sales Amount (Actual)";
+                    ActualAmount := ValueEntry."Cost Amount (Actual)";
+                    Line += 1;
+                    SalesInvoiceLineReport.Init();
+                    SalesInvoiceLineReport."Document No." := Format(Line);
+                    SalesInvoiceLineReport."No." := ValueEntry."Item No.";
+                    SalesInvoiceLineReport."Sell-to Customer No." := ValueEntry."Source No.";
+                    SalesInvoiceLineReport."Line No." := Line;
+                    SalesInvoiceLineReport.Type := SalesInvoiceLineReport.Type::" ";
+                    SalesInvoiceLineReport."Posting Date" := ValueEntry."Posting Date";
+                    SalesInvoiceLineReport.Description := LCustomer.Name;
+                    SalesInvoiceLineReport."Description 2" := MonthName;
+                    SalesInvoiceLineReport."Line Amount" := SalesAmount;
+                    SalesInvoiceLineReport.Amount := Abs(ActualAmount);
+                    SalesInvoiceLineReport.Insert(true);
+                until ValueEntry.Next = 0;
+            end;
+        end;
+        InsertSalesInvBeforePost();
     end;
 
     var
@@ -225,6 +209,8 @@ report 62010 "NXT Cust-Sales & Profit Report"
         SalesHeader: Record "Sales Header";
         Salesline: Record "Sales Line";
         ProfitAmt: Decimal;
+        TotalGroupMonth: array[12] of Decimal;
+        ValueEntry: Record "Value Entry";
 
     procedure InsertSalesInvBeforePost()
     var
@@ -324,7 +310,6 @@ report 62010 "NXT Cust-Sales & Profit Report"
                             else begin
                                 SalesInvoiceLineReport.Init();
                                 SalesInvoiceLineReport."Document No." := Format(Line);
-                                SalesInvoiceLineReport."No." := Salesline."No.";
                                 SalesInvoiceLineReport."Line No." := Line;
                                 SalesInvoiceLineReport."Sell-to Customer No." := Salesline."Sell-to Customer No.";
                                 SalesInvoiceLineReport.Type := SalesInvoiceLineReport.Type::" ";
@@ -339,8 +324,6 @@ report 62010 "NXT Cust-Sales & Profit Report"
                     end;
                 until SalesHeader.Next = 0;
             end;
-
-
         end;
     end;
 }
