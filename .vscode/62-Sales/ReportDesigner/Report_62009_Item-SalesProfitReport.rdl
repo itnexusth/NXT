@@ -9,7 +9,7 @@
       <am:Name>MSRB</am:Name>
       <am:Version>15.0.20283.0</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2025-04-03T16:08:09.7910562Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2025-04-08T08:37:52.1715130Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -453,7 +453,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!ActualAmount.Value</Value>
+                                  <Value>=Sum(Fields!ActualAmount.Value)</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -489,7 +489,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!SalesAmount.Value</Value>
+                                  <Value>=Sum(Fields!SalesAmount.Value)</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -525,7 +525,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!ProfitAmt.Value</Value>
+                                  <Value>=Sum(Fields!ProfitAmt.Value)</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -686,7 +686,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=SUM(IIF(CDbl(Fields!ProfitAmt.Value) &gt; 0, CDbl(Fields!ProfitAmt.Value), 0), "MonthName")</Value>
+                                  <Value>=SUM(Fields!ProfitAmt.Value)</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -838,7 +838,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=SUM(IIF(CDbl(Fields!ProfitAmt.Value) &gt; 0, CDbl(Fields!SalesAmount.Value), 0), "MonthName")</Value>
+                                  <Value>=SUM(Fields!SalesAmount.Value)</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1498,15 +1498,6 @@ End Function
   <DataSets>
     <DataSet Name="DataSet_Result">
       <Fields>
-        <Field Name="ComInfo_Text_1">
-          <DataField>ComInfo_Text_1</DataField>
-        </Field>
-        <Field Name="ShowReportFilter">
-          <DataField>ShowReportFilter</DataField>
-        </Field>
-        <Field Name="USERID">
-          <DataField>USERID</DataField>
-        </Field>
         <Field Name="ItemNo">
           <DataField>ItemNo</DataField>
         </Field>
@@ -1536,6 +1527,15 @@ End Function
         </Field>
         <Field Name="ProfitAmtFormat">
           <DataField>ProfitAmtFormat</DataField>
+        </Field>
+        <Field Name="ComInfo_Text_1">
+          <DataField>ComInfo_Text_1</DataField>
+        </Field>
+        <Field Name="ShowReportFilter">
+          <DataField>ShowReportFilter</DataField>
+        </Field>
+        <Field Name="USERID">
+          <DataField>USERID</DataField>
         </Field>
       </Fields>
       <Query>
