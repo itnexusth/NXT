@@ -11,6 +11,7 @@ report 63013 "NXT PD Management-Assembly"
     {
         dataitem("Posted Assembly Header"; "Posted Assembly Header")
         {
+            RequestFilterFields = "No.";
             column(No_FG; "No.") { }
             column(Item_No_FG; "Item No.") { }
             column(Description_FG; Description) { }
@@ -18,14 +19,14 @@ report 63013 "NXT PD Management-Assembly"
             column(ComInfo_Text_1; ComInfo_Text[1]) { }
             column(USERID; _USERID) { }
             column(ShowReportFilter; ShowReportFilter) { }
-            column(NXT_Total_Material_Weight_Kg_; "NXT Total Material Weight(Kg)") { }
-            column(NXT_Total_Material_Cost; "NXT Total Material Cost") { }
+            column(NXT_Total_Material_Weight_Kg_; TotalWeight) { }
+            column(NXT_Total_Material_Cost; TotalCost) { }
             column(CostXProducedWeight; "NXT Material Cost(B/kg)") { }
 
             dataitem("Posted Assembly Line"; "Posted Assembly Line")
             {
                 DataItemTableView = where(Type = filter(item));
-                DataItemLink = "Document No." = field("No.");
+                DataItemLink = "Document No." = field("No."), "Order No." = field("Order No.");
 
                 column(Document_No_RM; "Document No.") { }
                 column(Item_No_RM; "No.") { }
@@ -43,20 +44,27 @@ report 63013 "NXT PD Management-Assembly"
                 var
                     LItem: Record Item;
                 begin
-
-
                     Litem.Reset();
                     Litem.SetFilter("No.", '%1', "Posted Assembly Line"."No.");
                     if Litem.FindFirst() then begin
                         SettingYield := Litem."NXT Setting Yield(%)";
                     end;
-
-                    YieldItem := ("Posted Assembly Header".Quantity / "Posted Assembly Line".Quantity) * 100;
+                    if "Posted Assembly Line".Quantity <> 0 then
+                        YieldItem := ("Posted Assembly Header".Quantity / "Posted Assembly Line".Quantity) * 100;
                     DiffYield := YieldItem - SettingYield;
 
                     DiffYield := YieldItem - SettingYield;
 
+                    Clear(MaterialWeight);
+                    Clear(SeasoningWeight);
                     case "Posted Assembly Line"."NXT Production Type" of
+                        "Posted Assembly Line"."NXT Production Type"::Assembly:
+                            begin
+                                if "Posted Assembly Line"."NXT Pork Cutting Yield(%)" > 0 then
+                                    MaterialWeight := "Posted Assembly Line"."NXT Material Weight(Kg)"
+                                else
+                                    SeasoningWeight := "Posted Assembly Line"."NXT Material Weight(Kg)"
+                            end;
                         "Posted Assembly Line"."NXT Production Type"::"Pork Cha-Shu":
                             begin
                                 if "Posted Assembly Line"."NXT Pork RM Meat" then
@@ -92,9 +100,29 @@ report 63013 "NXT PD Management-Assembly"
             var
                 LDocNo: Text;
                 countComment: Integer;
+                lrecAssemblyLines: Record "Posted Assembly Line";
             begin
                 FunctionCenter."BWK CompanyInformation"(ComInfo_Text, false);
 
+                Clear(TotalWeight);
+                Clear(TotalCost);
+                case "NXT Production Type" of
+                    "NXT Production Type"::Assembly:
+                        begin
+                            lrecAssemblyLines.Reset();
+                            lrecAssemblyLines.SetRange("Document No.", "Posted Assembly Header"."No.");
+                            if lrecAssemblyLines.FindFirst() then begin
+                                lrecAssemblyLines.CalcSums("NXT Material Weight(Kg)", "NXT Material Cost");
+                                TotalWeight := lrecAssemblyLines."NXT Material Weight(Kg)";
+                                TotalCost := lrecAssemblyLines."NXT Material Cost";
+                            end;
+                        end;
+                    else begin
+                        TotalWeight := "Posted Assembly Header"."NXT Total Material Weight(Kg)";
+                        TotalCost := "Posted Assembly Header"."NXT Total Material Cost";
+                    end;
+
+                end;
             end;
         }
     }
@@ -134,5 +162,7 @@ report 63013 "NXT PD Management-Assembly"
         SeasoningWeight: Decimal;
         ProductWeight: Decimal;
         Pack: Decimal;
+        TotalWeight: Decimal;
+        TotalCost: Decimal;
 }
 //Customize BW.WW LEK Wannarat 21-10-2024 
