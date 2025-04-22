@@ -179,4 +179,16 @@ codeunit 60001 "NXT EventSubscriber"
             IsHandled := true;
     end;
     // Customize Mongkol.T for Hide dialog ---------------------
+
+
+    // Customize Mongkol.T for WCB2503-0321 -------------------------
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterUpdateDirectUnitCost', '', false, false)]
+    local procedure OnAfterUpdateDirectUnitCost(var PurchLine: Record "Purchase Line"; xPurchLine: Record "Purchase Line"; CalledByFieldNo: Integer; CurrFieldNo: Integer)
+    begin
+        if PurchLine."NXT Line Amount" <> 0 then begin
+            if PurchLine."Direct Unit Cost" <> xPurchLine."Direct Unit Cost" then
+                PurchLine.Validate("Direct Unit Cost", xPurchLine."Direct Unit Cost");
+        end;
+    end;
+    // ---------------------------------------------------------------
 }
