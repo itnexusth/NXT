@@ -30,6 +30,14 @@ pageextension 60028 "NXT Item Ledger Entries" extends "Item Ledger Entries"
                 ApplicationArea = All;
             }
         }
+        addbefore("BWK Vendor/Customer Name")
+        {
+            field("NXT_Source No."; Rec."Source No.")
+            {
+                ApplicationArea = All;
+            }
+        }
+
     }
 
     actions
