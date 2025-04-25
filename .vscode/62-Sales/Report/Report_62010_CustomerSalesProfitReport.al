@@ -216,6 +216,7 @@ report 62010 "NXT Cust-Sales & Profit Report"
     var
         i: integer;
         DateFilter, x : Date;
+        LCustomer: Record Customer;
     begin
         for i := MonthStart to MonthEnd do begin
             DateFilter := DMY2Date(1, i, YearFilter);
@@ -308,6 +309,9 @@ report 62010 "NXT Cust-Sales & Profit Report"
                                 SalesInvoiceLineReport.Modify(true);
                             end
                             else begin
+                                if not LCustomer.Get(Salesline."Sell-to Customer No.") then
+                                    LCustomer.Init();
+
                                 SalesInvoiceLineReport.Init();
                                 SalesInvoiceLineReport."Document No." := Format(Line);
                                 SalesInvoiceLineReport."Line No." := Line;
@@ -316,7 +320,7 @@ report 62010 "NXT Cust-Sales & Profit Report"
                                 SalesInvoiceLineReport."Posting Date" := SalesHeader."Posting Date";
                                 SalesInvoiceLineReport."Line Amount" := Salesline."Line Amount";
                                 SalesInvoiceLineReport.Amount := Salesline.Quantity * Salesline."Unit Cost";
-                                SalesInvoiceLineReport.Description := Salesline.Description;
+                                SalesInvoiceLineReport.Description := LCustomer.Name;
                                 SalesInvoiceLineReport."Description 2" := MonthName;
                                 SalesInvoiceLineReport.Insert(true);
                             end;

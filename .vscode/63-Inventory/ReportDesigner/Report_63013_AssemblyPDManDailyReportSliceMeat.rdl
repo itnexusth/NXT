@@ -9,7 +9,7 @@
       <am:Name>MSRB</am:Name>
       <am:Version>15.0.20283.0</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2025-04-10T09:13:30.9055704Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2025-04-25T07:58:20.1202396Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -1036,7 +1036,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!NXT_Total_Material_Weight_Kg_.Value</Value>
+                                  <Value>=Fields!MaterialWeight.Value+Fields!SeasoningWeight.Value</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>7pt</FontSize>
@@ -1288,7 +1288,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!CostXProducedWeight.Value</Value>
+                                  <Value>=(Fields!MaterialWeight.Value+Fields!SeasoningWeight.Value) * Fields!NXT_Total_Material_Cost.Value</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>7pt</FontSize>
@@ -1354,6 +1354,7 @@
                 </TablixMember>
               </TablixMembers>
             </TablixRowHierarchy>
+            <DataSetName>DataSet_Result</DataSetName>
             <Top>0.2896cm</Top>
             <Left>0.08468cm</Left>
             <Height>1.85617cm</Height>
@@ -1807,15 +1808,6 @@ End Function
         <Field Name="CostXProducedWeightFormat">
           <DataField>CostXProducedWeightFormat</DataField>
         </Field>
-        <Field Name="Document_No_RM">
-          <DataField>Document_No_RM</DataField>
-        </Field>
-        <Field Name="Item_No_RM">
-          <DataField>Item_No_RM</DataField>
-        </Field>
-        <Field Name="Description_RM">
-          <DataField>Description_RM</DataField>
-        </Field>
         <Field Name="Quantity_RM">
           <DataField>Quantity_RM</DataField>
         </Field>
@@ -1863,6 +1855,12 @@ End Function
         </Field>
         <Field Name="PackFormat">
           <DataField>PackFormat</DataField>
+        </Field>
+        <Field Name="Item_No_RM">
+          <DataField>Item_No_RM</DataField>
+        </Field>
+        <Field Name="Description_RM">
+          <DataField>Description_RM</DataField>
         </Field>
       </Fields>
       <Query>
