@@ -25,6 +25,7 @@ report 62009 "NXT Item-Sales & Profit Report"
             column(ComInfo_Text_1; ComInfo_Text[1]) { }
             column(ShowReportFilter; ShowReportFilter) { }
             column(USERID; _USERID) { }
+            column(Customers_SearchName; Customers."Search Name") { }
 
             trigger OnAfterGetRecord()
             var
@@ -212,6 +213,7 @@ report 62009 "NXT Item-Sales & Profit Report"
         Salesline: Record "Sales Line";
         ProfitAmt: Decimal;
         ValueEntry: Record "Value Entry";
+        Customers: Record Customer;
 
     procedure InsertSalesInvBeforePost()
     var
