@@ -25,15 +25,17 @@ report 62010 "NXT Cust-Sales & Profit Report"
             column(ComInfo_Text_1; ComInfo_Text[1]) { }
             column(ShowReportFilter; ShowReportFilter) { }
             column(USERID; _USERID) { }
+            column(Customers_SearchName; Customers."Search Name") { }
 
             trigger OnAfterGetRecord()
-            var
-                myInt: Integer;
             begin
                 FunctionCenter."BWK CompanyInformation"(ComInfo_Text, false);
 
                 Clear(ProfitAmt);
                 ProfitAmt := SalesInvoiceLineReport."Line Amount" - SalesInvoiceLineReport.Amount;
+
+                if not Customers.Get("Sell-to Customer No.") then
+                    Customers.Init();
             end;
         }
     }
@@ -211,6 +213,7 @@ report 62010 "NXT Cust-Sales & Profit Report"
         ProfitAmt: Decimal;
         TotalGroupMonth: array[12] of Decimal;
         ValueEntry: Record "Value Entry";
+        Customers: Record Customer;
 
     procedure InsertSalesInvBeforePost()
     var

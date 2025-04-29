@@ -33,6 +33,7 @@ report 62014 "NXTSalesProfitCustomerByDay"
                 column(SalesPersonName; SalesPersonName) { }
                 column(Cust_Name; Cust.Name) { }
                 column(Quantity; Quantity) { }
+                column(Cust_SearchName; Cust."Search Name") { }
 
                 trigger OnAfterGetRecord()
                 var

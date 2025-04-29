@@ -28,6 +28,7 @@ report 62015 "NXTSalesProfitItemByDay"
             column(SalesPersonName; SalesPersonName) { }
             column(Cust_Name; Cust.Name) { }
             column(Quantity; Quantity) { }
+            column(Cust_SearchName; Cust."Search Name") { }
 
             trigger OnAfterGetRecord()
             var
