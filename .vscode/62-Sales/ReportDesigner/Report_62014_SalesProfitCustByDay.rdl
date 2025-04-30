@@ -9,7 +9,7 @@
       <am:Name>MSRB</am:Name>
       <am:Version>15.0.20283.0</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2025-04-29T11:01:42.3226437Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2025-04-29T15:28:47.3172916Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -1082,7 +1082,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(MAX(Fields!Quantity.Value,"ItemNo"))</Value>
+                                  <Value>=Sum(Fields!Quantity.Value)</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1117,7 +1117,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(MAX(Fields!SalesAmount.Value,"ItemNo"))</Value>
+                                  <Value>=Sum(Fields!SalesAmount.Value)</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1151,7 +1151,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(MAX(Fields!ActualAmount.Value,"ItemNo"))</Value>
+                                  <Value>=Sum(Fields!ActualAmount.Value)</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -2644,15 +2644,6 @@ End Function
   <DataSets>
     <DataSet Name="DataSet_Result">
       <Fields>
-        <Field Name="ComInfo_Text_1">
-          <DataField>ComInfo_Text_1</DataField>
-        </Field>
-        <Field Name="ShowReportFilter">
-          <DataField>ShowReportFilter</DataField>
-        </Field>
-        <Field Name="USERID">
-          <DataField>USERID</DataField>
-        </Field>
         <Field Name="ItemNo">
           <DataField>ItemNo</DataField>
         </Field>
@@ -2694,6 +2685,15 @@ End Function
         </Field>
         <Field Name="Cust_SearchName">
           <DataField>Cust_SearchName</DataField>
+        </Field>
+        <Field Name="ComInfo_Text_1">
+          <DataField>ComInfo_Text_1</DataField>
+        </Field>
+        <Field Name="ShowReportFilter">
+          <DataField>ShowReportFilter</DataField>
+        </Field>
+        <Field Name="USERID">
+          <DataField>USERID</DataField>
         </Field>
       </Fields>
       <Query>
