@@ -9,7 +9,7 @@
       <am:Name>MSRB</am:Name>
       <am:Version>15.0.20283.0</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2025-04-29T08:43:13.0856908Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2025-04-29T15:28:47.3172916Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -1082,7 +1082,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(MAX(Fields!Quantity.Value,"ItemNo"))</Value>
+                                  <Value>=Sum(Fields!Quantity.Value)</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1110,14 +1110,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="ActualAmount5">
+                        <Textbox Name="SalesAmount5">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(MAX(Fields!SalesAmount.Value,"ItemNo"))</Value>
+                                  <Value>=Sum(Fields!SalesAmount.Value)</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1130,7 +1130,6 @@
                               </Style>
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>ActualAmount</rd:DefaultName>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -1145,14 +1144,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="SalesAmount5">
+                        <Textbox Name="ActualAmount5">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(MAX(Fields!ActualAmount.Value,"ItemNo"))</Value>
+                                  <Value>=Sum(Fields!ActualAmount.Value)</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1165,7 +1164,6 @@
                               </Style>
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>SalesAmount</rd:DefaultName>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -2646,15 +2644,6 @@ End Function
   <DataSets>
     <DataSet Name="DataSet_Result">
       <Fields>
-        <Field Name="ComInfo_Text_1">
-          <DataField>ComInfo_Text_1</DataField>
-        </Field>
-        <Field Name="ShowReportFilter">
-          <DataField>ShowReportFilter</DataField>
-        </Field>
-        <Field Name="USERID">
-          <DataField>USERID</DataField>
-        </Field>
         <Field Name="ItemNo">
           <DataField>ItemNo</DataField>
         </Field>
@@ -2696,6 +2685,15 @@ End Function
         </Field>
         <Field Name="Cust_SearchName">
           <DataField>Cust_SearchName</DataField>
+        </Field>
+        <Field Name="ComInfo_Text_1">
+          <DataField>ComInfo_Text_1</DataField>
+        </Field>
+        <Field Name="ShowReportFilter">
+          <DataField>ShowReportFilter</DataField>
+        </Field>
+        <Field Name="USERID">
+          <DataField>USERID</DataField>
         </Field>
       </Fields>
       <Query>
