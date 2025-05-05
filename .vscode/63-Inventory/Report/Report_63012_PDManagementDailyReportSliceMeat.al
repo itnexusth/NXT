@@ -15,7 +15,7 @@ report 63012 "NXT PD Management-Dissect"
             column(No_OutHead; "No.") { }
             column(Item_No_OutHead; "Item No.") { }
             column(Description_OutHead; Description) { }
-            column(Posting_Date_OutHead; Format("Posting Date", 0, '<Day,2>/<Month,2>/<Year,4>')) { }
+            column(Posting_Date_OutHead; Format("Posting Date", 0, '<Day,2>/<Month,2>/<Year4>')) { }
             column(ComInfo_Text_1; ComInfo_Text[1]) { }
             column(USERID; _USERID) { }
             column(ShowReportFilter; ShowReportFilter) { }

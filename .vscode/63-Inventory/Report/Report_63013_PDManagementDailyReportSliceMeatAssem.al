@@ -15,7 +15,7 @@ report 63013 "NXT PD Management-Assembly"
             column(No_FG; "No.") { }
             column(Item_No_FG; "Item No.") { }
             column(Description_FG; Description) { }
-            column(Posting_Date_FG; Format("Posting Date", 0, '<Day,2>/<Month,2>/<Year,4>')) { }
+            column(Posting_Date_FG; Format("Posting Date", 0, '<Day,2>/<Month,2>/<Year4>')) { }
             column(ComInfo_Text_1; ComInfo_Text[1]) { }
             column(USERID; _USERID) { }
             column(ShowReportFilter; ShowReportFilter) { }
