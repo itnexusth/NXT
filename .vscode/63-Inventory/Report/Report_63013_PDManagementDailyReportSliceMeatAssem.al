@@ -39,6 +39,7 @@ report 63013 "NXT PD Management-Assembly"
                 countComment: Integer;
                 lrecAssemblyLines: Record "Posted Assembly Line";
                 LItem: Record Item;
+                lrecItemLedg: Record "Item Ledger Entry";
             begin
                 FunctionCenter."BWK CompanyInformation"(ComInfo_Text, false);
                 Clear(MaterialWeight);
@@ -49,22 +50,13 @@ report 63013 "NXT PD Management-Assembly"
                 Clear(DescriptionRM);
                 Clear(YieldItem);
 
-                case "NXT Production Type" of
-                    "NXT Production Type"::Assembly:
-                        begin
-                            lrecAssemblyLines.Reset();
-                            lrecAssemblyLines.SetRange("Document No.", "Posted Assembly Header"."No.");
-                            if lrecAssemblyLines.FindFirst() then begin
-                                lrecAssemblyLines.CalcSums("NXT Material Weight(Kg)", "NXT Material Cost");
-                                TotalWeight := lrecAssemblyLines."NXT Material Weight(Kg)";
-                                TotalCost := lrecAssemblyLines."NXT Material Cost";
-                            end;
-                        end;
-                    else begin
-                        TotalWeight := "Posted Assembly Header"."NXT Total Material Weight(Kg)";
-                        TotalCost := "Posted Assembly Header"."NXT Total Material Cost";
-                    end;
-
+                lrecItemLedg.Reset();
+                lrecItemLedg.SetRange("Entry Type", lrecItemLedg."Entry Type"::"Assembly Output");
+                lrecItemLedg.SetRange("Document No.", "Posted Assembly Header"."No.");
+                if lrecItemLedg.FindFirst() then begin
+                    lrecItemLedg.CalcFields("Cost Amount (Actual)");
+                    TotalWeight := lrecItemLedg.GetUnitCostLCY();
+                    TotalCost := lrecItemLedg."Cost Amount (Actual)";
                 end;
 
                 PostedAssemblyLines.Reset();
@@ -77,10 +69,7 @@ report 63013 "NXT PD Management-Assembly"
                         if Litem.FindFirst() then begin
                             SettingYield := Litem."NXT Setting Yield(%)";
                         end;
-                        if PostedAssemblyLines.Quantity <> 0 then
-                            YieldItem += ("Posted Assembly Header".Quantity / PostedAssemblyLines.Quantity) * 100;
 
-                        DiffYield := YieldItem - SettingYield;
 
                         case PostedAssemblyLines."NXT Production Type" of
                             PostedAssemblyLines."NXT Production Type"::Assembly:
@@ -90,8 +79,26 @@ report 63013 "NXT PD Management-Assembly"
                                         ItemNoRM := PostedAssemblyLines."No.";
                                         DescriptionRM := PostedAssemblyLines.Description;
                                     end
-                                    else
+                                    else begin
                                         SeasoningWeight += PostedAssemblyLines."NXT Material Weight(Kg)";
+                                        if not LItem.Get(PostedAssemblyLines."No.") then
+                                            LItem.Init();
+
+                                        case LItem."Gen. Prod. Posting Group" of
+                                            'FG-001':
+                                                begin
+                                                    ItemNoRM := LItem."No.";
+                                                    DescriptionRM := LItem.Description;
+                                                end;
+                                            'FG-002':
+                                                begin
+                                                    ItemNoRM := LItem."No.";
+                                                    DescriptionRM := LItem.Description;
+                                                end;
+                                        end;
+                                    end;
+
+                                    ProductWeight := MaterialWeight;
                                     Pack := "Posted Assembly Header".Quantity;
                                 end;
                             PostedAssemblyLines."NXT Production Type"::"Pork Cha-Shu":
@@ -101,9 +108,24 @@ report 63013 "NXT PD Management-Assembly"
                                         ItemNoRM := PostedAssemblyLines."No.";
                                         DescriptionRM := PostedAssemblyLines.Description;
                                     end
-                                    else
+                                    else begin
                                         SeasoningWeight += PostedAssemblyLines."NXT Material Weight(Kg)";
+                                        if not LItem.Get(PostedAssemblyLines."No.") then
+                                            LItem.Init();
 
+                                        case LItem."Gen. Prod. Posting Group" of
+                                            'FG-001':
+                                                begin
+                                                    ItemNoRM := LItem."No.";
+                                                    DescriptionRM := LItem.Description;
+                                                end;
+                                            'FG-002':
+                                                begin
+                                                    ItemNoRM := LItem."No.";
+                                                    DescriptionRM := LItem.Description;
+                                                end;
+                                        end;
+                                    end;
                                     ProductWeight := "Posted Assembly Header"."NXT Pork Finish Goods After Packing(Kg)";
                                     Pack := "Posted Assembly Header"."NXT Pork Finish Goods After Packing(Pack)";
                                 end;
@@ -121,14 +143,35 @@ report 63013 "NXT PD Management-Assembly"
                                         ItemNoRM := PostedAssemblyLines."No.";
                                         DescriptionRM := PostedAssemblyLines.Description;
                                     end
-                                    else
+                                    else begin
                                         SeasoningWeight += PostedAssemblyLines."NXT Material Weight(Kg)";
+                                        if not LItem.Get(PostedAssemblyLines."No.") then
+                                            LItem.Init();
+
+                                        case LItem."Gen. Prod. Posting Group" of
+                                            'FG-001':
+                                                begin
+                                                    ItemNoRM := LItem."No.";
+                                                    DescriptionRM := LItem.Description;
+                                                end;
+                                            'FG-002':
+                                                begin
+                                                    ItemNoRM := LItem."No.";
+                                                    DescriptionRM := LItem.Description;
+                                                end;
+                                        end;
+                                    end;
 
                                     ProductWeight += "Posted Assembly Header"."NXT Tumb. Finish Goods After Packing(Kg)";
                                     Pack += "Posted Assembly Header"."NXT Tumb. Finish Goods After Packing(Pack)";
                                 end;
                         end;
                     until PostedAssemblyLines.Next = 0;
+                    if PostedAssemblyLines."NXT Production Type" <> PostedAssemblyLines."NXT Production Type"::Assembly then begin
+                        if PostedAssemblyLines.Quantity <> 0 then
+                            YieldItem := (ProductWeight / (MaterialWeight + SeasoningWeight)) * 100
+                    end;
+                    DiffYield := YieldItem - SettingYield;
                 end;
             end;
 
