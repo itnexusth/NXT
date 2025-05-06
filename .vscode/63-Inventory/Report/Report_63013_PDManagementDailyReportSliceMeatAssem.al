@@ -54,9 +54,11 @@ report 63013 "NXT PD Management-Assembly"
                 lrecItemLedg.SetRange("Entry Type", lrecItemLedg."Entry Type"::"Assembly Output");
                 lrecItemLedg.SetRange("Document No.", "Posted Assembly Header"."No.");
                 if lrecItemLedg.FindFirst() then begin
-                    lrecItemLedg.CalcFields("Cost Amount (Actual)");
-                    TotalWeight := lrecItemLedg.GetUnitCostLCY();
-                    TotalCost := lrecItemLedg."Cost Amount (Actual)";
+                    repeat
+                        lrecItemLedg.CalcFields("Cost Amount (Actual)");
+                        TotalWeight += lrecItemLedg.GetUnitCostLCY();
+                        TotalCost += lrecItemLedg."Cost Amount (Actual)";
+                    until lrecItemLedg.Next = 0;
                 end;
 
                 PostedAssemblyLines.Reset();
@@ -80,7 +82,6 @@ report 63013 "NXT PD Management-Assembly"
                                         DescriptionRM := PostedAssemblyLines.Description;
                                     end
                                     else begin
-                                        SeasoningWeight += PostedAssemblyLines."NXT Material Weight(Kg)";
                                         if not LItem.Get(PostedAssemblyLines."No.") then
                                             LItem.Init();
 
@@ -89,12 +90,17 @@ report 63013 "NXT PD Management-Assembly"
                                                 begin
                                                     ItemNoRM := LItem."No.";
                                                     DescriptionRM := LItem.Description;
+                                                    MaterialWeight += PostedAssemblyLines."NXT Material Weight(Kg)";
                                                 end;
                                             'FG-002':
                                                 begin
                                                     ItemNoRM := LItem."No.";
                                                     DescriptionRM := LItem.Description;
+                                                    MaterialWeight += PostedAssemblyLines."NXT Material Weight(Kg)";
                                                 end;
+                                            else begin
+                                                SeasoningWeight += PostedAssemblyLines."NXT Material Weight(Kg)";
+                                            end;
                                         end;
                                     end;
 
@@ -109,7 +115,6 @@ report 63013 "NXT PD Management-Assembly"
                                         DescriptionRM := PostedAssemblyLines.Description;
                                     end
                                     else begin
-                                        SeasoningWeight += PostedAssemblyLines."NXT Material Weight(Kg)";
                                         if not LItem.Get(PostedAssemblyLines."No.") then
                                             LItem.Init();
 
@@ -118,12 +123,17 @@ report 63013 "NXT PD Management-Assembly"
                                                 begin
                                                     ItemNoRM := LItem."No.";
                                                     DescriptionRM := LItem.Description;
+                                                    MaterialWeight += PostedAssemblyLines."NXT Pork Weight After Cut/Trim";
                                                 end;
                                             'FG-002':
                                                 begin
                                                     ItemNoRM := LItem."No.";
                                                     DescriptionRM := LItem.Description;
+                                                    MaterialWeight += PostedAssemblyLines."NXT Pork Weight After Cut/Trim";
                                                 end;
+                                            else begin
+                                                SeasoningWeight += PostedAssemblyLines."NXT Material Weight(Kg)";
+                                            end;
                                         end;
                                     end;
                                     ProductWeight := "Posted Assembly Header"."NXT Pork Finish Goods After Packing(Kg)";
@@ -133,8 +143,8 @@ report 63013 "NXT PD Management-Assembly"
                                 begin
                                     MaterialWeight := 0;
                                     SeasoningWeight += PostedAssemblyLines."NXT Material Weight(Kg)";
-                                    ProductWeight += "Posted Assembly Header"."NXT Soup Finish Goods After Packing(Kg)";
-                                    Pack += "Posted Assembly Header"."NXT Soup Finish Goods After Packing(Pack)";
+                                    ProductWeight := "Posted Assembly Header"."NXT Soup Finish Goods After Packing(Kg)";
+                                    Pack := "Posted Assembly Header"."NXT Soup Finish Goods After Packing(Pack)";
                                 end;
                             PostedAssemblyLines."NXT Production Type"::Tumbling:
                                 begin
@@ -144,7 +154,6 @@ report 63013 "NXT PD Management-Assembly"
                                         DescriptionRM := PostedAssemblyLines.Description;
                                     end
                                     else begin
-                                        SeasoningWeight += PostedAssemblyLines."NXT Material Weight(Kg)";
                                         if not LItem.Get(PostedAssemblyLines."No.") then
                                             LItem.Init();
 
@@ -153,17 +162,22 @@ report 63013 "NXT PD Management-Assembly"
                                                 begin
                                                     ItemNoRM := LItem."No.";
                                                     DescriptionRM := LItem.Description;
+                                                    MaterialWeight += PostedAssemblyLines."NXT Material Weight(Kg)";
                                                 end;
                                             'FG-002':
                                                 begin
                                                     ItemNoRM := LItem."No.";
                                                     DescriptionRM := LItem.Description;
+                                                    MaterialWeight += PostedAssemblyLines."NXT Material Weight(Kg)";
                                                 end;
+                                            else begin
+                                                SeasoningWeight += PostedAssemblyLines."NXT Material Weight(Kg)";
+                                            end;
                                         end;
                                     end;
 
-                                    ProductWeight += "Posted Assembly Header"."NXT Tumb. Finish Goods After Packing(Kg)";
-                                    Pack += "Posted Assembly Header"."NXT Tumb. Finish Goods After Packing(Pack)";
+                                    ProductWeight := "Posted Assembly Header"."NXT Tumb. Finish Goods After Packing(Kg)";
+                                    Pack := "Posted Assembly Header"."NXT Tumb. Finish Goods After Packing(Pack)";
                                 end;
                         end;
                     until PostedAssemblyLines.Next = 0;
