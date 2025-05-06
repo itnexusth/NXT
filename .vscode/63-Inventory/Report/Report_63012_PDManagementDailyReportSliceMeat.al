@@ -11,6 +11,7 @@ report 63012 "NXT PD Management-Dissect"
     {
         dataitem("NXT Dissect Order Header"; "NXT Dissect Order Header")
         {
+            RequestFilterFields = "Posting Date", "Item No.";
             DataItemTableView = where(Status = const(Posted));
             column(No_OutHead; "No.") { }
             column(Item_No_OutHead; "Item No.") { }
@@ -65,7 +66,7 @@ report 63012 "NXT PD Management-Dissect"
                             SettingYield := Litem."NXT Setting Yield(%)";
                         end;
 
-                        YieldItem := (LineOutPut.Quantity / LineConsumption.Quantity) * 100;
+                        YieldItem := (LineOutPut.Quantity / Abs(LineConsumption.Quantity)) * 100;
                         DiffYield := YieldItem - SettingYield;
                         if DiffYield <> 0 then
                             CostAfterProcessing := (GDecUnitCost_Consump / DiffYield) * 100;

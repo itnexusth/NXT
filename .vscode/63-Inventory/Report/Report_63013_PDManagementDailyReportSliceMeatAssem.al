@@ -54,9 +54,11 @@ report 63013 "NXT PD Management-Assembly"
                 lrecItemLedg.SetRange("Entry Type", lrecItemLedg."Entry Type"::"Assembly Output");
                 lrecItemLedg.SetRange("Document No.", "Posted Assembly Header"."No.");
                 if lrecItemLedg.FindFirst() then begin
-                    lrecItemLedg.CalcFields("Cost Amount (Actual)");
-                    TotalWeight := lrecItemLedg.GetUnitCostLCY();
-                    TotalCost := lrecItemLedg."Cost Amount (Actual)";
+                    repeat
+                        lrecItemLedg.CalcFields("Cost Amount (Actual)");
+                        TotalWeight += lrecItemLedg.GetUnitCostLCY();
+                        TotalCost += lrecItemLedg."Cost Amount (Actual)";
+                    until lrecItemLedg.Next = 0;
                 end;
 
                 PostedAssemblyLines.Reset();
@@ -142,7 +144,7 @@ report 63013 "NXT PD Management-Assembly"
                                     MaterialWeight := 0;
                                     SeasoningWeight += PostedAssemblyLines."NXT Material Weight(Kg)";
                                     ProductWeight := "Posted Assembly Header"."NXT Soup Finish Goods After Packing(Kg)";
-                                    Pack += "Posted Assembly Header"."NXT Soup Finish Goods After Packing(Pack)";
+                                    Pack := "Posted Assembly Header"."NXT Soup Finish Goods After Packing(Pack)";
                                 end;
                             PostedAssemblyLines."NXT Production Type"::Tumbling:
                                 begin
@@ -174,8 +176,8 @@ report 63013 "NXT PD Management-Assembly"
                                         end;
                                     end;
 
-                                    ProductWeight += "Posted Assembly Header"."NXT Tumb. Finish Goods After Packing(Kg)";
-                                    Pack += "Posted Assembly Header"."NXT Tumb. Finish Goods After Packing(Pack)";
+                                    ProductWeight := "Posted Assembly Header"."NXT Tumb. Finish Goods After Packing(Kg)";
+                                    Pack := "Posted Assembly Header"."NXT Tumb. Finish Goods After Packing(Pack)";
                                 end;
                         end;
                     until PostedAssemblyLines.Next = 0;
