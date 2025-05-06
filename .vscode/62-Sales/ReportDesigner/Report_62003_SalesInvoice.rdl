@@ -9,7 +9,7 @@
       <am:Name>MSRB</am:Name>
       <am:Version>15.0.20283.0</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2025-05-06T04:36:36.0482083Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2025-05-06T09:28:49.4864153Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -263,6 +263,15 @@
         <Field Name="SelectedIndex">
           <DataField>SelectedIndex</DataField>
         </Field>
+        <Field Name="RowNo">
+          <DataField>RowNo</DataField>
+        </Field>
+        <Field Name="Amount">
+          <DataField>Amount</DataField>
+        </Field>
+        <Field Name="AmountFormat">
+          <DataField>AmountFormat</DataField>
+        </Field>
         <Field Name="BWK_Description_EN">
           <DataField>BWK_Description_EN</DataField>
         </Field>
@@ -313,15 +322,6 @@
         </Field>
         <Field Name="SalesLine_DocumentNo">
           <DataField>SalesLine_DocumentNo</DataField>
-        </Field>
-        <Field Name="RowNo">
-          <DataField>RowNo</DataField>
-        </Field>
-        <Field Name="Amount">
-          <DataField>Amount</DataField>
-        </Field>
-        <Field Name="AmountFormat">
-          <DataField>AmountFormat</DataField>
         </Field>
       </Fields>
     </DataSet>
@@ -428,7 +428,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!SalesLine_Quantity.Value)</Value>
+                                  <Value>=Fields!SalesLine_Quantity.Value</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <Format>#,0.00;(#,0.00);''</Format>
@@ -535,7 +535,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!SalesLine_Line_Amount.Value)</Value>
+                                  <Value>=Fields!SalesLine_Line_Amount.Value</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <Format>#,0.00;(#,0.00);''</Format>
@@ -578,12 +578,7 @@
             <TablixRowHierarchy>
               <TablixMembers>
                 <TablixMember>
-                  <Group Name="Details">
-                    <GroupExpressions>
-                      <GroupExpression>=Fields!SalesLine_No_.Value</GroupExpression>
-                      <GroupExpression>=Fields!SalesLine_Unit_Price.Value</GroupExpression>
-                    </GroupExpressions>
-                  </Group>
+                  <Group Name="Details" />
                 </TablixMember>
               </TablixMembers>
             </TablixRowHierarchy>
@@ -603,7 +598,7 @@
       <Width>20.96411cm</Width>
       <Page>
         <PageHeader>
-          <Height>11.08792cm</Height>
+          <Height>11.32605cm</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -665,7 +660,7 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>2.70909cm</Top>
+              <Top>2.873cm</Top>
               <Left>17.79953cm</Left>
               <Height>0.6cm</Height>
               <Width>2.66133cm</Width>
@@ -697,7 +692,7 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>3.34437cm</Top>
+              <Top>3.50828cm</Top>
               <Left>3.66792cm</Left>
               <Height>0.6cm</Height>
               <Width>7.75cm</Width>
@@ -713,6 +708,7 @@
               </Style>
             </Textbox>
             <Textbox Name="Textbox4">
+              <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
                 <Paragraph>
@@ -728,16 +724,53 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>4.08642cm</Top>
+              <Top>4.39051cm</Top>
               <Left>3.66792cm</Left>
-              <Height>0.91657cm</Height>
+              <Height>0.6cm</Height>
               <Width>7.75cm</Width>
               <ZIndex>3</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <VerticalAlign>Top</VerticalAlign>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
+            <Textbox Name="Textbox5">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Fields!DocInfo_2.Value</Value>
+                      <Style>
+                        <FontFamily>Tahoma</FontFamily>
+                      </Style>
+                    </TextRun>
+                    <TextRun>
+                      <Value>=Fields!DocInfo_3.Value</Value>
+                      <Style>
+                        <FontFamily>Tahoma</FontFamily>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <rd:DefaultName>Textbox1</rd:DefaultName>
+              <Top>5.33799cm</Top>
+              <Left>3.66792cm</Left>
+              <Height>1.57681cm</Height>
+              <Width>8.04104cm</Width>
+              <ZIndex>4</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
                 <PaddingTop>2pt</PaddingTop>
@@ -761,11 +794,11 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>3.42374cm</Top>
+              <Top>3.58765cm</Top>
               <Left>15.99662cm</Left>
               <Height>0.6cm</Height>
               <Width>4.85cm</Width>
-              <ZIndex>4</ZIndex>
+              <ZIndex>5</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -793,11 +826,11 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>4.2266cm</Top>
+              <Top>4.39051cm</Top>
               <Left>15.99662cm</Left>
               <Height>1.5cm</Height>
               <Width>4.85cm</Width>
-              <ZIndex>5</ZIndex>
+              <ZIndex>6</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -825,11 +858,11 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>5.8536cm</Top>
+              <Top>6.01751cm</Top>
               <Left>15.99662cm</Left>
               <Height>1.09525cm</Height>
               <Width>4.85cm</Width>
-              <ZIndex>6</ZIndex>
+              <ZIndex>7</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -859,11 +892,11 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>8.68804cm</Top>
+              <Top>8.63512cm</Top>
               <Left>0.05292cm</Left>
               <Height>0.9cm</Height>
               <Width>3.16229cm</Width>
-              <ZIndex>7</ZIndex>
+              <ZIndex>8</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -894,11 +927,11 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>8.68804cm</Top>
+              <Top>8.63512cm</Top>
               <Left>4.03542cm</Left>
               <Height>0.9cm</Height>
               <Width>4cm</Width>
-              <ZIndex>8</ZIndex>
+              <ZIndex>9</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -929,11 +962,11 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>8.68804cm</Top>
+              <Top>8.63512cm</Top>
               <Left>8.17653cm</Left>
               <Height>0.9cm</Height>
               <Width>3.84125cm</Width>
-              <ZIndex>9</ZIndex>
+              <ZIndex>10</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -964,11 +997,11 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>8.68804cm</Top>
+              <Top>8.63512cm</Top>
               <Left>12.67042cm</Left>
               <Height>0.9cm</Height>
               <Width>3.60313cm</Width>
-              <ZIndex>10</ZIndex>
+              <ZIndex>11</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -999,11 +1032,11 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>8.68804cm</Top>
+              <Top>8.63512cm</Top>
               <Left>16.7842cm</Left>
               <Height>0.9cm</Height>
               <Width>4cm</Width>
-              <ZIndex>11</ZIndex>
+              <ZIndex>12</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1032,11 +1065,11 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>6.51276cm</Top>
+              <Top>6.96771cm</Top>
               <Left>3.66792cm</Left>
               <Height>0.6cm</Height>
               <Width>7.75cm</Width>
-              <ZIndex>12</ZIndex>
+              <ZIndex>13</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1047,57 +1080,6 @@
                 <PaddingBottom>2pt</PaddingBottom>
               </Style>
             </Textbox>
-            <Rectangle Name="Rectangle5">
-              <ReportItems>
-                <Textbox Name="Textbox5">
-                  <KeepTogether>true</KeepTogether>
-                  <Paragraphs>
-                    <Paragraph>
-                      <TextRuns>
-                        <TextRun>
-                          <Value>=Fields!DocInfo_2.Value</Value>
-                          <Style>
-                            <FontFamily>Tahoma</FontFamily>
-                          </Style>
-                        </TextRun>
-                        <TextRun>
-                          <Value>=Fields!DocInfo_3.Value</Value>
-                          <Style>
-                            <FontFamily>Tahoma</FontFamily>
-                          </Style>
-                        </TextRun>
-                      </TextRuns>
-                      <Style />
-                    </Paragraph>
-                  </Paragraphs>
-                  <rd:DefaultName>Textbox1</rd:DefaultName>
-                  <Top>0cm</Top>
-                  <Left>0cm</Left>
-                  <Height>1.40394cm</Height>
-                  <Width>7.75cm</Width>
-                  <Style>
-                    <Border>
-                      <Style>None</Style>
-                    </Border>
-                    <PaddingLeft>2pt</PaddingLeft>
-                    <PaddingRight>2pt</PaddingRight>
-                    <PaddingTop>2pt</PaddingTop>
-                    <PaddingBottom>2pt</PaddingBottom>
-                  </Style>
-                </Textbox>
-              </ReportItems>
-              <KeepTogether>true</KeepTogether>
-              <Top>5.03827cm</Top>
-              <Left>3.66792cm</Left>
-              <Height>1.40394cm</Height>
-              <Width>7.90214cm</Width>
-              <ZIndex>13</ZIndex>
-              <Style>
-                <Border>
-                  <Style>None</Style>
-                </Border>
-              </Style>
-            </Rectangle>
           </ReportItems>
           <Style>
             <Border>
@@ -1130,8 +1112,8 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>0.01437in</Top>
-              <Left>17.45128cm</Left>
+              <Top>0.05556in</Top>
+              <Left>17.45127cm</Left>
               <Height>0.6cm</Height>
               <Width>3.28cm</Width>
               <Style>
@@ -1165,8 +1147,8 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>0.6365cm</Top>
-              <Left>17.45128cm</Left>
+              <Top>0.74111cm</Top>
+              <Left>17.45127cm</Left>
               <Height>0.6cm</Height>
               <Width>3.28cm</Width>
               <ZIndex>1</ZIndex>
@@ -1199,8 +1181,8 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>1.30706cm</Top>
-              <Left>17.45128cm</Left>
+              <Top>1.41167cm</Top>
+              <Left>17.45127cm</Left>
               <Height>0.6cm</Height>
               <Width>3.28cm</Width>
               <ZIndex>2</ZIndex>
@@ -1237,8 +1219,8 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>1.97761cm</Top>
-              <Left>17.45128cm</Left>
+              <Top>2.08222cm</Top>
+              <Left>17.45127cm</Left>
               <Height>0.6cm</Height>
               <Width>3.28cm</Width>
               <ZIndex>3</ZIndex>
@@ -1270,8 +1252,8 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>1.97761cm</Top>
-              <Left>0.3cm</Left>
+              <Top>2.08222cm</Top>
+              <Left>0.29999cm</Left>
               <Height>0.6cm</Height>
               <Width>12cm</Width>
               <ZIndex>4</ZIndex>
@@ -1303,8 +1285,8 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>1.30706cm</Top>
-              <Left>15.1cm</Left>
+              <Top>1.41167cm</Top>
+              <Left>15.09999cm</Left>
               <Height>0.6cm</Height>
               <Width>1.8cm</Width>
               <ZIndex>5</ZIndex>
