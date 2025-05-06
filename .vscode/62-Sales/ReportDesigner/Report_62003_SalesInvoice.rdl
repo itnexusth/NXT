@@ -55,7 +55,7 @@
                                   </Style>
                                 </TextRun>
                                 <TextRun>
-                                  <Value>=RunningValue(Fields!SalesLine_No_.Value,CountDistinct,Nothing)</Value>
+                                  <Value>=RunningValue((Fields!SalesLine_No_.Value)and(Fields!SalesLine_Unit_Price.Value),CountDistinct,Nothing)</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                   </Style>
