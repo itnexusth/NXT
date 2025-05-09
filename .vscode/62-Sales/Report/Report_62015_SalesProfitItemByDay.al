@@ -100,26 +100,37 @@ report 62015 "NXTSalesProfitItemByDay"
         ValueEntry.SetRange("Item Ledger Entry Type", ValueEntry."Item Ledger Entry Type"::Sale);
         ValueEntry.SetRange("Expected Cost", false);
         ValueEntry.SetFilter("Posting Date", '%1..%2', StartDate, EndDate);
+        ValueEntry.SetFilter(Adjustment, '%1', false);
         if ValueEntry.FindFirst() then begin
             repeat
-                Clear(SalesAmount);
-                Clear(ActualAmount);
-                // ValueEntry.CalcSums("Sales Amount (Actual)", "Cost Amount (Actual)");
-                SalesAmount := ValueEntry."Sales Amount (Actual)";
-                ActualAmount := ValueEntry."Cost Amount (Actual)";
-                Line += 1;
-                SalesInvoiceLineReport.Init();
-                SalesInvoiceLineReport."Document No." := Format(Line);
-                SalesInvoiceLineReport."No." := ValueEntry."Item No.";
-                SalesInvoiceLineReport."Line No." := Line;
-                SalesInvoiceLineReport.Type := SalesInvoiceLineReport.Type::" ";
-                SalesInvoiceLineReport."Sell-to Customer No." := CustomerNo;
-                SalesInvoiceLineReport."Posting Date" := ValueEntry."Posting Date";
-                SalesInvoiceLineReport."Line Amount" := SalesAmount;
-                SalesInvoiceLineReport.Amount := Abs(ActualAmount);
-                SalesInvoiceLineReport.Description := ValueEntry."Salespers./Purch. Code";
-                SalesInvoiceLineReport.Quantity := Abs(ValueEntry."Valued Quantity");
-                SalesInvoiceLineReport.Insert(true);
+                ValueEntry2.Reset();
+                ValueEntry2.SetRange("Item Ledger Entry Type", ValueEntry."Item Ledger Entry Type"::Sale);
+                ValueEntry2.SetRange("Expected Cost", false);
+                ValueEntry2.SetFilter("Posting Date", '%1..%2', StartDate, EndDate);
+                ValueEntry2.SetFilter(Adjustment, '%1', false);
+                ValueEntry2.SetRange("Item No.", ValueEntry."Item No.");
+                ValueEntry2.SetRange("Document No.", ValueEntry."Document No.");
+                if ValueEntry2.FindFirst() then begin
+                    ValueEntry2.CalcSums("Valued Quantity", "Sales Amount (Actual)", "Cost Amount (Actual)");
+                    Clear(SalesAmount);
+                    Clear(ActualAmount);
+                    // ValueEntry.CalcSums("Sales Amount (Actual)", "Cost Amount (Actual)");
+                    SalesAmount := ValueEntry2."Sales Amount (Actual)";
+                    ActualAmount := ValueEntry2."Cost Amount (Actual)";
+                    Line += 1;
+                    SalesInvoiceLineReport.Init();
+                    SalesInvoiceLineReport."Document No." := Format(Line);
+                    SalesInvoiceLineReport."No." := ValueEntry2."Item No.";
+                    SalesInvoiceLineReport."Line No." := Line;
+                    SalesInvoiceLineReport.Type := SalesInvoiceLineReport.Type::" ";
+                    SalesInvoiceLineReport."Sell-to Customer No." := CustomerNo;
+                    SalesInvoiceLineReport."Posting Date" := ValueEntry2."Posting Date";
+                    SalesInvoiceLineReport."Line Amount" := SalesAmount;
+                    SalesInvoiceLineReport.Amount := Abs(ActualAmount);
+                    SalesInvoiceLineReport.Description := ValueEntry2."Salespers./Purch. Code";
+                    SalesInvoiceLineReport.Quantity := Abs(ValueEntry2."Valued Quantity");
+                    SalesInvoiceLineReport.Insert(true);
+                end;
             until ValueEntry.Next = 0;
         end;
         InsertSalesInvBeforePost();
@@ -148,7 +159,7 @@ report 62015 "NXTSalesProfitItemByDay"
         EndDate: Date;
         SalesPersonName: Text;
         Cust: Record Customer;
-        ValueEntry: Record "Value Entry";
+        ValueEntry, ValueEntry2 : Record "Value Entry";
 
     procedure InsertSalesInvBeforePost()
     begin
