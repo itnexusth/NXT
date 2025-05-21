@@ -72,6 +72,8 @@ report 62014 "NXTSalesProfitCustomerByDay"
                 field(CustomerFilter; CustomerFilter)
                 {
                     ApplicationArea = All;
+                    Caption = 'Customer No.';
+                    TableRelation = Customer."No.";
                 }
             }
         }
