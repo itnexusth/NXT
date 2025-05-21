@@ -9,7 +9,7 @@
       <am:Name>MSRB</am:Name>
       <am:Version>15.0.20283.0</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2025-05-05T11:22:29.7399430Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2025-05-21T08:24:36.3447218Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -1072,7 +1072,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!NXT_Total_Material_Weight_Kg_.Value</Value>
+                                  <Value>=Fields!NXT_Cost_Unit.Value</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>7pt</FontSize>
@@ -1790,11 +1790,11 @@ End Function
         <Field Name="ShowReportFilter">
           <DataField>ShowReportFilter</DataField>
         </Field>
-        <Field Name="NXT_Total_Material_Weight_Kg_">
-          <DataField>NXT_Total_Material_Weight_Kg_</DataField>
+        <Field Name="NXT_Cost_Unit">
+          <DataField>NXT_Cost_Unit</DataField>
         </Field>
-        <Field Name="NXT_Total_Material_Weight_Kg_Format">
-          <DataField>NXT_Total_Material_Weight_Kg_Format</DataField>
+        <Field Name="NXT_Cost_UnitFormat">
+          <DataField>NXT_Cost_UnitFormat</DataField>
         </Field>
         <Field Name="NXT_Total_Material_Cost">
           <DataField>NXT_Total_Material_Cost</DataField>

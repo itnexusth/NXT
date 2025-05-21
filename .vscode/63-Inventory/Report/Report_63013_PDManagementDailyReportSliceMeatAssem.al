@@ -19,7 +19,7 @@ report 63013 "NXT PD Management-Assembly"
             column(ComInfo_Text_1; ComInfo_Text[1]) { }
             column(USERID; _USERID) { }
             column(ShowReportFilter; ShowReportFilter) { }
-            column(NXT_Total_Material_Weight_Kg_; TotalWeight) { }
+            column(NXT_Cost_Unit; UnitCost) { }
             column(NXT_Total_Material_Cost; TotalCost) { }
             column(CostXProducedWeight; "NXT Material Cost(B/kg)") { }
             column(Quantity_RM; Abs(Quantity)) { }
@@ -44,7 +44,7 @@ report 63013 "NXT PD Management-Assembly"
                 FunctionCenter."BWK CompanyInformation"(ComInfo_Text, false);
                 Clear(MaterialWeight);
                 Clear(SeasoningWeight);
-                Clear(TotalWeight);
+                Clear(UnitCost);
                 Clear(TotalCost);
                 Clear(ItemNoRM);
                 Clear(DescriptionRM);
@@ -56,7 +56,7 @@ report 63013 "NXT PD Management-Assembly"
                 if lrecItemLedg.FindFirst() then begin
                     repeat
                         lrecItemLedg.CalcFields("Cost Amount (Actual)");
-                        TotalWeight += lrecItemLedg.GetUnitCostLCY();
+                        // TotalWeight += lrecItemLedg.GetUnitCostLCY();
                         TotalCost += lrecItemLedg."Cost Amount (Actual)";
                     until lrecItemLedg.Next = 0;
                 end;
@@ -110,7 +110,7 @@ report 63013 "NXT PD Management-Assembly"
                             PostedAssemblyLines."NXT Production Type"::"Pork Cha-Shu":
                                 begin
                                     if PostedAssemblyLines."NXT Pork RM Meat" then begin
-                                        MaterialWeight += PostedAssemblyLines."NXT Pork Weight After Cut/Trim";
+                                        MaterialWeight += PostedAssemblyLines."NXT Material Weight(Kg)";
                                         ItemNoRM := PostedAssemblyLines."No.";
                                         DescriptionRM := PostedAssemblyLines.Description;
                                     end
@@ -123,13 +123,15 @@ report 63013 "NXT PD Management-Assembly"
                                                 begin
                                                     ItemNoRM := LItem."No.";
                                                     DescriptionRM := LItem.Description;
-                                                    MaterialWeight += PostedAssemblyLines."NXT Pork Weight After Cut/Trim";
+                                                    // MaterialWeight += PostedAssemblyLines."NXT Pork Weight After Cut/Trim";
+                                                    MaterialWeight += PostedAssemblyLines."NXT Material Weight(Kg)";
                                                 end;
                                             'FG-002':
                                                 begin
                                                     ItemNoRM := LItem."No.";
                                                     DescriptionRM := LItem.Description;
-                                                    MaterialWeight += PostedAssemblyLines."NXT Pork Weight After Cut/Trim";
+                                                    // MaterialWeight += PostedAssemblyLines."NXT Pork Weight After Cut/Trim";
+                                                    MaterialWeight += PostedAssemblyLines."NXT Material Weight(Kg)";
                                                 end;
                                             else begin
                                                 SeasoningWeight += PostedAssemblyLines."NXT Material Weight(Kg)";
@@ -186,6 +188,8 @@ report 63013 "NXT PD Management-Assembly"
                             YieldItem := (ProductWeight / (MaterialWeight + SeasoningWeight)) * 100
                     end;
                     DiffYield := YieldItem - SettingYield;
+                    if MaterialWeight <> 0 then
+                        UnitCost := TotalCost / MaterialWeight;
                 end;
             end;
 
@@ -227,7 +231,7 @@ report 63013 "NXT PD Management-Assembly"
         SeasoningWeight: Decimal;
         ProductWeight: Decimal;
         Pack: Decimal;
-        TotalWeight: Decimal;
+        UnitCost: Decimal;
         TotalCost: Decimal;
         PostedAssemblyLines: Record "Posted Assembly Line";
         ItemNoRM: Code[20];
