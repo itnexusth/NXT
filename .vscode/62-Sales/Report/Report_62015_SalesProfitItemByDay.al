@@ -111,10 +111,9 @@ report 62015 "NXTSalesProfitItemByDay"
                 ValueEntry2.SetRange("Item No.", ValueEntry."Item No.");
                 ValueEntry2.SetRange("Document No.", ValueEntry."Document No.");
                 if ValueEntry2.FindFirst() then begin
-                    ValueEntry2.CalcSums("Valued Quantity", "Sales Amount (Actual)", "Cost Amount (Actual)");
+                    ValueEntry2.CalcSums("Item Ledger Entry Quantity", "Sales Amount (Actual)", "Cost Amount (Actual)");
                     Clear(SalesAmount);
                     Clear(ActualAmount);
-                    // ValueEntry.CalcSums("Sales Amount (Actual)", "Cost Amount (Actual)");
                     SalesAmount := ValueEntry2."Sales Amount (Actual)";
                     ActualAmount := ValueEntry2."Cost Amount (Actual)";
                     Line += 1;
@@ -126,9 +125,9 @@ report 62015 "NXTSalesProfitItemByDay"
                     SalesInvoiceLineReport."Sell-to Customer No." := CustomerNo;
                     SalesInvoiceLineReport."Posting Date" := ValueEntry2."Posting Date";
                     SalesInvoiceLineReport."Line Amount" := SalesAmount;
-                    SalesInvoiceLineReport.Amount := Abs(ActualAmount);
+                    SalesInvoiceLineReport.Amount := ActualAmount;
                     SalesInvoiceLineReport.Description := ValueEntry2."Salespers./Purch. Code";
-                    SalesInvoiceLineReport.Quantity := Abs(ValueEntry2."Valued Quantity");
+                    SalesInvoiceLineReport.Quantity := Abs(ValueEntry2."Item Ledger Entry Quantity");
                     SalesInvoiceLineReport.Insert(true);
                 end;
             until ValueEntry.Next = 0;
