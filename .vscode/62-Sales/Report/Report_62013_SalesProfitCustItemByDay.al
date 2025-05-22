@@ -28,7 +28,7 @@ report 62013 "NXTSalesProfitCust&ItemByDay"
             column(Posting_Date; "Posting Date") { }
             column(SalesPersonName; SalesPersonName) { }
             column(Cust_Name; Cust.Name) { }
-            column(Quantity; Abs(Quantity)) { }
+            column(Quantity; Quantity) { }
             column(Cust_SearchName; Cust."Search Name") { }
 
             trigger OnAfterGetRecord()
