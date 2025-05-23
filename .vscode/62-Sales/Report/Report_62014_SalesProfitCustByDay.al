@@ -95,7 +95,7 @@ report 62014 "NXTSalesProfitCustomerByDay"
         ValueEntry.SetRange("Item Ledger Entry Type", ValueEntry."Item Ledger Entry Type"::Sale);
         ValueEntry.SetRange("Expected Cost", false);
         ValueEntry.SetFilter("Posting Date", '%1..%2', StartDate, EndDate);
-        ValueEntry.SetFilter(Adjustment, '%1', false);
+        // ValueEntry.SetFilter(Adjustment, '%1', false);
         if CustomerFilter <> '' then
             ValueEntry.SetFilter("Source No.", CustomerFilter);
         if ValueEntry.FindFirst() then begin
@@ -104,7 +104,7 @@ report 62014 "NXTSalesProfitCustomerByDay"
                 ValueEntry2.SetRange("Item Ledger Entry Type", ValueEntry."Item Ledger Entry Type"::Sale);
                 ValueEntry2.SetRange("Expected Cost", false);
                 ValueEntry2.SetFilter("Posting Date", '%1..%2', StartDate, EndDate);
-                ValueEntry2.SetFilter(Adjustment, '%1', false);
+                // ValueEntry2.SetFilter(Adjustment, '%1', false);
                 ValueEntry2.SetRange("Source No.", ValueEntry."Source No.");
                 ValueEntry2.SetRange("Document No.", ValueEntry."Document No.");
                 if ValueEntry2.FindFirst() then begin
