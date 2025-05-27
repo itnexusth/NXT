@@ -6,7 +6,7 @@
             "request": "launch",
             "type": "al",
             "environmentType": "Sandbox",
-            "environmentName": "NXT-DEVGolive",
+            "environmentName": "NXT-UAT",
             "startupObjectId": 22,
             "startupObjectType": "Page",
             "breakOnError": "All",

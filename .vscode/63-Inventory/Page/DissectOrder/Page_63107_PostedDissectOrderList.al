@@ -170,23 +170,23 @@ page 63107 "NXT Posted Dissect Order List"
     var
         myInt: Integer;
 
-    trigger OnAfterGetRecord()
-    var
-        lRecItemLedg: Record "Item Ledger Entry";
-        lRecCostAmount: Decimal;
-        lRecValueEntry: Record "Value Entry";
-        DocNo: Code[20];
-    begin
-        Clear(lRecCostAmount);
-        lRecItemLedg.Reset();
-        lRecItemLedg.SetRange("Document No.", Rec."No.");
-        if lRecItemLedg.FindFirst() then begin
-            repeat
-                lRecItemLedg.CalcFields("Cost Amount (Actual)");
-                lRecCostAmount += lRecItemLedg."Cost Amount (Actual)";
-            until lRecItemLedg.Next = 0;
-            Rec."NXT Sum Cost Amount Act" := Abs(lRecCostAmount);
-            Rec.Modify();
-        end;
-    end;
+    // trigger OnAfterGetRecord()
+    // var
+    //     lRecItemLedg: Record "Item Ledger Entry";
+    //     lRecCostAmount: Decimal;
+    //     lRecValueEntry: Record "Value Entry";
+    //     DocNo: Code[20];
+    // begin
+    //     Clear(lRecCostAmount);
+    //     lRecItemLedg.Reset();
+    //     lRecItemLedg.SetRange("Document No.", Rec."No.");
+    //     if lRecItemLedg.FindFirst() then begin
+    //         repeat
+    //             lRecItemLedg.CalcFields("Cost Amount (Actual)");
+    //             lRecCostAmount += lRecItemLedg."Cost Amount (Actual)";
+    //         until lRecItemLedg.Next = 0;
+    //         Rec."NXT Sum Cost Amount Act" := Abs(lRecCostAmount);
+    //         Rec.Modify();
+    //     end;
+    // end;
 }
