@@ -2,7 +2,14 @@ pageextension 60017 "NXT Sales Vat Subpage" extends "BWK Sales Vat Subpage"
 {
     layout
     {
-        // Add changes to page layout here
+        addafter("BWK Customer No.")
+        {
+            field("NXT Ship to"; Rec."NXT Ship to")
+            {
+                ApplicationArea = All;
+                Caption = 'SHIP TO';
+            }
+        }
     }
 
     actions

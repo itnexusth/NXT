@@ -9,7 +9,7 @@
       <am:Name>MSRB</am:Name>
       <am:Version>15.0.20283.0</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2025-05-21T16:51:17.8811126Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2025-05-30T07:14:09.1991892Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -1862,7 +1862,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!Quantity.Value</Value>
+                                  <Value>=Abs(Code.AddToTotal(Sum(Fields!Quantity.Value)))</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1890,14 +1890,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="ActualAmount3">
+                        <Textbox Name="SalesAmount">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!SalesAmount.Value</Value>
+                                  <Value>=Code.AddToTotalSales(Sum(Fields!SalesAmount.Value))</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1910,7 +1910,6 @@
                               </Style>
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>ActualAmount</rd:DefaultName>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -1925,14 +1924,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="SalesAmount3">
+                        <Textbox Name="ActualAmount">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!ActualAmount.Value</Value>
+                                  <Value>=Abs(Code.AddToTotalCost(Sum(Fields!ActualAmount.Value)))</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1945,7 +1944,6 @@
                               </Style>
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>SalesAmount</rd:DefaultName>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -1967,7 +1965,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!SalesAmount.Value - Fields!ActualAmount.Value</Value>
+                                  <Value>=ReportItems!SalesAmount.Value - ReportItems!ActualAmount.Value</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -3127,7 +3125,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(MAX(Fields!Quantity.Value,"ItemNo"))</Value>
+                                  <Value>=Abs(Code.GetFinalTotal())</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -3169,7 +3167,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(MAX(Fields!SalesAmount.Value,"ItemNo"))</Value>
+                                  <Value>=Code.GetFinalTotalSales()</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -3210,7 +3208,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(MAX(Fields!ActualAmount.Value,"ItemNo"))</Value>
+                                  <Value>=Abs(Code.GetFinalTotalCost())</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -3797,6 +3795,39 @@ Public Function CalTotal(ByVal Value1 As Decimal, ByVal Value2 As Decimal)As Dou
     end if
     Total = (Value1/Value2)*100
     Return Math.Truncate(Total * Factor)/Factor
+End Function
+
+Public RunningTotal As Decimal = 0
+Public RunningTotalCost As Decimal = 0
+Public RunningTotalSales As Decimal = 0
+
+Public Function AddToTotal(ByVal value As Decimal) As Decimal
+    RunningTotal = RunningTotal + value
+    Return value
+End Function
+
+Public Function GetFinalTotal() As Decimal
+    Return RunningTotal
+End Function
+
+
+Public Function AddToTotalSales(ByVal value As Decimal) As Decimal
+    RunningTotalSales = RunningTotalSales + value
+    Return value
+End Function
+
+Public Function GetFinalTotalSales() As Decimal
+    Return RunningTotalSales
+End Function
+
+
+Public Function AddToTotalCost(ByVal value As Decimal) As Decimal
+    RunningTotalCost = RunningTotalCost + value
+    Return value
+End Function
+
+Public Function GetFinalTotalCost() As Decimal
+    Return RunningTotalCost
 End Function
 </Code>
   <Language>=User!Language</Language>

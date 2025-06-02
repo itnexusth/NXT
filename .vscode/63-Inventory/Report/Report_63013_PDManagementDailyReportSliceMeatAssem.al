@@ -12,6 +12,7 @@ report 63013 "NXT PD Management-Assembly"
         dataitem("Posted Assembly Header"; "Posted Assembly Header")
         {
             RequestFilterFields = "No.";
+            DataItemTableView = where(Reversed = filter(false));
             column(No_FG; "No.") { }
             column(Item_No_FG; "Item No.") { }
             column(Description_FG; Description) { }
@@ -188,8 +189,8 @@ report 63013 "NXT PD Management-Assembly"
                             YieldItem := (ProductWeight / (MaterialWeight + SeasoningWeight)) * 100
                     end;
                     DiffYield := YieldItem - SettingYield;
-                    if MaterialWeight <> 0 then
-                        UnitCost := TotalCost / MaterialWeight;
+                    if ProductWeight <> 0 then
+                        UnitCost := TotalCost / ProductWeight;
                 end;
             end;
 
