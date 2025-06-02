@@ -1,3 +1,7 @@
+/// <summary>
+/// Report BWK Sales Return Receipt (ID 50040).
+/// </summary>
+/// //Customize BW.WW LEK Wannarat 19-12-2024 
 report 62014 "NXTSalesProfitCustomerByDay"
 {
     Caption = 'Sales Profit Customer By Day - NXT';
@@ -8,23 +12,23 @@ report 62014 "NXTSalesProfitCustomerByDay"
 
     dataset
     {
-        dataitem(SalesInvoiceLineReport; "Sales Invoice Line")
+        dataitem(SalesInvoiceLineReport; "NXT Sales Cost")
         {
             UseTemporary = true;
-            column(ItemNo; "No.") { }
+            column(ComInfo_Text_1; ComInfo_Text[1]) { }
+            column(ShowReportFilter; ShowReportFilter) { }
+            column(USERID; _USERID) { }
+            column(ItemNo; "Item No.") { }
             column(Line_No_; "Line No.") { }
-            column(CustomerNo; "Sell-to Customer No.") { }
+            column(CustomerNo; "Customer No.") { }
             column(Item_Des; ItemDes) { }
-            column(SalesAmount; Abs("Line Amount")) { }
-            column(ActualAmount; Abs(Amount)) { }
+            column(SalesAmount; "Sales Amount") { }
+            column(ActualAmount; "Cost Amount") { }
             column(Posting_Date; "Posting Date") { }
             column(SalesPersonName; SalesPersonName) { }
             column(Cust_Name; Cust.Name) { }
             column(Quantity; Quantity) { }
             column(Cust_SearchName; Cust."Search Name") { }
-            column(ComInfo_Text_1; ComInfo_Text[1]) { }
-            column(ShowReportFilter; ShowReportFilter) { }
-            column(USERID; _USERID) { }
 
             trigger OnAfterGetRecord()
             var
@@ -32,25 +36,24 @@ report 62014 "NXTSalesProfitCustomerByDay"
             begin
                 FunctionCenter."BWK CompanyInformation"(ComInfo_Text, false);
 
-                if not Items.Get("No.") then
+                if not Items.Get("Item No.") then
                     Items.Init();
 
                 ItemDes := Items.Description;
 
                 Clear(SalesPersonName);
                 Saleperson.Reset();
-                Saleperson.SetRange(Code, SalesInvoiceLineReport.Description);
+                Saleperson.SetRange(Code, SalesInvoiceLineReport."Sales Person Code");
                 if Saleperson.FindFirst() then
                     SalesPersonName := Saleperson.Name;
 
-                if (SalesInvoiceLineReport."Line Amount" = 0) and (SalesInvoiceLineReport.Amount = 0) then
-                    CurrReport.Skip();
+                // if (SalesInvoiceLineReport."Sales Amount" = 0) and (SalesInvoiceLineReport."Cost Amount" = 0) then
+                //     CurrReport.Skip();
 
-                if not Cust.Get(SalesInvoiceLineReport."Sell-to Customer No.") then
+                if not Cust.Get(SalesInvoiceLineReport."Customer No.") then
                     Cust.Init();
             end;
         }
-
     }
 
     requestpage
@@ -68,6 +71,12 @@ report 62014 "NXTSalesProfitCustomerByDay"
                 {
                     ApplicationArea = All;
                     Caption = 'Date End';
+                }
+                field(ItemFilter; ItemFilter)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Item Filter';
+                    TableRelation = Item."No.";
                 }
                 field(CustomerFilter; CustomerFilter)
                 {
@@ -92,42 +101,36 @@ report 62014 "NXTSalesProfitCustomerByDay"
         SalesInvoiceLineReport.DeleteAll(true);
 
         ValueEntry.Reset();
-        ValueEntry.SetRange("Item Ledger Entry Type", ValueEntry."Item Ledger Entry Type"::Sale);
-        ValueEntry.SetRange("Expected Cost", false);
+        ValueEntry.SetFilter("Item Ledger Entry Type", '%1', ValueEntry."Item Ledger Entry Type"::Sale);
+        ValueEntry.SetFilter("Expected Cost", '%1', false);
         ValueEntry.SetFilter("Posting Date", '%1..%2', StartDate, EndDate);
-        ValueEntry.SetFilter(Adjustment, '%1', false);
+        ValueEntry.SetFilter("Document Type", '%1', ValueEntry."Document Type"::"Sales Invoice");
+        if ItemFilter <> '' then
+            ValueEntry.SetFilter("Item No.", ItemFilter);
         if CustomerFilter <> '' then
-            ValueEntry.SetFilter("Source No.", '%1', CustomerFilter);
+            ValueEntry.SetFilter("Source No.", CustomerFilter);
+
         if ValueEntry.FindFirst() then begin
             repeat
-                ValueEntry2.Reset();
-                ValueEntry2.SetRange("Item Ledger Entry Type", ValueEntry."Item Ledger Entry Type"::Sale);
-                ValueEntry2.SetRange("Expected Cost", false);
-                ValueEntry2.SetFilter("Posting Date", '%1..%2', StartDate, EndDate);
-                ValueEntry2.SetFilter(Adjustment, '%1', false);
-                ValueEntry2.SetRange("Source No.", ValueEntry."Source No.");
-                ValueEntry2.SetRange("Document No.", ValueEntry."Document No.");
-                if ValueEntry2.FindFirst() then begin
-                    ValueEntry2.CalcSums("Valued Quantity", "Sales Amount (Actual)", "Cost Amount (Actual)");
-                    // if ValueEntry2."Source No." <> '' then begin
-                    Line += 1;
-                    SalesInvoiceLineReport.Init();
-                    SalesInvoiceLineReport."Document No." := Format(Line);
-                    SalesInvoiceLineReport."No." := ValueEntry2."Item No.";
-                    SalesInvoiceLineReport."Line No." := Line;
-                    SalesInvoiceLineReport.Type := SalesInvoiceLineReport.Type::" ";
-                    SalesInvoiceLineReport."Sell-to Customer No." := ValueEntry2."Source No.";
-                    SalesInvoiceLineReport."Posting Date" := ValueEntry2."Posting Date";
-                    SalesInvoiceLineReport."Line Amount" := ValueEntry2."Sales Amount (Actual)";
-                    SalesInvoiceLineReport.Amount := ValueEntry2."Cost Amount (Actual)";
-                    SalesInvoiceLineReport.Description := ValueEntry2."Salespers./Purch. Code";
-                    SalesInvoiceLineReport.Quantity := Abs(ValueEntry2."Valued Quantity");
-                    SalesInvoiceLineReport.Insert(true);
-                    // end;
-                end;
+                Line += 1;
+                SalesInvoiceLineReport.Init();
+                SalesInvoiceLineReport."No." := Format(Line);
+                SalesInvoiceLineReport."Item No." := ValueEntry."Item No.";
+                SalesInvoiceLineReport."Line No." := Line;
+                SalesInvoiceLineReport."Customer No." := ValueEntry."Source No.";
+                SalesInvoiceLineReport."Posting Date" := ValueEntry."Posting Date";
+                SalesInvoiceLineReport."Sales Amount" := ValueEntry."Sales Amount (Actual)";
+                SalesInvoiceLineReport."Cost Amount" := ValueEntry."Cost Amount (Actual)";
+                SalesInvoiceLineReport."Sales Person Code" := ValueEntry."Salespers./Purch. Code";
+                if ValueEntry.Adjustment = false then
+                    SalesInvoiceLineReport.Quantity := ValueEntry."Valued Quantity"
+                else
+                    SalesInvoiceLineReport.Quantity := 0;
+                SalesInvoiceLineReport.Insert(true);
             until ValueEntry.Next = 0;
         end;
         InsertSalesInvBeforePost();
+
     end;
 
     var
@@ -142,10 +145,6 @@ report 62014 "NXTSalesProfitCustomerByDay"
         MonthName: Text;
         SalesAmount: Decimal;
         ActualAmount: Decimal;
-        FilterItem: Query "NXT Item Sales Report";
-        SalesInvoiceLine: Query "NXT Item Sales Report";
-        ItemLedgerEntry: Query "NXT Item Ledger Entry";
-        YearFilter, MonthStart, MonthEnd : Integer;
         Line: Integer;
         ItemFilter: Text;
         SalesHeader: Record "Sales Header";
@@ -157,55 +156,41 @@ report 62014 "NXTSalesProfitCustomerByDay"
         EndDate: Date;
         SalesPersonName: Text;
         Cust: Record Customer;
-        CustomerFilter: Text;
         ValueEntry, ValueEntry2 : Record "Value Entry";
+        CustomerFilter: Text;
 
     procedure InsertSalesInvBeforePost()
     begin
         SalesHeader.Reset();
-        SalesHeader.SetRange("Document Type", SalesHeader."Document Type"::Invoice);
-        if EndDate = 0D then
-            EndDate := Today;
-        if StartDate <> 0D then
-            SalesHeader.SetFilter("Posting Date", '%1..%2', StartDate, EndDate);
-
-        SalesHeader.SetRange(Status, SalesHeader.Status::Released);
+        SalesHeader.SetFilter("Document Type", '%1', SalesHeader."Document Type"::Invoice);
+        SalesHeader.SetFilter("Posting Date", '%1..%2', StartDate, EndDate);
+        SalesHeader.SetFilter(Status, '%1', SalesHeader.Status::Released);
         if CustomerFilter <> '' then
             SalesHeader.SetFilter("Sell-to Customer No.", '%1', CustomerFilter);
         if SalesHeader.FindFirst() then begin
             repeat
                 Salesline.Reset();
-                Salesline.SetRange("Document Type", SalesHeader."Document Type");
-                Salesline.SetRange("Document No.", SalesHeader."No.");
-                Salesline.SetRange(Type, Salesline.Type::Item);
+                Salesline.SetFilter("Document Type", '%1', SalesHeader."Document Type");
+                Salesline.SetFilter("Document No.", '%1', SalesHeader."No.");
+                Salesline.SetFilter(Type, '%1', Salesline.Type::Item);
+                if ItemFilter <> '' then
+                    Salesline.SetFilter("No.", '%1', ItemFilter);
                 if Salesline.FindFirst() then begin
-                    Salesline.CalcSums(Quantity);
-                    Line += 1;
-                    SalesInvoiceLineReport.Reset();
-                    SalesInvoiceLineReport.SetRange("Sell-to Customer No.", SalesHeader."Sell-to Customer No.");
-                    SalesInvoiceLineReport.SetFilter("Posting Date", '%1', SalesHeader."Posting Date");
-                    SalesInvoiceLineReport.SetRange("No.", Salesline."No.");
-                    SalesInvoiceLineReport.SetRange(Description, SalesHeader."Salesperson Code");
-                    if SalesInvoiceLineReport.FindFirst() then begin
-                        SalesInvoiceLineReport."Line Amount" += Salesline."Line Amount";
-                        SalesInvoiceLineReport.Amount += Salesline.Quantity * Salesline."Unit Cost";
-                        SalesInvoiceLineReport.Quantity += Abs(Salesline.Quantity);
-                        SalesInvoiceLineReport.Modify();
-                    end
-                    else begin
+                    repeat
+                        Line += 1;
                         SalesInvoiceLineReport.Init();
-                        SalesInvoiceLineReport."Document No." := Format(Line);
-                        SalesInvoiceLineReport."No." := Salesline."No.";
+                        SalesInvoiceLineReport."No." := Format(Line);
+                        SalesInvoiceLineReport."Item No." := Salesline."No.";
                         SalesInvoiceLineReport."Line No." := Line;
-                        SalesInvoiceLineReport.Type := SalesInvoiceLineReport.Type::" ";
-                        SalesInvoiceLineReport."Sell-to Customer No." := Salesline."Sell-to Customer No.";
+                        SalesInvoiceLineReport."Customer No." := Salesline."Sell-to Customer No.";
                         SalesInvoiceLineReport."Posting Date" := SalesHeader."Posting Date";
-                        SalesInvoiceLineReport."Line Amount" := Salesline."Line Amount";
-                        SalesInvoiceLineReport.Amount := Salesline.Quantity * Salesline."Unit Cost";
-                        SalesInvoiceLineReport.Description := SalesHeader."Salesperson Code";
-                        SalesInvoiceLineReport.Quantity := Salesline.Quantity;
+                        SalesInvoiceLineReport.Quantity := Salesline.Quantity * -1;
+                        SalesInvoiceLineReport."Sales Amount" := Salesline."Line Amount";
+                        SalesInvoiceLineReport."Cost Amount" := Round(SalesInvoiceLineReport.Quantity * Salesline."Unit Cost", 0.00001, '=');
+                        // SalesInvoiceLineReport."Cost Amount" := Salesline."Unit Cost";
+                        SalesInvoiceLineReport."Sales Person Code" := SalesHeader."Salesperson Code";
                         SalesInvoiceLineReport.Insert(true);
-                    end;
+                    until Salesline.Next = 0;
                 end;
             until SalesHeader.Next = 0;
         end;

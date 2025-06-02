@@ -7,6 +7,12 @@ tableextension 60013 "NXT Tax Report Line" extends "BWK Tax Report Line"
         {
             DataClassification = ToBeClassified;
         }
+        field(60001; "NXT Ship to"; Text[250])
+        {
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = lookup(Customer."Search Name" where("No." = field("BWK Customer No.")));
+        }
     }
 
     var

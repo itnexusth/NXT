@@ -9,7 +9,7 @@
       <am:Name>MSRB</am:Name>
       <am:Version>15.0.20283.0</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2025-05-26T17:02:02.3351168Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2025-05-30T06:55:19.3513669Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -907,7 +907,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!Quantity.Value)</Value>
+                                  <Value>=Abs(Code.AddToTotal(Sum(Fields!Quantity.Value)))</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -942,7 +942,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!SalesAmount.Value)</Value>
+                                  <Value>=Code.AddToTotalSales(Sum(Fields!SalesAmount.Value))</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -976,7 +976,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!ActualAmount.Value)</Value>
+                                  <Value>=Abs(Code.AddToTotalCost(Sum(Fields!ActualAmount.Value)))</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1415,10 +1415,11 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!Quantity.Value)</Value>
+                                  <Value>=Abs(Code.GetFinalTotal())</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
                                     <Format>n2</Format>
                                   </Style>
                                 </TextRun>
@@ -1451,10 +1452,11 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!SalesAmount.Value)</Value>
+                                  <Value>=Abs(Code.GetFinalTotalSales())</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
                                     <Format>n2</Format>
                                   </Style>
                                 </TextRun>
@@ -1487,10 +1489,11 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!ActualAmount.Value)</Value>
+                                  <Value>=Abs(Code.GetFinalTotalCost())</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
                                     <Format>n2</Format>
                                   </Style>
                                 </TextRun>
@@ -2020,6 +2023,40 @@ Public Function CalTotal(ByVal Value1 As Decimal, ByVal Value2 As Decimal)As Dou
     Total = (Value1/Value2)*100
     Return Math.Truncate(Total * Factor)/Factor
 End Function
+
+Public RunningTotal As Decimal = 0
+Public RunningTotalCost As Decimal = 0
+Public RunningTotalSales As Decimal = 0
+
+Public Function AddToTotal(ByVal value As Decimal) As Decimal
+    RunningTotal = RunningTotal + value
+    Return value
+End Function
+
+Public Function GetFinalTotal() As Decimal
+    Return RunningTotal
+End Function
+
+
+Public Function AddToTotalSales(ByVal value As Decimal) As Decimal
+    RunningTotalSales = RunningTotalSales + value
+    Return value
+End Function
+
+Public Function GetFinalTotalSales() As Decimal
+    Return RunningTotalSales
+End Function
+
+
+Public Function AddToTotalCost(ByVal value As Decimal) As Decimal
+    RunningTotalCost = RunningTotalCost + value
+    Return value
+End Function
+
+Public Function GetFinalTotalCost() As Decimal
+    Return RunningTotalCost
+End Function
+
 </Code>
   <Language>=User!Language</Language>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
