@@ -106,6 +106,7 @@ report 62003 "NXT - Report Sales Invoice"
                     column(SalesLine_DocumentNo; "Document No.") { } //Customize insert 20230228 by NM for ASB2302-0169
                     column(RowNo; RowNo) { }
                     column(Amount; Amount) { }
+                    column(ItemNoAndUnitPrice; ItemNoAndUnitPrice) { }
                     trigger OnAfterGetRecord()
                     begin
                         //## Customize comment 20230228 by NM for ASB2302-0169 >>>
@@ -140,6 +141,9 @@ report 62003 "NXT - Report Sales Invoice"
                         //CurrDocNo := "Document No.";
                         OldDocNo := "Document No.";
                         //## end insert 20230228 by NM for ASB2302-0169 <<<
+
+                        Clear(ItemNoAndUnitPrice);
+                        ItemNoAndUnitPrice := StrSubstNo('%1_%2', "No.", "Unit Price");
                     end;
                 }
 
@@ -364,4 +368,5 @@ report 62003 "NXT - Report Sales Invoice"
         SelectedIndex: Integer;
         ShowDecription: Boolean;
         RecPaymentMethod: record "Payment Method";
+        ItemNoAndUnitPrice: Text;
 }
