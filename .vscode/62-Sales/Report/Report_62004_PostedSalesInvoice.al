@@ -108,6 +108,7 @@ report 62004 "NXT-Report Sales Inv Posted"
                     column(SalesLine_Quantity; Quantity) { }
                     column(SalesLine_Unit_of_Measure_Code; "Unit of Measure Code") { }
                     column(SalesLine_DocumentNo; "Document No.") { } //Customize insert 20230228 by NM for ASB2302-0169
+                    column(ItemNoAndUnitPrice; ItemNoAndUnitPrice) { }
                     trigger OnAfterGetRecord()
                     begin
                         //## Customize comment 20230228 by NM for ASB2302-0169 >>>
@@ -142,6 +143,9 @@ report 62004 "NXT-Report Sales Inv Posted"
                         //CurrDocNo := "Document No.";
                         OldDocNo := "Document No.";
                         //## end insert 20230228 by NM for ASB2302-0169 <<<
+
+                        Clear(ItemNoAndUnitPrice);
+                        ItemNoAndUnitPrice := StrSubstNo('%1_%2', "No.", "Unit Price");
                     end;
                 }
 
@@ -366,4 +370,5 @@ report 62004 "NXT-Report Sales Inv Posted"
         LoopNo: Integer;
         ShowDecription: Boolean;
         RecPaymentMethod: record "Payment Method";
+        ItemNoAndUnitPrice: Text;
 }

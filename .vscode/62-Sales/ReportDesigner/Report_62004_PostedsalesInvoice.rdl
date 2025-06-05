@@ -9,7 +9,7 @@
       <am:Name>MSRB</am:Name>
       <am:Version>15.0.20283.0</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2025-05-07T11:25:04.6562719Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2025-06-05T17:46:43.2112688Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -66,7 +66,7 @@
                                   </Style>
                                 </TextRun>
                                 <TextRun>
-                                  <Value>=RunningValue(Fields!SalesLine_No_.Value,CountDistinct,Nothing)</Value>
+                                  <Value>=RunningValue(Fields!ItemNoAndUnitPrice.Value,CountDistinct,Nothing)</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                   </Style>
@@ -124,7 +124,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!SalesLine_Quantity.Value</Value>
+                                  <Value>=Sum(Fields!SalesLine_Quantity.Value)</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <Format>#,0.00;(#,0.00);''</Format>
@@ -231,7 +231,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!SalesLine_Line_Amount.Value</Value>
+                                  <Value>=Sum(Fields!SalesLine_Line_Amount.Value)</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                     <Format>#,0.00;(#,0.00);''</Format>
@@ -1364,6 +1364,9 @@ End Function
         </Field>
         <Field Name="SalesLine_DocumentNo">
           <DataField>SalesLine_DocumentNo</DataField>
+        </Field>
+        <Field Name="ItemNoAndUnitPrice">
+          <DataField>ItemNoAndUnitPrice</DataField>
         </Field>
       </Fields>
       <Query>
