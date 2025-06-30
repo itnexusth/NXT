@@ -144,6 +144,7 @@ page 63107 "NXT Posted Dissect Order List"
                     Window: Dialog;
                     lrecItemJnlLine: Record "Item Journal Line";
                     RevaluedDissect: Codeunit "NXT Revalue Dissect Order";
+                    lrecUserSetup: Record "User Setup";
                 begin
                     CurrPage.SetSelectionFilter(lrecDissectHeader);
                     Window.OPEN(
@@ -153,6 +154,13 @@ page 63107 "NXT Posted Dissect Order List"
 
                     if lrecDissectHeader.FindSet() then begin
                         repeat
+                            lrecUserSetup.Reset();
+                            lrecUserSetup.SetFilter("User ID", '%1', UserId);
+                            lrecUserSetup.SetFilter("Allow Posting From", '<%1', lrecDissectHeader."Posting Date");
+                            lrecUserSetup.SetFilter("Allow FA Posting To", '>%1', lrecDissectHeader."Posting Date");
+                            if not lrecUserSetup.FindFirst() then
+                                Error('Can not revalued. Please check "Allow Posting" in User Setup. !!');
+
                             lrecItemJnlLine.Reset();
                             lrecItemJnlLine.SetRange("External Document No.", lrecDissectHeader."No.");
                             if not lrecItemJnlLine.FindFirst() then begin

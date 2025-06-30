@@ -6,7 +6,7 @@ codeunit 60002 "NXT Revalue Dissect Order"
         GLSetup.Get();
         DissectHeader.Reset();
         DissectHeader.SetRange("Posting Date", GLSetup."Allow Posting From", GLSetup."Allow Posting To");
-        DissectHeader.SetFilter("NXT Sum Cost Amount Act", '<>%1', 0);
+        // DissectHeader.SetFilter("NXT Sum Cost Amount Act", '<>%1', 0);
         if DissectHeader.FindFirst() then begin
             repeat
                 "NXT Revaluation Auto"(DissectHeader, true);
