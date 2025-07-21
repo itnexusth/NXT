@@ -54,16 +54,14 @@ codeunit 60002 "NXT Revalue Dissect Order"
         end;
 
         if TotalQty <> 0 then
-            UnitCostRevalue := Round(SumAmount / TotalQty, 0.00001)
-        else
-            Error('There is nothing to revaluation');
+            UnitCostRevalue := Round(SumAmount / TotalQty, 0.00001);
 
         LineNo := 10000;
         lRecItemJnl.Reset();
-        lRecItemJnl.SetRange("Journal Template Name", 'REVALUATIO');
-        lRecItemJnl.SetRange("Journal Batch Name", 'AUTO');
+        lRecItemJnl.SetFilter("Journal Template Name", '%1', 'REVALUATIO');
+        lRecItemJnl.SetFilter("Journal Batch Name", '%1', 'AUTO');
         if lRecItemJnl.FindLast() then
-            LineNo := lRecItemJnl."Line No." + 10000;
+            LineNo := lRecItemJnl."Line No.";
 
         DocNo := StrSubstNo('%1-%2', lrecDissectHeader."No.", lrecDissectHeader."NXT Count Revaluation" + 1);
 
@@ -75,7 +73,8 @@ codeunit 60002 "NXT Revalue Dissect Order"
                 if not Items.Get(lRecItemLedgEnt."Item No.") then
                     Items.Init();
 
-                if Items."Costing Method" <> Items."Costing Method"::Standard then begin
+                if (Items."Costing Method" <> Items."Costing Method"::Standard) and (Items.Blocked = false) then begin
+                    LineNo += 10000;
                     lRecItemJnl.Init();
                     lRecItemJnl.Validate("Journal Template Name", 'REVALUATIO');
                     lRecItemJnl.Validate("Journal Batch Name", 'AUTO');
@@ -91,7 +90,6 @@ codeunit 60002 "NXT Revalue Dissect Order"
                     lRecItemJnl.Validate("Unit Cost (Revalued)", UnitCostRevalue);
                     lRecItemJnl.Validate("Gen. Bus. Posting Group", lrecDissectHeader."Gen. Bus. Posting Group");
                     lRecItemJnl.Insert();
-                    LineNo += 10000;
                 end;
             until lRecItemLedgEnt.Next = 0;
             lrecDissectHeader."NXT Count Revaluation" += 1;
@@ -104,6 +102,14 @@ codeunit 60002 "NXT Revalue Dissect Order"
         lRecItemJnl.SetFilter("Document No.", '%1', DocNo);
         if lRecItemJnl.FindFirst() then begin
             CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post", lRecItemJnl);
+        end;
+
+        lRecItemJnl.Reset();
+        lRecItemJnl.SetFilter("Journal Template Name", '%1', 'REVALUATIO');
+        lRecItemJnl.SetFilter("Journal Batch Name", '%1', 'AUTO');
+        lRecItemJnl.SetFilter("Document No.", '%1', DocNo);
+        if lRecItemJnl.FindFirst() then begin
+            lRecItemJnl.DeleteAll();
         end;
 
         UpdateSumAmtAct(lrecDissectHeader);
@@ -126,6 +132,26 @@ codeunit 60002 "NXT Revalue Dissect Order"
             until lRecItemLedg.Next = 0;
             lrecDissectHeader."NXT Sum Cost Amount Act" := Abs(lRecCostAmount);
             lrecDissectHeader.Modify();
+        end;
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Check Line", 'OnBeforeDateNotAllowed', '', false, false)]
+    local procedure OnBeforeDateNotAllowed(ItemJnlLine: Record "Item Journal Line"; var DateCheckDone: Boolean)
+    begin
+        if (ItemJnlLine."Journal Template Name" = 'REVALUATIO') and (ItemJnlLine."Journal Batch Name" = 'AUTO') then
+            DateCheckDone := true;
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Gen. Jnl.-Check Line", 'OnBeforeDateNotAllowed', '', false, false)]
+    local procedure GLOnBeforeDateNotAllowed(GenJnlLine: Record "Gen. Journal Line"; var DateCheckDone: Boolean)
+    var
+        lrecPostedDissect: Record "NXT Dissect Order Header";
+    begin
+        if (GenJnlLine."System-Created Entry" = true) and (GenJnlLine."External Document No." <> '') then begin
+            lrecPostedDissect.Reset();
+            lrecPostedDissect.SetFilter("No.", '%1', GenJnlLine."External Document No.");
+            if lrecPostedDissect.FindFirst() then
+                DateCheckDone := true;
         end;
     end;
 
