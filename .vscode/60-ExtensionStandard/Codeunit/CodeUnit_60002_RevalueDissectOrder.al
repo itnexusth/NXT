@@ -22,7 +22,6 @@ codeunit 60002 "NXT Revalue Dissect Order"
     var
         lRecItemJnl: Record "Item Journal Line";
         lRecItemLedgEnt: Record "Item Ledger Entry";
-        LineNo: Integer;
         DocNo: Code[20];
         UnitCostRevalue: Decimal;
         DialogProcess: Dialog;
@@ -56,13 +55,6 @@ codeunit 60002 "NXT Revalue Dissect Order"
         if TotalQty <> 0 then
             UnitCostRevalue := Round(SumAmount / TotalQty, 0.00001);
 
-        LineNo := 10000;
-        lRecItemJnl.Reset();
-        lRecItemJnl.SetFilter("Journal Template Name", '%1', 'REVALUATIO');
-        lRecItemJnl.SetFilter("Journal Batch Name", '%1', 'AUTO');
-        if lRecItemJnl.FindLast() then
-            LineNo := lRecItemJnl."Line No.";
-
         DocNo := StrSubstNo('%1-%2', lrecDissectHeader."No.", lrecDissectHeader."NXT Count Revaluation" + 1);
 
         lRecItemLedgEnt.Reset();
@@ -74,12 +66,11 @@ codeunit 60002 "NXT Revalue Dissect Order"
                     Items.Init();
 
                 if (Items."Costing Method" <> Items."Costing Method"::Standard) and (Items.Blocked = false) then begin
-                    LineNo += 10000;
                     lRecItemJnl.Init();
                     lRecItemJnl.Validate("Journal Template Name", 'REVALUATIO');
                     lRecItemJnl.Validate("Journal Batch Name", 'AUTO');
                     lRecItemJnl.Validate("Document No.", DocNo);
-                    lRecItemJnl.Validate("Line No.", LineNo);
+                    lRecItemJnl.Validate("Line No.", lRecItemJnl."BWK GetLastLine"());
                     lRecItemJnl.Validate("Item No.", lRecItemLedgEnt."Item No.");
                     lRecItemJnl.Validate("Posting Date", Today);
                     lRecItemJnl.Validate("External Document No.", lrecDissectHeader."No.");
