@@ -338,6 +338,7 @@ report 62015 "NXTSalesProfitItemByDay"
                         SalesInvoiceLineReport.Quantity := vlSalesInvoiceLine.Quantity;
                         SalesInvoiceLineReport."Line Amount" := SalesAmount;
                         // SalesInvoiceLineReport.Amount := ActualAmount;
+                        SalesInvoiceLineReport."Bill-to Customer No." := vlSalesInvoiceHeader."Salesperson Code";
                         SalesInvoiceLineReport.Insert(true);
                     until vlSalesInvoiceLine.Next() = 0;
                 end;
@@ -435,6 +436,7 @@ report 62015 "NXTSalesProfitItemByDay"
                         SalesInvoiceLineReport.Quantity := -vlSalesCrMemoLine.Quantity;
                         SalesInvoiceLineReport."Line Amount" := -SalesAmount;
                         // SalesInvoiceLineReport.Amount := ActualAmount;
+                        SalesInvoiceLineReport."Bill-to Customer No." := vlSalesCrMemoHeader."Salesperson Code";
                         SalesInvoiceLineReport.Insert(true);
                     until vlSalesCrMemoLine.Next() = 0;
                 end;
