@@ -65,7 +65,8 @@ codeunit 60002 "NXT Revalue Dissect Order"
                 if not Items.Get(lRecItemLedgEnt."Item No.") then
                     Items.Init();
 
-                if (Items."Costing Method" <> Items."Costing Method"::Standard) and (Items.Blocked = false) then begin
+                // if (Items."Costing Method" <> Items."Costing Method"::Standard) and (Items.Blocked = false) then begin
+                if Items.Blocked = false then begin
                     lRecItemJnl.Init();
                     lRecItemJnl.Validate("Journal Template Name", 'REVALUATIO');
                     lRecItemJnl.Validate("Journal Batch Name", 'AUTO');
