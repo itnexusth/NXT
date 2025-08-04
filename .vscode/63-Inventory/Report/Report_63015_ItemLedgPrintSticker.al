@@ -40,6 +40,7 @@ report 63015 "NXT Print Sticker Item Ledger"
                 column(Lables_7; Lables[7]) { }
                 column(Lables_8; Lables[8]) { }
                 column(ResultLables; ResultLables) { }
+                column(QTYLables; QTYLables) { }
 
                 trigger OnAfterGetRecord()
                 var
@@ -115,8 +116,12 @@ report 63015 "NXT Print Sticker Item Ledger"
                         if Lables[i] <> '' then
                             if ResultLables = '' then
                                 ResultLables := Lables[i]
-                            else
-                                ResultLables += Crlf + Lables[i];
+                            else begin
+                                if i = 5 then
+                                    QTYLables := Lables[i]
+                                else
+                                    ResultLables += Crlf + Lables[i];
+                            end;
                     end;
                 end;
                 // }
@@ -291,4 +296,5 @@ report 63015 "NXT Print Sticker Item Ledger"
         QtyQR: Option "Output Qty 1 to 1 QR","Output Qty Line to 1 QR";
         SalesSetup: Record "BWK Handheld Setup";
         ResultLables: Text;
+        QTYLables: Text;
 }
