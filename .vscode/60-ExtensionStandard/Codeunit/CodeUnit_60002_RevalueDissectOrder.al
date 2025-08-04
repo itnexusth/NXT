@@ -55,7 +55,13 @@ codeunit 60002 "NXT Revalue Dissect Order"
         if TotalQty <> 0 then
             UnitCostRevalue := Round(SumAmount / TotalQty, 0.00001);
 
+        lrecDissectHeader."NXT Count Revaluation" += 1;
+        lrecDissectHeader.Modify();
+
         DocNo := StrSubstNo('%1-%2', lrecDissectHeader."No.", lrecDissectHeader."NXT Count Revaluation" + 1);
+
+        // Check Duplicate
+        DocNo := "NXT Check Duplicate Document No"(DocNo, lrecDissectHeader);
 
         lRecItemLedgEnt.Reset();
         lRecItemLedgEnt.SetRange("Document No.", lrecDissectHeader."No.");
@@ -81,11 +87,11 @@ codeunit 60002 "NXT Revalue Dissect Order"
                     lRecItemJnl.Validate("Applies-to Entry", lRecItemLedgEnt."Entry No.");
                     lRecItemJnl.Validate("Unit Cost (Revalued)", UnitCostRevalue);
                     lRecItemJnl.Validate("Gen. Bus. Posting Group", lrecDissectHeader."Gen. Bus. Posting Group");
+                    lRecItemJnl.Validate("BWK Auto Revalued", true);
                     lRecItemJnl.Insert();
                 end;
             until lRecItemLedgEnt.Next = 0;
-            lrecDissectHeader."NXT Count Revaluation" += 1;
-            lrecDissectHeader.Modify();
+
         end;
 
         lRecItemJnl.Reset();
@@ -106,6 +112,41 @@ codeunit 60002 "NXT Revalue Dissect Order"
 
         UpdateSumAmtAct(lrecDissectHeader);
     end;
+
+    procedure "NXT Check Duplicate Document No"(DocNo: Code[20]; lrecDissectHeader: Record "NXT Dissect Order Header"): Code[20]
+    var
+        lrecPostedItemJnl: Record "BWK Posted ItemJournal Lines";
+        IsDuplicate: Boolean;
+    begin
+        Clear(IsDuplicate);
+
+        //เช็คว่า Doc นี้มีอยู่ในหลัง POST รึยัง
+        lrecPostedItemJnl.Reset();
+        lrecPostedItemJnl.SetFilter("BWK Document No.", '%1', DocNo);
+        if lrecPostedItemJnl.FindLast() then begin
+            lrecDissectHeader."NXT Count Revaluation" += 1;
+            lrecDissectHeader.Modify();
+            IsDuplicate := true;
+        end;
+
+        case IsDuplicate of
+            true: //ในกรณีที่มีเลข DOC อยู่ในหลัง POST ให้ทำ DOCNo ใหม่ และส่งค่าให้วนกลับมาคำนวนใหม่
+                begin
+                    DocNo := StrSubstNo('%1-%2', lrecDissectHeader."No.", lrecDissectHeader."NXT Count Revaluation" + 1);
+                    "NXT Check Dup"(DocNo, lrecDissectHeader);
+                end;
+            false:
+                begin
+                    exit(DocNo);
+                end;
+        end;
+    end;
+
+    procedure "NXT Check Dup"(DocNo: Code[20]; lrecDissectHeader: Record "NXT Dissect Order Header")
+    begin
+        "NXT Check Duplicate Document No"(DocNo, lrecDissectHeader);
+    end;
+
 
     procedure UpdateSumAmtAct(lrecDissectHeader: Record "NXT Dissect Order Header")
     var

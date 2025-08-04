@@ -9,7 +9,7 @@
       <am:Name>MSRB</am:Name>
       <am:Version>15.0.20283.0</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2025-07-25T09:25:27.9515587Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2025-07-29T03:19:12.1651447Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -81,7 +81,7 @@
                                       <Value>=First(Fields!QTYLables.Value, "DataSet_Result")</Value>
                                       <Style>
                                         <FontFamily>Tahoma</FontFamily>
-                                        <FontSize>11pt</FontSize>
+                                        <FontSize>12pt</FontSize>
                                         <FontWeight>Bold</FontWeight>
                                       </Style>
                                     </TextRun>
