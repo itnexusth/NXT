@@ -47,6 +47,7 @@ report 63015 "NXT Print Sticker Item Ledger"
                     i: Integer;
                 begin
                     ResultLables := '';
+                    Clear(QTYLables);
 
                     gFirstLine += 1;
                     HHQRCodeLabelSetup.Reset();
@@ -158,6 +159,7 @@ report 63015 "NXT Print Sticker Item Ledger"
                 LItem.Get("Item Ledger Entry"."Item No.");
                 gItemNo := "Item Ledger Entry"."Item No.";
                 gItemDes := LItem.Description + LItem."Description 2";
+                gQuantity := "Item Ledger Entry".Quantity;
 
                 gOrderNo := "Item Ledger Entry"."Order No.";
                 if gOrderNo = '' then
@@ -168,7 +170,7 @@ report 63015 "NXT Print Sticker Item Ledger"
                 case QtyQR of
                     QtyQR::"Output Qty 1 to 1 QR":
                         begin
-                            for gCountNum := 1 to "Item Ledger Entry".Quantity do begin
+                            for gCountNum := 1 to Round("Item Ledger Entry".Quantity, 1, '=') do begin
                                 TmpReservationEntry.Init();
                                 if "Item Ledger Entry"."Order No." <> '' then begin
                                     TmpReservationEntry."Source ID" := "Item Ledger Entry"."Order No.";
