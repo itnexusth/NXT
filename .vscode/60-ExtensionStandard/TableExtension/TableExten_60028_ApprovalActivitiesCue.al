@@ -4,7 +4,7 @@ tableextension 60028 "NXT Warehouse Basic Cue" extends "Warehouse Basic Cue"
     {
         // Add changes to table fields here
         //Customize BW.WW LEK Wannarat 19-12-2024 
-        field(60000; "NXT Sales Order Shipment"; Integer)
+        field(60010; "NXT Sales Order Shipment"; Integer)
         {
             FieldClass = FlowField;
             CalcFormula = count("Sales Line" where("Document Type" = const(Order),
