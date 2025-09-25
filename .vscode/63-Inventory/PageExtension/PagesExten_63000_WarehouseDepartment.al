@@ -25,7 +25,7 @@ pageextension 63000 "NXT Warehouse Role Center" extends "BWK Warehouse Role Cent
                 Image = List;
                 RunObject = page "Assembly Orders";
             }
-            action("Inventory Receipt")
+            action("NXT Inventory Receipt")
             {
                 ApplicationArea = all;
                 Promoted = true;
@@ -34,7 +34,7 @@ pageextension 63000 "NXT Warehouse Role Center" extends "BWK Warehouse Role Cent
                 Image = List;
                 RunObject = page "Invt. Receipts";
             }
-            action("Inventory Shipment")
+            action("NXT Inventory Shipment")
             {
                 ApplicationArea = all;
                 Promoted = true;

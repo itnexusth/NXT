@@ -6,7 +6,7 @@ page 65004 "NXT - HH Assembly Order Card"
     SourceTable = "BWK HH Transaction Header";
     InsertAllowed = false;
     ModifyAllowed = true;
-    DeleteAllowed = false;
+    DeleteAllowed = true;
     RefreshOnActivate = true;
     Caption = 'Hanheld - Assembly Order Card (Bigwork)';
 
