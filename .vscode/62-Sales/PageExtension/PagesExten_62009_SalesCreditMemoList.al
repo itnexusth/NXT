@@ -15,6 +15,12 @@ pageextension 62009 "NXT_Sales Credit Memos" extends "Sales Credit Memos"
             {
                 ApplicationArea = All;
             }
+            // field("Amount Including VAT1"; Rec."Amount Including VAT")//>> Cust. Insert By BW MT for WCB2601-0138 15-01-2026
+            // {
+            //     ApplicationArea = All;
+            //     Caption = 'Amount Including VAT';
+            // }
+
         }
     }
 

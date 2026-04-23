@@ -50,6 +50,8 @@ report 62000 "NXT Sales Billing"
                 column(Contact; "BWK Bill/Pay-to Contact") { }//เปลี่ยนให้มาจับที่header
                 column(IsoNo; IsoNo) { } //By MT iso
                 column(GTxtRemark; GTxtRemark) { }
+                column(BWK_Remaining_Amount__LCY__H; "BWK Remaining Amount (LCY)") { }
+                column(BWK_Remaining_Amount_H; "BWK Remaining Amount") { }
                 //column(CaptionPaperTypeText; CaptionPaperTypeText) { } //### Customize insert 20230330 by NM for ASB2303-0299
 
                 dataitem("BWK Billing & Receipt Line"; "BWK Billing & Receipt Line")

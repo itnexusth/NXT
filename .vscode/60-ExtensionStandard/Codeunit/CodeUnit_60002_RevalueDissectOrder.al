@@ -87,7 +87,7 @@ codeunit 60002 "NXT Revalue Dissect Order"
                     lRecItemJnl.Validate("Applies-to Entry", lRecItemLedgEnt."Entry No.");
                     lRecItemJnl.Validate("Unit Cost (Revalued)", UnitCostRevalue);
                     lRecItemJnl.Validate("Gen. Bus. Posting Group", lrecDissectHeader."Gen. Bus. Posting Group");
-                    lRecItemJnl.Validate("BWK Auto Revalued", true);
+                    //lRecItemJnl.Validate("BWK Auto Revalued", true);
                     lRecItemJnl.Insert();
                 end;
             until lRecItemLedgEnt.Next = 0;

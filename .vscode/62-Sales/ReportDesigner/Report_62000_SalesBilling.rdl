@@ -3544,6 +3544,18 @@ End Function
         <Field Name="GTxtRemark">
           <DataField>GTxtRemark</DataField>
         </Field>
+        <Field Name="BWK_Remaining_Amount__LCY__H">
+          <DataField>BWK_Remaining_Amount__LCY__H</DataField>
+        </Field>
+        <Field Name="BWK_Remaining_Amount__LCY__HFormat">
+          <DataField>BWK_Remaining_Amount__LCY__HFormat</DataField>
+        </Field>
+        <Field Name="BWK_Remaining_Amount_H">
+          <DataField>BWK_Remaining_Amount_H</DataField>
+        </Field>
+        <Field Name="BWK_Remaining_Amount_HFormat">
+          <DataField>BWK_Remaining_Amount_HFormat</DataField>
+        </Field>
         <Field Name="BW_Source_Document_Date">
           <DataField>BW_Source_Document_Date</DataField>
         </Field>
